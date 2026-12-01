@@ -1,0 +1,14 @@
+.dcad { font-family: Poppins, system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 32px 16px; --dcad-btn: #283372; --dcad-ink: #fff; }
+.dcad--beano { --dcad-btn: #fee330; --dcad-ink: #1f2937; }
+.dcad h1 { font-size: 26px; margin: 0 0 8px; }
+.dcad-current { font-size: 14px; color: #444; margin: 0 0 18px; }
+.dcad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.dcad-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.dcad-grid label.wide { grid-column: 1 / -1; }
+.dcad-grid input, .dcad-grid select { border: 1px solid #d3d3d3; border-radius: 8px; padding: 10px; font: 400 14px Poppins, sans-serif; }
+.dcad-actions { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 20px; }
+.dcad-actions a { color: #1f2937; font-size: 14px; }
+.dcad button, .dcad-done a { background: var(--dcad-btn); color: var(--dcad-ink); border: 0; border-radius: 40px; padding: 11px 24px; font: 700 15px Poppins, sans-serif; cursor: pointer; text-decoration: none; display: inline-block; }
+.dcad-err { color: #ac1d35; font-size: 14px; }
+.dcad-done p { font-size: 15px; }
+@media (max-width: 560px) { .dcad-grid { grid-template-columns: 1fr; } }

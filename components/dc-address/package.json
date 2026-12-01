@@ -1,0 +1,36 @@
+{
+  "name": "@limio/dc-address",
+  "version": "1.0.0",
+  "description": "Change the delivery address of the subscription in ?subId= (sends a change_address order). Shows the current address first.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "returnUrl",
+      "label": "Back to account URL",
+      "type": "string",
+      "default": "/dc-account"
+    }
+  ]
+}
