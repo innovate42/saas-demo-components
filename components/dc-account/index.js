@@ -145,7 +145,7 @@ const DcAccount = () => {
                 )}
                 {r.status !== "cancelled" && (
                   <div className="dca-actions">
-                    <a href={withSub(p.addressUrl, r.id)}>Change address</a>
+                    {p.addressUrl ? <a href={withSub(p.addressUrl, r.id)}>Change address</a> : null}
                     <a href={withSub(p.paymentUrl, r.id)}>Payment method</a>
                     <button onClick={() => startChange(r)} disabled={busy === r.id}>{busy === r.id ? "…" : "Change or renew"}</button>
                     <a className="dca-cancel" href={withSub(p.cancelUrl, r.id)}>Cancel</a>
