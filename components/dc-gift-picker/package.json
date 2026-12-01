@@ -1,7 +1,7 @@
 {
   "name": "@limio/dc-gift-picker",
   "version": "1.0.0",
-  "description": "'For me / As a gift' switch for the selected title: recipient name, gift message and first issue (issue schedule from the catalog). The choice rides on the order as customFields.",
+  "description": "'For me / As a gift' switch: shows the title's native gift offers (is_gift__limio) instead of its subscriptions. Recipient details are collected by the gift checkout.",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {

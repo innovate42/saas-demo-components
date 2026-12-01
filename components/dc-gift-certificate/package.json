@@ -1,7 +1,7 @@
 {
   "name": "@limio/dc-gift-certificate",
   "version": "1.0.0",
-  "description": "Order-complete gift certificate: recipient, message, first issue and title cover, from the order's gift customFields, with print / save as PDF.",
+  "description": "Printable gift certificate for Limio's native gift purchase: recipient, message, start date and gift code from the completed order.",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {
@@ -25,6 +25,12 @@
         }
       ],
       "default": "dct"
+    },
+    {
+      "id": "redeemUrl",
+      "label": "Redeem page URL (printed on the certificate)",
+      "type": "string",
+      "default": "https://saas-dev-shop.prod.limio.com/dc-redeem"
     }
   ]
 }

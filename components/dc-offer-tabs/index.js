@@ -17,14 +17,11 @@ const REGIONS = [
   { id: "row", label: "Rest of world", flag: "🌍" },
   { id: "digital", label: "Digital", flag: "📱" },
 ]
-/** Gift choice written by dc-gift-picker (sessionStorage "dc-gift"). */
+/** Gift mode set by dc-gift-picker (sessionStorage "dc-gift"). */
 const readGift = () => {
   try { return JSON.parse(window.sessionStorage.getItem("dc-gift") || "null") } catch (e) { return null }
 }
-const giftFields = (g) => g?.gift ? {
-  dc_gift: "true", dc_gift_title: g.titleName || g.title || "", dc_gift_recipient: g.recipientName || "",
-  dc_gift_message: g.message || "", dc_gift_start_date: g.startDate || "", dc_gift_start_issue: g.startIssue || "",
-} : null
+const isGiftOffer = (o) => !!attrs(o).is_gift__limio
 const regionOf = (o) => attrs(o).dc_region__limio || "uk"
 const ticks = (s) => ((s || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<\/?li[^>]*>/gi, ""))
 const plain = (s) => (s || "").replace(/<[^>]+>/g, "").trim()
@@ -39,18 +36,19 @@ const thenLine = (o) => {
 
 const DcOfferTabs = () => {
   const { offers = [] } = useCampaign() || {}
-  const { skin = "dct", action = "checkout" } = useStaticProps() || {}
+  const { skin = "dct", action = "checkout", giftCheckoutUrl = "" } = useStaticProps() || {}
   const { addOfferToBasket, initiateCheckout, navigateToCheckout, orderItems = [] } = useBasket() || {}
   const title = useSelectedTitle(offers)
-  const list = title?.offers || []
+  const allOffers = title?.offers || []
   const tabRefs = useRef([])
 
+  const [gift, setGift] = useState(null)
+  const list = allOffers.filter((o) => (gift ? isGiftOffer(o) : !isGiftOffer(o)))
   const regions = REGIONS.filter((r) => list.some((o) => regionOf(o) === r.id))
   const [region, setRegion] = useState(regions[0]?.id || "uk")
   const [payment, setPayment] = useState("auto")
   const [busy, setBusy] = useState("")
   const [error, setError] = useState("")
-  const [gift, setGift] = useState(null)
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined
@@ -58,7 +56,7 @@ const DcOfferTabs = () => {
       const g = readGift()
       const mine = g?.gift && g.title === title?.slug ? g : null
       setGift(mine)
-      if (mine) setPayment("oneoff")
+      if (mine) setRegion("uk")
     }
     sync()
     window.addEventListener("dc-gift-change", sync)
@@ -76,11 +74,15 @@ const DcOfferTabs = () => {
     setBusy(offer.path)
     setError("")
     try {
-      if ((orderItems?.length || 0) > 0 && addOfferToBasket) await addOfferToBasket({ offer, quantity: 1 })
-      else {
-        const customFields = giftFields(gift)
-        await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }], ...(customFields ? { customFields } : {}) } })
+      if (isGiftOffer(offer)) {
+        // A gift is its own order: fresh basket, straight to the gift checkout.
+        await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
+        if (giftCheckoutUrl) window.location.assign(giftCheckoutUrl)
+        else if (navigateToCheckout) await navigateToCheckout()
+        return
       }
+      if ((orderItems?.length || 0) > 0 && addOfferToBasket) await addOfferToBasket({ offer, quantity: 1 })
+      else await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
       if (action === "checkout" && navigateToCheckout) await navigateToCheckout()
     } catch (e) {
       console.error("dc-offer-tabs: could not add the offer", e)
@@ -94,7 +96,7 @@ const DcOfferTabs = () => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return
     const next = (i + (e.key === "ArrowRight" ? 1 : -1) + regions.length) % regions.length
     setRegion(regions[next].id)
-    setPayment(gift ? "oneoff" : "auto")
+    setPayment("auto")
     tabRefs.current[next]?.focus()
   }
 
@@ -108,7 +110,7 @@ const DcOfferTabs = () => {
             <button key={r.id} ref={(el) => (tabRefs.current[i] = el)} role="tab" id={`dcot-tab-${r.id}`}
               aria-selected={region === r.id} aria-controls="dcot-panel" tabIndex={region === r.id ? 0 : -1}
               className={region === r.id ? "on" : ""} onKeyDown={(e) => onTabKey(e, i)}
-              onClick={() => { setRegion(r.id); setPayment(gift ? "oneoff" : "auto") }}>
+              onClick={() => { setRegion(r.id); setPayment("auto") }}>
               <span className="dcot-flag" aria-hidden="true">{r.flag}</span>{r.label}
             </button>
           ))}
@@ -145,8 +147,8 @@ const DcOfferTabs = () => {
                     {ticks(a.offer_features__limio).map((t, i) => <li key={i} dangerouslySetInnerHTML={{ __html: sanitiseHTML(t) }} />)}
                   </ul>
                 </div>
-                <button className="dcot-cta" disabled={busy === o.path || (action === "basket" && added)} onClick={() => buy(o)} aria-busy={busy === o.path}>
-                  {busy === o.path ? <span className="dcot-spin" aria-label="Adding" /> : action === "basket" && added ? "In your basket ✓" : action === "basket" ? (gift ? "Add gift to basket" : "Add to basket") : gift ? "Buy as a gift" : a.cta_text__limio || (isAutoRenew(o) ? "Subscribe" : "Buy now")}
+                <button className="dcot-cta" disabled={busy === o.path || (action === "basket" && added && !isGiftOffer(o))} onClick={() => buy(o)} aria-busy={busy === o.path}>
+                  {busy === o.path ? <span className="dcot-spin" aria-label="Adding" /> : isGiftOffer(o) ? a.cta_text__limio || "Give this gift" : action === "basket" && added ? "In your basket ✓" : action === "basket" ? "Add to basket" : a.cta_text__limio || (isAutoRenew(o) ? "Subscribe" : "Buy now")}
                 </button>
               </article>
             )
