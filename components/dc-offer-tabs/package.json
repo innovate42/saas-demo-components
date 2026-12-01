@@ -1,0 +1,48 @@
+{
+  "name": "@limio/dc-offer-tabs",
+  "version": "1.0.0",
+  "description": "Region tabs and offer cards for the selected title. Prices, features, badges and renewal copy all come from the offers.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "action",
+      "label": "Button action",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "checkout",
+          "label": "Go straight to checkout",
+          "value": "checkout"
+        },
+        {
+          "id": "basket",
+          "label": "Add to basket",
+          "value": "basket"
+        }
+      ],
+      "default": "checkout"
+    }
+  ]
+}

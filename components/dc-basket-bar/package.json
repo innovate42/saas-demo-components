@@ -1,0 +1,36 @@
+{
+  "name": "@limio/dc-basket-bar",
+  "version": "1.0.0",
+  "description": "Sticky basket summary (items and today's total) with a checkout button. Hidden while the basket is empty.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "checkoutUrl",
+      "label": "Checkout page URL (blank = the offer's checkout)",
+      "type": "string",
+      "default": ""
+    }
+  ]
+}

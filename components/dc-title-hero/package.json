@@ -1,0 +1,30 @@
+{
+  "name": "@limio/dc-title-hero",
+  "version": "1.0.0",
+  "description": "Hero for the selected title (?title=, else the page's only title): image, name, tagline and description from the catalog.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    }
+  ]
+}

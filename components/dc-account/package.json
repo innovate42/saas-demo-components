@@ -4,16 +4,45 @@
   "description": "DC Thomson cross-brand My Account: every subscription grouped by title, renewal reminder and one-click actions (address, payment, change, cancel).",
   "main": "./index.js",
   "dependencies": {},
-  "peerDependencies": { "react": "*" },
+  "peerDependencies": {
+    "react": "*"
+  },
   "limioProps": [
-    { "id": "heading", "label": "Heading", "type": "string", "default": "My DC Thomson account" },
-    { "id": "intro", "label": "Intro", "type": "string", "default": "Every subscription, every title, one login." },
-    { "id": "emptyText", "label": "Empty state", "type": "string", "default": "No subscriptions yet. Bought as a guest? Use the box below to link it." },
-    { "id": "shopUrl", "label": "Shop URL", "type": "string", "default": "https://saas-dev-demo-shop.prod.limio.com/dc-shop" },
-    { "id": "addressUrl", "label": "Change address URL", "type": "string", "default": "" },
-    { "id": "paymentUrl", "label": "Payment methods URL", "type": "string", "default": "/dc-payment-methods" },
-    { "id": "changeUrl", "label": "Change plan URL", "type": "string", "default": "/dc-change-plan" },
-    { "id": "cancelUrl", "label": "Cancel URL", "type": "string", "default": "/dc-cancel" },
-    { "id": "reminderDays", "label": "Renewal reminder days", "type": "string", "default": "14" }
+    {
+      "id": "shopUrl",
+      "label": "Shop URL",
+      "type": "string",
+      "default": "https://saas-dev-demo-shop.prod.limio.com/dc-shop"
+    },
+    {
+      "id": "addressUrl",
+      "label": "Change address URL",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "paymentUrl",
+      "label": "Payment methods URL",
+      "type": "string",
+      "default": "/dc-payment-methods"
+    },
+    {
+      "id": "changeUrl",
+      "label": "Change plan URL",
+      "type": "string",
+      "default": "/dc-change-plan"
+    },
+    {
+      "id": "cancelUrl",
+      "label": "Cancel URL",
+      "type": "string",
+      "default": "/dc-cancel"
+    },
+    {
+      "id": "reminderDays",
+      "label": "Renewal reminder days",
+      "type": "string",
+      "default": "14"
+    }
   ]
 }

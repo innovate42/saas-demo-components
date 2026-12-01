@@ -1,50 +1,16 @@
 import React, { useEffect, useRef, useState } from "react"
 import * as LimioSDK from "@limio/sdk"
-import { useCompleteCheckoutSession } from "@limio/internal-checkout-sdk"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
 
 /*
- * dc-claim — guest checkout → account, for the DC Thomson demo.
- *   mode "cta":   on the order-complete page (anonymous auth). Reads the guest's
- *                 subscription numbers and links to the account page with
- *                 ?claim=A-S…,A-S… so nothing has to be typed.
- *   mode "claim": on the signed-in account page. Calls
- *                 claimSubscriptionOwnership() for each number in ?claim, then
- *                 reloads without the parameter so the subscriptions list shows them.
- * The claim matches on the signed-in email (case-insensitive) and fails with a
- * 404 for every reason, so the error copy stays generic.
+ * dc-claim — on the signed-in account page. Claims every subscription number in
+ * ?claim=A-S…,A-S… with claimSubscriptionOwnership(), then reloads without the
+ * parameter. Also offers a box to link a number by hand. The claim matches on the
+ * signed-in email and fails with a 404 for every reason, so errors stay generic.
  */
 
-const { useSubscriptions, useUser } = LimioSDK
-
-const subNamesOf = (subs) =>
-  (Array.isArray(subs) ? subs : [])
-    .map((s) => s?.name || s?.reference)
-    .filter((n) => typeof n === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(n))
-
-const CtaMode = ({ p }) => {
-  const { useCheckoutSelector } = useCompleteCheckoutSession?.() || {}
-  const order = useCheckoutSelector?.((s) => s?.order) || {}
-  const { subscriptions = [] } = useSubscriptions?.() || {}
-  const names = subNamesOf(subscriptions)
-  const fromOrder = order?.sub_reference || order?.subscriptionReference
-  const all = Array.from(new Set([...(fromOrder ? [fromOrder] : []), ...names]))
-
-  const url = new URL(p.accountUrl || "/dc-account", typeof window !== "undefined" ? window.location.href : "https://x")
-  if (all.length) url.searchParams.set("claim", all.join(","))
-
-  return (
-    <div className={`dcc dcc--${p.skin}`}>
-      <div className="dcc-box">
-        <h2>{p.ctaHeading}</h2>
-        <p>{p.ctaText}</p>
-        {all.length > 0 && <p className="dcc-refs">Your subscription{all.length > 1 ? "s" : ""}: <strong>{all.join(", ")}</strong></p>}
-        <a className="dcc-btn" href={url.toString()}>{p.ctaButton}</a>
-      </div>
-    </div>
-  )
-}
+const { useUser } = LimioSDK
 
 const ClaimMode = ({ p }) => {
   const user = useUser?.() || {}
@@ -124,9 +90,15 @@ const ClaimMode = ({ p }) => {
   )
 }
 
+const COPY = {
+  claimHeading: "Adding your new subscriptions to your account",
+  claimedText: "Done, your subscriptions are now in your account.",
+  manualLabel: "Got a subscription number? Link it to your account",
+}
+
 const DcClaim = () => {
-  const p = useStaticProps() || {}
-  return p.mode === "claim" ? <ClaimMode p={p} /> : <CtaMode p={p} />
+  const { skin = "dct" } = useStaticProps() || {}
+  return <ClaimMode p={{ ...COPY, skin }} />
 }
 
 export default DcClaim

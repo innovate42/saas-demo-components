@@ -1,0 +1,36 @@
+{
+  "name": "@limio/dc-account-cta",
+  "version": "1.0.0",
+  "description": "Order-complete 'Set up your account' card: links to the account page with ?claim=<subscription numbers> so the guest order is claimed after sign-in.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "accountUrl",
+      "label": "Account page URL",
+      "type": "string",
+      "default": "https://saas-dev-shop.prod.limio.com/dc-account"
+    }
+  ]
+}
