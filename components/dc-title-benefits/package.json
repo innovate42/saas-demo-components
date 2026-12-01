@@ -1,0 +1,30 @@
+{
+  "name": "@limio/dc-title-benefits",
+  "version": "1.0.0",
+  "description": "'Top reasons to subscribe' list for the selected title, from the catalog.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    }
+  ]
+}

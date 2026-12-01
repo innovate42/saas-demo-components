@@ -1,0 +1,164 @@
+{
+  "_comment": "Weights are relative (they don't need to sum to 1). Probabilities are 0..1. See README.md.",
+
+  "sites": {
+    "beano": {
+      "weight": 0.55,
+      "origin": "https://saas-dev-shop.prod.limio.com",
+      "entryPath": "/dc-beano",
+      "checkoutPathRe": "checkout",
+      "completePathRe": "-complete",
+      "probeCheckoutPaths": ["/dc-checkout", "/dc-beano-checkout", "/dc-beano-checkout-b"],
+      "variants": [
+        { "re": "dc-beano-checkout-b", "label": "B" },
+        { "re": "dc-beano-checkout", "label": "A" }
+      ]
+    },
+    "shop": {
+      "weight": 0.45,
+      "origin": "https://saas-dev-demo-shop.prod.limio.com",
+      "entryPath": "/dc-shop",
+      "checkoutPathRe": "dc-shop-checkout",
+      "completePathRe": "-complete",
+      "probeCheckoutPaths": ["/dc-shop-checkout"],
+      "variants": []
+    }
+  },
+
+  "selectors": {
+    "regionTab": "[role=tablist].dcot-tabs [role=tab], .dcot-tabs button[role=tab]",
+    "payToggle": ".dcot-pay button",
+    "offerCard": "article.dcot-card",
+    "offerCta": "button.dcot-cta",
+    "titleCard": "a.dctg-card",
+    "basketBarButton": ".dcbb button",
+    "loqateHideCss": ".pcaautocomplete, .pcaAutoComplete, .pca, .pcalist, .pcaitem, [class*=loqate], [id*=loqate] { display: none !important; visibility: hidden !important; }"
+  },
+
+  "devices": {
+    "desktop": { "weight": 0.50 },
+    "phone": { "weight": 0.45 },
+    "tablet": { "weight": 0.05 }
+  },
+
+  "userAgents": {
+    "desktop": [
+      { "weight": 0.55, "browser": "Chrome/Win", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "viewports": [[1920, 1080], [1536, 864], [1366, 768]] },
+      { "weight": 0.20, "browser": "Safari/Mac", "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", "viewports": [[1440, 900], [1512, 982], [1728, 1117]] },
+      { "weight": 0.15, "browser": "Edge/Win", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0", "viewports": [[1920, 1080], [1280, 720]] },
+      { "weight": 0.10, "browser": "Firefox/Win", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", "viewports": [[1920, 1080], [1600, 900]] }
+    ],
+    "phone": [
+      { "weight": 0.50, "browser": "Safari/iPhone", "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1", "viewports": [[390, 844], [393, 852], [430, 932]], "scale": 3 },
+      { "weight": 0.38, "browser": "Chrome/Android", "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.81 Mobile Safari/537.36", "viewports": [[412, 915], [360, 800], [384, 854]], "scale": 2.625 },
+      { "weight": 0.12, "browser": "Instagram/iPhone", "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101 (iPhone15,3; iOS 18_1; en_GB; en-GB; scale=3.00; 1290x2796; 664213210)", "viewports": [[390, 844], [430, 932]], "scale": 3, "inAppFor": "instagram" }
+    ],
+    "tablet": [
+      { "weight": 0.75, "browser": "Safari/iPad", "ua": "Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1", "viewports": [[820, 1180], [768, 1024]], "scale": 2 },
+      { "weight": 0.25, "browser": "Chrome/AndroidTab", "ua": "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "viewports": [[800, 1280]], "scale": 2 }
+    ]
+  },
+
+  "channels": {
+    "email": {
+      "weight": 0.25,
+      "convMultiplier": 1.35,
+      "variants": [
+        { "weight": 1, "utm_source": "newsletter", "utm_medium": "email", "utm_campaign": ["newsletter_2026-12-01", "newsletter_2026-12-03", "newsletter_2026-12-05", "newsletter_2026-12-08"] }
+      ]
+    },
+    "paid_social": {
+      "weight": 0.30,
+      "convMultiplier": 0.55,
+      "variants": [
+        { "weight": 0.55, "utm_source": "facebook", "utm_medium": "paid_social", "utm_campaign": ["xmas_gift_2026", "beano_annual_2027"], "referer": "https://l.facebook.com/" },
+        { "weight": 0.45, "utm_source": "instagram", "utm_medium": "paid_social", "utm_campaign": ["xmas_gift_2026", "beano_annual_2027"], "referer": "https://l.instagram.com/" }
+      ]
+    },
+    "onsite": {
+      "weight": 0.15,
+      "convMultiplier": 1.25,
+      "variants": [
+        { "weight": 1, "utm_source": "beano.com", "utm_medium": "banner", "utm_campaign": ["homepage_banner_dec", "article_footer_dec"], "referer": "https://www.beano.com/" }
+      ]
+    },
+    "untagged": {
+      "weight": 0.30,
+      "convMultiplier": 0.9,
+      "variants": [{ "weight": 1 }]
+    }
+  },
+
+  "instagramInAppShare": 0.6,
+
+  "funnel": {
+    "reachCheckout": 0.27,
+    "reachCheckoutMax": 0.6,
+    "fillDetails": 0.70,
+    "submitOrder": 0.55,
+    "bounceShareOfNonCheckout": 0.45,
+    "switchRegionTab": 0.25,
+    "toggleOneOff": 0.20,
+    "mixedBasketOnShop": 0.30,
+    "partialFillShareOfNonFill": 0.5,
+    "addToBasketShareOfShopBrowsers": 0.3
+  },
+
+  "beano": {
+    "_comment": "region weights for the tab a visitor ends on (only tabs that exist on the page are used)",
+    "regionWeights": { "UK": 0.70, "Europe": 0.12, "Rest of World": 0.06, "Digital": 0.12 },
+    "oneOffWeightWhenToggling": 0.6
+  },
+
+  "shop": {
+    "_comment": "matched against the a.dctg-card href (the ?title=<slug> part); '*' = any other card",
+    "titleWeights": [
+      { "match": "beano", "weight": 0.40 },
+      { "match": "people", "weight": 0.20 },
+      { "match": "annual", "weight": 0.12 },
+      { "match": "*", "weight": 0.28 }
+    ],
+    "mixedBasketTitles": ["beano", "people", "annual"],
+    "mixedBasketMaxItems": 3
+  },
+
+  "people": {
+    "countryMix": { "GB": 0.85, "EU": 0.10, "ROW": 0.05 },
+    "titles": { "m": ["Mr", "Dr"], "f": ["Mrs", "Ms", "Miss", "Dr"] }
+  },
+
+  "checkout": {
+    "_comment": "Each logical field lists candidate control names. Plain strings = exact name; '/.../i' = regex tried against name, id and autocomplete. Every visible match is filled (so delivery + billing blocks both get filled).",
+    "fields": {
+      "email": ["customerDetails.email", "customerDetails.confirmEmail", "/e-?mail/i"],
+      "title": ["customerDetails.title", "/(^|\\.)title$/i"],
+      "firstName": ["customerDetails.firstName", "/first.?name|given.?name|forename/i"],
+      "lastName": ["customerDetails.lastName", "/last.?name|surname|family.?name/i"],
+      "line1": ["/address.*(line.?1|address1|street)|(^|\\.)line1$|address-line1/i"],
+      "line2": ["/address.*(line.?2|address2)|(^|\\.)line2$|address-line2/i"],
+      "city": ["/city|town|locality|address-level2/i"],
+      "postcode": ["/post.?code|postal|zip/i"],
+      "country": ["/country/i"],
+      "phone": ["/phone|mobile|(^|\\.)tel$/i"]
+    },
+    "skipFieldsRe": "state|county|region|province|bundesland|card|cvc|cvv|expiry|iban|sort.?code|account.?number|password",
+    "invoiceRadio": "input[type=radio][value=\"invoice\"]",
+    "termsCheckbox": "input[name=\"customerDetails.terms\"]",
+    "submit": "form button[type=submit]",
+    "errorText": "[role=alert], .error, .invalid-feedback, .field-error, [class*=error]",
+    "completeTimeoutMs": 60000
+  },
+
+  "timing": {
+    "thinkMinMs": 1000,
+    "thinkMaxMs": 8000,
+    "navTimeoutMs": 45000,
+    "startJitterMaxMs": 15000
+  },
+
+  "safety": {
+    "maxOrdersPerRun": 40,
+    "emailPrefix": "dc.demo+",
+    "emailDomain": "example.com"
+  }
+}

@@ -57,7 +57,7 @@ const brandOf = (offer) => {
 const withSub = (url, id) => (url || "#") + ((url || "").includes("?") ? "&" : "?") + "subId=" + encodeURIComponent(id)
 
 const DcAccount = () => {
-  const p = useStaticProps() || {}
+  const p = { heading: "My DC Thomson account", intro: "Every subscription, every title, one login.", emptyText: "No subscriptions yet. Bought as a guest? Use the box above to link it.", ...(useStaticProps() || {}) }
   const { attributes = {} } = useUser() || {}
   const { subscriptions = [] } = useSubscriptions() || {}
   const { initiateCheckout } = useBasket() || {}

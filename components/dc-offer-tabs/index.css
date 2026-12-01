@@ -1,0 +1,24 @@
+.dcot { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 8px 16px 24px;
+  --dcot-tab: #1f2937; --dcot-badge: #d6075c; --dcot-cta: #283372; --dcot-cta-ink: #fff; --dcot-cta-border: 0; --dcot-tick: #8dc044; }
+.dcot--beano { --dcot-badge: #ac1d35; --dcot-cta: #fee330; --dcot-cta-ink: #1f2937; --dcot-cta-border: 1px solid #000; }
+.dcot-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--dcot-tab); border-radius: 8px; overflow: hidden; margin: 8px 0 12px; max-width: 640px; }
+.dcot-tabs button { border: 0; background: #fff; color: #283372; padding: 10px 6px; font: 400 14px Poppins, sans-serif; cursor: pointer; }
+.dcot-tabs button.on { background: var(--dcot-tab); color: #fff; font-weight: 600; }
+.dcot-pay { display: inline-flex; background: #f3f4f6; border-radius: 40px; padding: 4px; margin-bottom: 14px; }
+.dcot-pay button { border: 0; background: transparent; padding: 7px 16px; border-radius: 40px; font: 500 13px Poppins, sans-serif; cursor: pointer; }
+.dcot-pay button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); font-weight: 700; }
+.dcot-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.dcot-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.dcot-card.rec { border: 2px solid var(--dcot-badge); }
+.dcot-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dcot-name { font-weight: 700; font-size: 15px; }
+.dcot-badge { background: var(--dcot-badge); color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+.dcot-price { font-size: 28px; font-weight: 700; margin: 6px 0 8px; }
+.dcot-ticks { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.dcot-ticks li { position: relative; padding-left: 20px; margin: 3px 0; }
+.dcot-ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--dcot-tick); font-weight: 700; }
+.dcot-ticks li.muted { color: #555; }
+.dcot-ticks li.muted::before { content: "•"; color: #999; }
+.dcot-renew { font-size: 12px; font-weight: 600; margin: 10px 0 0; }
+.dcot-cta { background: var(--dcot-cta); color: var(--dcot-cta-ink); border: var(--dcot-cta-border); border-radius: 40px; padding: 11px 20px; font: 700 15px Poppins, sans-serif; cursor: pointer; }
+.dcot-cta:disabled { opacity: .6; cursor: default; }

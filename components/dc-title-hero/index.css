@@ -1,0 +1,9 @@
+.dcth { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 28px 16px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.dcth-media img { width: 100%; border-radius: 10px; }
+.dcth--beano .dcth-media img { background: #fee330; }
+.dcth-info h1 { font-size: 30px; font-weight: 700; margin: 0 0 6px; }
+.dcth-trust { font-size: 13px; margin-bottom: 12px; }
+.dcth-trust span { color: #00b67a; letter-spacing: 1px; }
+.dcth-tagline { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+.dcth-desc p { font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
+@media (max-width: 760px) { .dcth { grid-template-columns: 1fr; gap: 16px; } }
