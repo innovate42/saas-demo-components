@@ -1,0 +1,19 @@
+{
+  "name": "@limio/dc-claim",
+  "version": "1.0.0",
+  "description": "DC Thomson guest-to-account claim: 'Set up your account' CTA on order complete (mode cta), and the claim step on the signed-in account page (mode claim) using claimSubscriptionOwnership.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": { "react": "*" },
+  "limioProps": [
+    { "id": "mode", "label": "Mode (cta or claim)", "type": "string", "default": "cta" },
+    { "id": "accountUrl", "label": "Account page URL (cta mode)", "type": "string", "default": "https://saas-dev-shop.prod.limio.com/dc-account" },
+    { "id": "ctaHeading", "label": "CTA heading", "type": "string", "default": "Manage everything in one place" },
+    { "id": "ctaText", "label": "CTA text", "type": "string", "default": "Set up your DC Thomson account to change your address, pause, renew or cancel any of your subscriptions — across every title." },
+    { "id": "ctaButton", "label": "CTA button", "type": "string", "default": "Set up your account" },
+    { "id": "claimHeading", "label": "Claim heading", "type": "string", "default": "Adding your new subscriptions to your account" },
+    { "id": "claimedText", "label": "Claimed text", "type": "string", "default": "Done — your subscriptions are now in your account." },
+    { "id": "manualLabel", "label": "Manual link label", "type": "string", "default": "Got a subscription number? Link it to your account" },
+    { "id": "skin", "label": "Skin (beano or dct)", "type": "string", "default": "dct" }
+  ]
+}
