@@ -1,0 +1,25 @@
+.dca { font-family: Poppins, system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 32px 16px 24px; color: #000; }
+.dca-head h1 { font-size: 28px; margin: 0 0 6px; }
+.dca-head p { margin: 0 0 14px; color: #444; }
+.dca-summary { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 14px; background: #f3f4f6; border-radius: 10px; padding: 12px 16px; }
+.dca-summary a { margin-left: auto; color: #283372; font-weight: 600; text-decoration: none; }
+.dca-empty { margin: 24px 0; color: #555; }
+.dca-list { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+.dca-card { display: grid; grid-template-columns: 150px 1fr; border: 1px solid #d3d3d3; border-radius: 10px; overflow: hidden; background: #fff; }
+.dca-card--off { opacity: .6; }
+.dca-brand { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 16px; padding: 12px; }
+.dca-body { padding: 16px 18px; }
+.dca-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dca-body h2 { margin: 0; font-size: 18px; }
+.dca-ref { margin: 4px 0 0; font-size: 12px; color: #666; }
+.dca-status { text-transform: capitalize; font-weight: 600; }
+.dca-status--active { color: #2f6b12; }
+.dca-status--cancelled { color: #ac1d35; }
+.dca-next { text-align: right; font-size: 13px; }
+.dca-next span { display: block; color: #666; }
+.dca-remind { margin: 12px 0 0; font-size: 13px; background: #fff7cc; border-left: 4px solid #fee330; padding: 8px 12px; border-radius: 4px; }
+.dca-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.dca-actions a, .dca-actions button { font: 600 13px Poppins, sans-serif; border: 1px solid #1f2937; border-radius: 40px; padding: 7px 16px; color: #1f2937; background: #fff; text-decoration: none; cursor: pointer; }
+.dca-actions button { background: #1f2937; color: #fff; }
+.dca-actions .dca-cancel { border-color: #ac1d35; color: #ac1d35; }
+@media (max-width: 640px) { .dca-card { grid-template-columns: 1fr; } .dca-next { text-align: left; } }
