@@ -5,5 +5,16 @@
 .dcth-trust { font-size: 13px; margin-bottom: 12px; }
 .dcth-trust span { color: #00b67a; letter-spacing: 1px; }
 .dcth-tagline { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+.dcth-chip { display: none; }
+.dcth-cutoff { background: #fff7cc; border-left: 4px solid #fee330; border-radius: 6px; padding: 8px 12px; font-size: 14px; font-weight: 600; margin: 0 0 14px; }
+.dcth--dct .dcth-cutoff { background: #fdeaf2; border-left-color: #d6075c; }
 .dcth-desc p { font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
-@media (max-width: 760px) { .dcth { grid-template-columns: 1fr; gap: 16px; } }
+.dcth-more { display: none; }
+@media (max-width: 760px) {
+  .dcth { grid-template-columns: 1fr; gap: 12px; padding-top: 16px; }
+  .dcth-media { max-width: 55vw; margin: 0 auto; }
+  .dcth-info h1 { font-size: 24px; }
+  .dcth-chip { display: inline-block; background: #1f2937; color: #fff; border-radius: 40px; padding: 8px 14px; font-weight: 700; font-size: 13px; text-decoration: none; margin: 0 0 12px; }
+  .dcth-desc:not(.open) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .dcth-more { display: inline; background: none; border: 0; padding: 0; color: #283372; font: 600 13px Poppins, sans-serif; text-decoration: underline; cursor: pointer; }
+}

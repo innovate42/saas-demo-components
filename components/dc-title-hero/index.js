@@ -1,24 +1,36 @@
-import React from "react"
+import React, { useState } from "react"
 import { useCampaign, sanitiseHTML } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
-import { useSelectedTitle } from "./titles"
+import { useSelectedTitle, attrs, priceValue, gbp, byCatalogOrder } from "./titles"
 import "./index.css"
 
-/* Hero for the selected title: image, name, tagline, description — all from the catalog. */
+/* Hero for the selected title: image, name, rating, tagline, gift cut-off and description, all from the catalog. */
 const DcTitleHero = () => {
   const { offers = [] } = useCampaign() || {}
   const { skin = "dct" } = useStaticProps() || {}
   const title = useSelectedTitle(offers)
+  const [open, setOpen] = useState(false)
   if (!title) return null
+
+  const lead = [...title.offers].sort(byCatalogOrder)[0]
+  const la = attrs(lead)
+  const chip = lead ? `${la.display_name__limio} for ${la.display_price__limio || gbp(priceValue(lead))}` : ""
 
   return (
     <section className={`dcth dcth--${skin}`}>
       <div className="dcth-media">{(title.hero || title.image) && <img src={title.hero || title.image} alt={title.name} />}</div>
       <div className="dcth-info">
         <h1>{title.name}</h1>
-        <div className="dcth-trust"><span>★★★★★</span> Rated Excellent on Trustpilot</div>
+        {title.rating && <div className="dcth-trust"><span aria-hidden="true">★★★★★</span> {title.rating} on Trustpilot</div>}
         {title.tagline && <p className="dcth-tagline">{title.tagline}</p>}
-        {title.description && <div className="dcth-desc" dangerouslySetInnerHTML={{ __html: sanitiseHTML(title.description) }} />}
+        {chip && <a className="dcth-chip" href="#offers">{chip} · See offers ↓</a>}
+        {title.cutoff && <p className="dcth-cutoff"><span aria-hidden="true">🎁</span> {title.cutoff}</p>}
+        {title.description && (
+          <>
+            <div className={`dcth-desc${open ? " open" : ""}`} dangerouslySetInnerHTML={{ __html: sanitiseHTML(title.description) }} />
+            <button className="dcth-more" onClick={() => setOpen((v) => !v)}>{open ? "Show less" : "Read more"}</button>
+          </>
+        )}
       </div>
     </section>
   )

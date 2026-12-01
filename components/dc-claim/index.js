@@ -23,7 +23,7 @@ const ClaimMode = ({ p }) => {
   const claim = async (names) => {
     const fn = LimioSDK.claimSubscriptionOwnership
     if (typeof fn !== "function") {
-      setResults(names.map((n) => ({ name: n, ok: false, msg: "Claiming isn't available on this release yet." })))
+      setResults(names.map((n) => ({ name: n, ok: false, msg: "We'll add this to your account shortly." , pending: true })))
       return false
     }
     setBusy(true)
@@ -63,10 +63,11 @@ const ClaimMode = ({ p }) => {
       {(hasClaimParam || results.length > 0) && (
         <div className="dcc-box dcc-box--status">
           <h2>{p.claimHeading}</h2>
-          {busy && <p>Linking…</p>}
+          {!signedIn && <p>{p.signInText}</p>}
+          {busy && <p className="dcc-busy"><span className="dcc-spin" aria-hidden="true" /> Linking…</p>}
           {results.map((r) => (
-            <p key={r.name} className={r.ok ? "dcc-ok" : "dcc-err"}>
-              {r.ok ? "✓" : "✕"} {r.name} {r.ok ? "" : `— ${r.msg}`}
+            <p key={r.name} className={r.ok ? "dcc-ok" : r.pending ? "dcc-pending" : "dcc-err"}>
+              {r.ok ? "✓" : r.pending ? "…" : "✕"} {r.name} {r.ok ? "" : `: ${r.msg}`}
             </p>
           ))}
           {results.length > 0 && results.every((r) => r.ok) && <p>{p.claimedText}</p>}
@@ -82,7 +83,7 @@ const ClaimMode = ({ p }) => {
       >
         <label htmlFor="dcc-sub">{p.manualLabel}</label>
         <div className="dcc-manual__row">
-          <input id="dcc-sub" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="A-S00012345" />
+          <input id="dcc-sub" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="e.g. A-S00012345" autoComplete="off" />
           <button className="dcc-btn" type="submit" disabled={busy || !manual.trim()}>Link</button>
         </div>
       </form>
@@ -93,7 +94,8 @@ const ClaimMode = ({ p }) => {
 const COPY = {
   claimHeading: "Adding your new subscriptions to your account",
   claimedText: "Done, your subscriptions are now in your account.",
-  manualLabel: "Got a subscription number? Link it to your account",
+  manualLabel: "Bought as a guest? Enter the subscription number from your confirmation email",
+  signInText: "Sign in with the email you used at checkout and we'll add these subscriptions to your account straight away.",
 }
 
 const DcClaim = () => {

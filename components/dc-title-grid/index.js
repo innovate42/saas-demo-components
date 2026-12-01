@@ -1,7 +1,7 @@
 import React from "react"
 import { useCampaign } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
-import { groupTitles, priceValue, gbp, attrs } from "./titles"
+import { groupTitles, priceValue, gbp, attrs, byCatalogOrder, saveOf, isAutoRenew } from "./titles"
 import "./index.css"
 
 /* One card per title on the page, linking to the shared detail page (?title=slug). */
@@ -15,21 +15,28 @@ const DcTitleGrid = () => {
     <div className={`dctg dctg--${skin}`}>
       <div className="dctg-grid">
         {titles.map((t) => {
-          const from = Math.min(...t.offers.map(priceValue).filter((n) => n > 0))
-          const rec = t.offers.find((o) => attrs(o).recommended__limio)
+          const uk = t.offers.filter((o) => (attrs(o).dc_region__limio || "uk") === "uk")
+          const lead = [...(uk.length ? uk : t.offers)].sort(byCatalogOrder)[0]
+          const la = attrs(lead)
+          const single = t.offers.length === 1
+          const save = saveOf(lead)
           const href = `${detailUrl}${detailUrl.includes("?") ? "&" : "?"}title=${encodeURIComponent(t.slug)}`
+          const price = la.display_price__limio || gbp(priceValue(lead))
           return (
             <a key={t.slug} className="dctg-card" href={href}>
-              <div className="dctg-media">{t.image && <img src={t.image} alt={t.name} />}</div>
+              <div className="dctg-media">
+                {save && <span className="dctg-save">Save {save}</span>}
+                {t.image && <img src={t.image} alt={t.name} />}
+              </div>
               <div className="dctg-body">
                 <h3>{t.name}</h3>
                 {t.tagline && <p>{t.tagline}</p>}
                 <div className="dctg-foot">
                   <span className="dctg-from">
-                    {rec ? attrs(rec).display_name__limio + " for " : "From "}
-                    <b>{rec ? attrs(rec).display_price__limio || gbp(priceValue(rec)) : gbp(from)}</b>
+                    {single ? "" : isAutoRenew(lead) ? `${la.display_name__limio} for ` : "From "}
+                    <b>{price}</b>
                   </span>
-                  <span className="dctg-cta">View offers</span>
+                  <span className="dctg-cta">{single ? "View" : "View offers"}</span>
                 </div>
               </div>
             </a>

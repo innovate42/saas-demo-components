@@ -10,12 +10,6 @@ import "./index.css"
  * one-click actions into the stock self-service pages (?subId=…).
  */
 
-const BRANDS = [
-  { id: "annual", match: "DC Beano Annual", name: "Beano Annual", color: "#ac1d35", ink: "#fff" },
-  { id: "beano", match: "DC Beano", name: "Beano", color: "#fee330", ink: "#000" },
-  { id: "friend", match: "DC Peoples Friend", name: "The People's Friend", color: "#9b1450", ink: "#fff" },
-  { id: "scots", match: "DC Scots Magazine", name: "The Scots Magazine", color: "#283372", ink: "#fff" },
-]
 
 const fmtDay = (v) => {
   if (!v) return ""
@@ -50,14 +44,14 @@ const nextPayment = (sub) =>
     .sort((a, b) => new Date(a.data.date) - new Date(b.data.date))[0]?.data || null
 
 const brandOf = (offer) => {
-  const n = (offer?.path || offer?.name || offer?.data?.name || "").replace(/^\/offers2\//, "")
-  return BRANDS.find((b) => n.startsWith(b.match)) || { id: "other", name: "Subscription", color: "#1f2937", ink: "#fff" }
+  const a = offer?.data?.attributes || {}
+  return { id: a.dc_title__limio || "other", name: a.dc_title_name__limio || a.display_name__limio || "Subscription", image: a.dc_title_image__limio || "" }
 }
 
 const withSub = (url, id) => (url || "#") + ((url || "").includes("?") ? "&" : "?") + "subId=" + encodeURIComponent(id)
 
 const DcAccount = () => {
-  const p = { heading: "My DC Thomson account", intro: "Every subscription, every title, one login.", emptyText: "No subscriptions yet. Bought as a guest? Use the box above to link it.", ...(useStaticProps() || {}) }
+  const p = { heading: "My DC Thomson account", intro: "Every subscription, every title, one login.", emptyText: "No subscriptions on this account yet. Bought as a guest? Enter the subscription number from your confirmation email in the box on this page.", ...(useStaticProps() || {}) }
   const { attributes = {} } = useUser() || {}
   const { subscriptions = [] } = useSubscriptions() || {}
   const { initiateCheckout } = useBasket() || {}
@@ -82,6 +76,7 @@ const DcAccount = () => {
             nextDate: pay?.date,
             nextAmount: pay ? fmtMoney(pay.amount, pay.currency) : "",
             created: s.created,
+            endDate: s.end || s.data?.end || s.termEndDate || (s.schedule || []).map((x) => x?.data?.date).filter(Boolean).sort().pop(),
           }
         })
         .sort((x, y) => new Date(y.created || 0) - new Date(x.created || 0)),
@@ -124,7 +119,7 @@ const DcAccount = () => {
           const soon = days !== null && days <= remind && r.auto && r.status !== "cancelled"
           return (
             <article key={r.id} className={`dca-card${r.status === "cancelled" ? " dca-card--off" : ""}`}>
-              <div className="dca-brand" style={{ background: r.brand.color, color: r.brand.ink }}>{r.brand.name}</div>
+              <div className="dca-brand">{r.brand.image ? <img src={r.brand.image} alt="" /> : null}<span>{r.brand.name}</span></div>
               <div className="dca-body">
                 <div className="dca-row">
                   <div>
@@ -143,11 +138,17 @@ const DcAccount = () => {
                     Renewal reminder: this renews in {days} day{days === 1 ? "" : "s"}. You can change or cancel it below at any time before then.
                   </p>
                 )}
+                {r.status === "cancelled" && (
+                  <div className="dca-ended">
+                    {r.endDate ? <span>Cancelled. You'll keep receiving issues until {fmtDay(r.endDate)}.</span> : <span>Cancelled.</span>}
+                    <a href={p.shopUrl}>Resubscribe</a>
+                  </div>
+                )}
                 {r.status !== "cancelled" && (
                   <div className="dca-actions">
                     {p.addressUrl ? <a href={withSub(p.addressUrl, r.id)}>Change address</a> : null}
                     <a href={withSub(p.paymentUrl, r.id)}>Payment method</a>
-                    <button onClick={() => startChange(r)} disabled={busy === r.id}>{busy === r.id ? "…" : "Change or renew"}</button>
+                    <button onClick={() => startChange(r)} disabled={busy === r.id}>{busy === r.id ? "…" : r.auto ? "Change plan" : "Renew"}</button>
                     <a className="dca-cancel" href={withSub(p.cancelUrl, r.id)}>Cancel</a>
                   </div>
                 )}

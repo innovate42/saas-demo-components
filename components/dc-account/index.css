@@ -7,7 +7,8 @@
 .dca-list { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
 .dca-card { display: grid; grid-template-columns: 150px 1fr; border: 1px solid #d3d3d3; border-radius: 10px; overflow: hidden; background: #fff; }
 .dca-card--off { opacity: .6; }
-.dca-brand { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 16px; padding: 12px; }
+.dca-brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; background: #f3f4f6; }
+.dca-brand img { width: 90px; height: 110px; object-fit: contain; }
 .dca-body { padding: 16px 18px; }
 .dca-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .dca-body h2 { margin: 0; font-size: 18px; }
@@ -23,3 +24,8 @@
 .dca-actions button { background: #1f2937; color: #fff; }
 .dca-actions .dca-cancel { border-color: #ac1d35; color: #ac1d35; }
 @media (max-width: 640px) { .dca-card { grid-template-columns: 1fr; } .dca-next { text-align: left; } }
+
+.dca-ended { margin-top: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #444; }
+.dca-ended a { font-weight: 700; color: #283372; }
+.dca-card--off { opacity: 1; }
+.dca-card--off .dca-brand img { filter: grayscale(1); opacity: .7; }
