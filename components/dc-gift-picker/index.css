@@ -1,0 +1,14 @@
+.dcgp { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 4px 16px 8px; --dcgp-on: #1f2937; --dcgp-accent: #d6075c; }
+.dcgp--beano { --dcgp-accent: #ac1d35; }
+.dcgp-switch { display: inline-flex; border: 1px solid var(--dcgp-on); border-radius: 40px; padding: 3px; background: #fff; }
+.dcgp-switch button { border: 0; background: transparent; padding: 8px 18px; border-radius: 40px; font: 600 14px Poppins, sans-serif; cursor: pointer; color: var(--dcgp-on); }
+.dcgp-switch button.on { background: var(--dcgp-on); color: #fff; }
+.dcgp-switch button:focus-visible { outline: 3px solid #fee330; outline-offset: 2px; }
+.dcgp-form { margin-top: 12px; background: #fff; border: 2px dashed var(--dcgp-accent); border-radius: 12px; padding: 16px; max-width: 760px; }
+.dcgp-lead { margin: 0 0 12px; font-size: 14px; }
+.dcgp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.dcgp-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.dcgp-grid label.wide { grid-column: 1 / -1; }
+.dcgp-grid input, .dcgp-grid select, .dcgp-grid textarea { border: 1px solid #d3d3d3; border-radius: 8px; padding: 10px; font: 400 14px Poppins, sans-serif; }
+.dcgp-grid small { font-weight: 400; color: #777; font-size: 11px; text-align: right; }
+@media (max-width: 560px) { .dcgp-grid { grid-template-columns: 1fr; } .dcgp-switch { width: 100%; } .dcgp-switch button { flex: 1; } }

@@ -15,3 +15,17 @@
 
 .dcad-warn { background: #fff7cc; border-left: 4px solid #fee330; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
 .dcad-back { font-size: 13px; color: #555; }
+.dcad-lookup { background: #f3f4f6; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; position: relative; }
+.dcad-lookup label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.dcad-lookup__row { display: flex; align-items: center; gap: 8px; }
+.dcad-lookup__row input { flex: 1; border: 1px solid #d3d3d3; border-radius: 8px; padding: 10px; font: 400 14px Poppins, sans-serif; }
+.dcad-results { list-style: none; margin: 6px 0 0; padding: 0; background: #fff; border: 1px solid #d3d3d3; border-radius: 8px; max-height: 220px; overflow-y: auto; }
+.dcad-results button { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #f0f0f0; padding: 9px 12px; font: 400 13px Poppins, sans-serif; cursor: pointer; color: #000; border-radius: 0; display: block; }
+.dcad-results button:hover { background: #f8f8f8; }
+.dcad-results span { color: #777; margin-left: 6px; }
+.dcad-hint { margin: 6px 0 0; font-size: 12px; color: #666; }
+.dcad-spin { width: 16px; height: 16px; border: 2px solid #283372; border-right-color: transparent; border-radius: 50%; animation: dcad-spin .7s linear infinite; }
+@keyframes dcad-spin { to { transform: rotate(360deg); } }
+.dcad-all { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; font-weight: 600; background: #eef6e6; border-radius: 10px; padding: 12px 14px; }
+.dcad-all input { margin-top: 3px; width: 18px; height: 18px; }
+.dcad-all small { display: block; font-weight: 400; color: #555; font-size: 12px; margin-top: 2px; }
