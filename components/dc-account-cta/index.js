@@ -16,6 +16,7 @@ const DcAccountCta = () => {
   const { useCheckoutSelector } = useCompleteCheckoutSession?.() || {}
   const order = useCheckoutSelector?.((s) => s?.order) || {}
   const { subscriptions = [] } = useSubscriptions?.() || {}
+  const email = order?.customerDetails?.email || ""
 
   const refs = Array.from(new Set([
     order?.sub_reference, order?.subscriptionReference,
@@ -34,9 +35,10 @@ const DcAccountCta = () => {
   return (
     <div className={`dcac dcac--${skin}`}>
       <h2>Manage everything in one place</h2>
-      <p>Set up your DC Thomson account to change your address, renew, pause or cancel any subscription, across every title.</p>
+      <p>One DC Thomson account to change your address, update your card, renew or cancel any subscription, across every title.</p>
       {refs.length > 0 && <p className="dcac-refs">Your subscription{refs.length > 1 ? "s" : ""}: <strong>{refs.join(", ")}</strong></p>}
       <a href={href}>Set up your account</a>
+      {email && <p className="dcac-how">Create a password for <strong>{email}</strong>, it takes a minute.</p>}
     </div>
   )
 }

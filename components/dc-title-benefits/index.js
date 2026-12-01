@@ -1,20 +1,26 @@
 import React from "react"
 import { useCampaign } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
-import { useSelectedTitle } from "./titles"
+import { useSelectedTitle, isAutoRenew } from "./titles"
 import "./index.css"
 
-/* "Top reasons to subscribe" for the selected title, from dc_title_reasons__limio (an HTML <ul>). */
+/*
+ * The selected title's reasons list, from dc_title_reasons__limio (an HTML <ul>).
+ * Heading from dc_title_reasons_heading__limio; otherwise "Top reasons to subscribe"
+ * for subscriptions and "Why you'll love it" for one-off products like an annual.
+ */
 const DcTitleBenefits = () => {
   const { offers = [] } = useCampaign() || {}
   const { skin = "dct" } = useStaticProps() || {}
   const title = useSelectedTitle(offers)
   const items = ((title?.reasons || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<[^>]+>/g, "").trim()).filter(Boolean)
   if (!items.length) return null
+  const subscribable = title.offers.some(isAutoRenew)
+  const heading = title.reasonsHeading || (subscribable ? `Top reasons to subscribe to ${title.name}` : `Why you'll love the ${title.name}`)
 
   return (
     <section className={`dctb dctb--${skin}`}>
-      <h2>Top reasons to subscribe to {title.name}</h2>
+      <h2>{heading}</h2>
       <ul>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
     </section>
   )

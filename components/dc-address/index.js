@@ -26,9 +26,10 @@ const DcAddress = () => {
   const [state, setState] = useState("idle")
   useEffect(() => {
     if (cur && Object.keys(cur).length && !form.address1) {
-      setForm((f) => ({ ...f, firstName: cur.firstName || "", lastName: cur.lastName || "", country: cur.country || "GB" }))
+      setForm((f) => ({ ...f, firstName: cur.firstName || "", lastName: cur.lastName || "", address1: cur.address1 || "", address2: cur.address2 || "", city: cur.city || "", postalCode: cur.postalCode || cur.postcode || "", country: cur.country || "GB" }))
     }
-  }, [cur?.firstName, cur?.lastName])
+  }, [cur?.firstName, cur?.address1])
+  const countryChanged = cur?.country && form.country && cur.country !== form.country
 
   const submit = async (e) => {
     e.preventDefault()
@@ -52,7 +53,7 @@ const DcAddress = () => {
       )}
       {state === "done" ? (
         <div className="dcad-done">
-          <p>Thanks, your new address is saved. Upcoming issues will go there.</p>
+          <p>Thanks, your new address is saved. Your next available issue, usually within 7 to 10 days, will go to the new address. Issues already in the post will arrive at the old one.</p>
           <a href={returnUrl}>Back to My Account</a>
         </div>
       ) : (
@@ -72,9 +73,10 @@ const DcAddress = () => {
               </select>
             </label>
           </div>
-          {state === "error" && <p className="dcad-err">Sorry, we couldn't save that. Please try again.</p>}
+          {countryChanged && <p className="dcad-warn">Moving abroad changes your delivery region, and the price may change at your next renewal. We'll confirm by email.</p>}
+          {state === "error" && <p className="dcad-err" role="alert">Sorry, we couldn't save that. Please try again.</p>}
           <div className="dcad-actions">
-            <a href={returnUrl}>Cancel</a>
+            <a className="dcad-back" href={returnUrl}>Back without saving</a>
             <button type="submit" disabled={state === "busy"}>{state === "busy" ? "Saving…" : "Save new address"}</button>
           </div>
         </form>

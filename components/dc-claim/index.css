@@ -13,3 +13,8 @@
 .dcc-manual label { display: block; margin-bottom: 6px; }
 .dcc-manual__row { display: flex; gap: 8px; }
 .dcc-manual input { flex: 1; border: 1px solid #d3d3d3; border-radius: 6px; padding: 10px; font: 14px Poppins, sans-serif; }
+
+.dcc-pending { color: #555; }
+.dcc-busy { display: flex; align-items: center; gap: 8px; }
+.dcc-spin { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dcc-spin .7s linear infinite; }
+@keyframes dcc-spin { to { transform: rotate(360deg); } }
