@@ -12,7 +12,7 @@ const DcTitleHero = () => {
   const [open, setOpen] = useState(false)
   if (!title) return null
 
-  const lead = [...title.offers].sort(byCatalogOrder)[0]
+  const lead = [...title.offers.filter((o) => !attrs(o).is_gift__limio)].sort(byCatalogOrder)[0]
   const la = attrs(lead)
   const chip = lead ? `${la.display_name__limio} for ${la.display_price__limio || gbp(priceValue(lead))}` : ""
 

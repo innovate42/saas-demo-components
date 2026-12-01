@@ -43,6 +43,12 @@
         }
       ],
       "default": "checkout"
+    },
+    {
+      "id": "giftCheckoutUrl",
+      "label": "Gift checkout URL (blank = the gift offer's checkout)",
+      "type": "string",
+      "default": ""
     }
   ]
 }

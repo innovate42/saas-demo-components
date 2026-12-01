@@ -20,3 +20,5 @@
   #dcgc-print, #dcgc-print * { visibility: visible !important; }
   #dcgc-print { position: fixed; inset: 40px; box-shadow: none; }
 }
+.dcgc-code { margin: 14px auto 8px; font-size: 14px; background: #fff; border: 1px dashed var(--dcgc-accent); border-radius: 8px; padding: 8px 12px; display: inline-block; }
+.dcgc-code strong { font-size: 18px; letter-spacing: .1em; }

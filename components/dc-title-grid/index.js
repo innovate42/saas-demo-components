@@ -15,10 +15,11 @@ const DcTitleGrid = () => {
     <div className={`dctg dctg--${skin}`}>
       <div className="dctg-grid">
         {titles.map((t) => {
-          const uk = t.offers.filter((o) => (attrs(o).dc_region__limio || "uk") === "uk")
-          const lead = [...(uk.length ? uk : t.offers)].sort(byCatalogOrder)[0]
+          const own = t.offers.filter((o) => !attrs(o).is_gift__limio)
+          const uk = own.filter((o) => (attrs(o).dc_region__limio || "uk") === "uk")
+          const lead = [...(uk.length ? uk : own.length ? own : t.offers)].sort(byCatalogOrder)[0]
           const la = attrs(lead)
-          const single = t.offers.length === 1
+          const single = own.length === 1
           const save = saveOf(lead)
           const href = `${detailUrl}${detailUrl.includes("?") ? "&" : "?"}title=${encodeURIComponent(t.slug)}`
           const price = la.display_price__limio || gbp(priceValue(lead))
