@@ -237,7 +237,7 @@ const DcPricing = () => {
         <section className="dcp-reasons">
           <h2>{reasonsHeading}</h2>
           <ul>
-            {reasons.map((r, i) => <li key={i}>{r}</li>)}
+            {reasons.map((r, i) => <li key={r?.id || i}>{typeof r === "string" ? r : r?.label}</li>)}
           </ul>
           {nextIssueNote && <p className="dcp-next">{nextIssueNote}</p>}
         </section>
