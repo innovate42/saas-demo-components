@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useBasket, useCampaign, sanitiseHTML } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
 import { useSelectedTitle, attrs, priceValue, gbp, isAutoRenew, byCatalogOrder, renewalOf } from "./titles"
@@ -17,6 +17,14 @@ const REGIONS = [
   { id: "row", label: "Rest of world", flag: "🌍" },
   { id: "digital", label: "Digital", flag: "📱" },
 ]
+/** Gift choice written by dc-gift-picker (sessionStorage "dc-gift"). */
+const readGift = () => {
+  try { return JSON.parse(window.sessionStorage.getItem("dc-gift") || "null") } catch (e) { return null }
+}
+const giftFields = (g) => g?.gift ? {
+  dc_gift: "true", dc_gift_title: g.titleName || g.title || "", dc_gift_recipient: g.recipientName || "",
+  dc_gift_message: g.message || "", dc_gift_start_date: g.startDate || "", dc_gift_start_issue: g.startIssue || "",
+} : null
 const regionOf = (o) => attrs(o).dc_region__limio || "uk"
 const ticks = (s) => ((s || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<\/?li[^>]*>/gi, ""))
 const plain = (s) => (s || "").replace(/<[^>]+>/g, "").trim()
@@ -42,6 +50,20 @@ const DcOfferTabs = () => {
   const [payment, setPayment] = useState("auto")
   const [busy, setBusy] = useState("")
   const [error, setError] = useState("")
+  const [gift, setGift] = useState(null)
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined
+    const sync = () => {
+      const g = readGift()
+      const mine = g?.gift && g.title === title?.slug ? g : null
+      setGift(mine)
+      if (mine) setPayment("oneoff")
+    }
+    sync()
+    window.addEventListener("dc-gift-change", sync)
+    return () => window.removeEventListener("dc-gift-change", sync)
+  }, [title?.slug])
 
   const inBasket = new Set((orderItems || []).map((i) => i?.offer?.path).filter(Boolean))
   const inRegion = useMemo(() => list.filter((o) => regionOf(o) === region), [list, region])
@@ -55,7 +77,10 @@ const DcOfferTabs = () => {
     setError("")
     try {
       if ((orderItems?.length || 0) > 0 && addOfferToBasket) await addOfferToBasket({ offer, quantity: 1 })
-      else await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
+      else {
+        const customFields = giftFields(gift)
+        await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }], ...(customFields ? { customFields } : {}) } })
+      }
       if (action === "checkout" && navigateToCheckout) await navigateToCheckout()
     } catch (e) {
       console.error("dc-offer-tabs: could not add the offer", e)
@@ -69,7 +94,7 @@ const DcOfferTabs = () => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return
     const next = (i + (e.key === "ArrowRight" ? 1 : -1) + regions.length) % regions.length
     setRegion(regions[next].id)
-    setPayment("auto")
+    setPayment(gift ? "oneoff" : "auto")
     tabRefs.current[next]?.focus()
   }
 
@@ -83,7 +108,7 @@ const DcOfferTabs = () => {
             <button key={r.id} ref={(el) => (tabRefs.current[i] = el)} role="tab" id={`dcot-tab-${r.id}`}
               aria-selected={region === r.id} aria-controls="dcot-panel" tabIndex={region === r.id ? 0 : -1}
               className={region === r.id ? "on" : ""} onKeyDown={(e) => onTabKey(e, i)}
-              onClick={() => { setRegion(r.id); setPayment("auto") }}>
+              onClick={() => { setRegion(r.id); setPayment(gift ? "oneoff" : "auto") }}>
               <span className="dcot-flag" aria-hidden="true">{r.flag}</span>{r.label}
             </button>
           ))}
@@ -121,7 +146,7 @@ const DcOfferTabs = () => {
                   </ul>
                 </div>
                 <button className="dcot-cta" disabled={busy === o.path || (action === "basket" && added)} onClick={() => buy(o)} aria-busy={busy === o.path}>
-                  {busy === o.path ? <span className="dcot-spin" aria-label="Adding" /> : action === "basket" && added ? "In your basket ✓" : action === "basket" ? "Add to basket" : a.cta_text__limio || (isAutoRenew(o) ? "Subscribe" : "Buy now")}
+                  {busy === o.path ? <span className="dcot-spin" aria-label="Adding" /> : action === "basket" && added ? "In your basket ✓" : action === "basket" ? (gift ? "Add gift to basket" : "Add to basket") : gift ? "Buy as a gift" : a.cta_text__limio || (isAutoRenew(o) ? "Subscribe" : "Buy now")}
                 </button>
               </article>
             )

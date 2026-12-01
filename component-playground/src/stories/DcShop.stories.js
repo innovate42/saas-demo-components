@@ -5,6 +5,9 @@ import DcTitleHero from "../../../components/dc-title-hero/index"
 import DcOfferTabs from "../../../components/dc-offer-tabs/index"
 import DcTitleBenefits from "../../../components/dc-title-benefits/index"
 import DcBasketBar from "../../../components/dc-basket-bar/index"
+import DcGiftPicker from "../../../components/dc-gift-picker/index"
+import DcGiftCertificate from "../../../components/dc-gift-certificate/index"
+import DcAddress from "../../../components/dc-address/index"
 import dcOffers from "../../data/dcOffers.json"
 
 // Real DC offers exported from saas-dev (component-playground/data/dcOffers.json).
@@ -33,6 +36,7 @@ export const BeanoProductPage = {
       <Page value={shop(labelled("dcbeano"))}>
         <div style={{ background: "#fff" }}>
           <C props={{ skin: "beano" }}><DcTitleHero /></C>
+          <C props={{ skin: "beano" }}><DcGiftPicker /></C>
           <C props={{ skin: "beano", action: "checkout" }}><DcOfferTabs /></C>
           <C props={{ skin: "beano" }}><DcTitleBenefits /></C>
         </div>
@@ -72,3 +76,42 @@ const detail = (slug) => () => {
 export const TitleDetailPeoplesFriend = { render: detail("peoples-friend") }
 export const TitleDetailScots = { render: detail("scots-magazine") }
 export const TitleDetailAnnual = { render: detail("beano-annual") }
+
+// Gift mode pre-selected (as if the shopper chose "As a gift").
+export const BeanoGiftMode = {
+  render: () => {
+    withTitle(null)
+    try {
+      window.sessionStorage.setItem("dc-gift", JSON.stringify({ gift: true, title: "beano", titleName: "Beano", titleImage: "https://cms.dcthomsonshop.co.uk/wp-content/uploads/2026/06/Beano-Comic-Subscription-cat-JUNE.png", recipientName: "Sam", message: "Happy Christmas Sam! Lots of laughs all year. Love, Auntie Jo", startDate: "2026-12-23", startIssue: "4368" }))
+    } catch (e) {}
+    return (
+      <Page value={shop(labelled("dcbeano"))}>
+        <div style={{ background: "#fff" }}>
+          <C props={{ skin: "beano" }}><DcGiftPicker /></C>
+          <C props={{ skin: "beano", action: "checkout" }}><DcOfferTabs /></C>
+        </div>
+      </Page>
+    )
+  },
+}
+
+export const GiftCertificate = {
+  render: () => {
+    try {
+      window.sessionStorage.setItem("dc-gift", JSON.stringify({ gift: true, title: "beano", titleName: "Beano", titleImage: "https://cms.dcthomsonshop.co.uk/wp-content/uploads/2026/06/Beano-Comic-Subscription-cat-JUNE.png", recipientName: "Sam", message: "Happy Christmas Sam! Lots of laughs all year. Love, Auntie Jo", startDate: "2026-12-23", startIssue: "4368" }))
+    } catch (e) {}
+    return <Page value={shop(labelled("dcbeano"))}><C props={{ skin: "beano" }}><DcGiftCertificate /></C></Page>
+  },
+}
+
+const subsFor = (names) => names.map((n, i) => {
+  const o = dcOffers.find((x) => x.name === n)
+  return { id: `sub-demo-${i}`, name: `A-S0000${i + 1}`, status: "active", offers: [{ data: { offer: o } }], schedule: [] }
+})
+export const ChangeAddress = {
+  render: () => {
+    const u = new URL(window.location.href); u.searchParams.set("subId", "sub-demo-0"); window.history.replaceState({}, "", u.toString())
+    const value = { ...shop([]), subscriptions: subsFor(["DC Beano UK 5 Issues", "DC Peoples Friend UK 5 Issues", "DC Scots Magazine UK 3 Issues"]) }
+    return <Page value={value}><div style={{ background: "#fff" }}><C props={{ skin: "dct", returnUrl: "/dc-account" }}><DcAddress /></C></div></Page>
+  },
+}

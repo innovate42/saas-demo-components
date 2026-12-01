@@ -1,0 +1,30 @@
+{
+  "name": "@limio/dc-gift-certificate",
+  "version": "1.0.0",
+  "description": "Order-complete gift certificate: recipient, message, first issue and title cover, from the order's gift customFields, with print / save as PDF.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    }
+  ]
+}
