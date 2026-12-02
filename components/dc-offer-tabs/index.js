@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import { useBasket, useCampaign, sanitiseHTML } from "@limio/sdk"
+import { getCurrentBasketId } from "@limio/shop/src/shop/checkout/basket"
 import { useStaticProps } from "./componentStaticProps"
 import {
   useSelectedTitle, useCountry, countryName, attrs, priceValue, gbp, isAutoRenew, isGiftOffer,
@@ -89,7 +90,9 @@ const DcOfferTabs = () => {
         return
       }
       // Never add a paid subscription to a gift basket: start a new one.
-      if (orderItems?.length && !basketHasGift && addOfferToBasket) await addOfferToBasket({ offer, quantity: 1 })
+      // Add to the session basket when there is one (useBasket alone may not have loaded it).
+      const hasBasket = !!(orderItems?.length || getCurrentBasketId?.())
+      if (hasBasket && !basketHasGift && addOfferToBasket) await addOfferToBasket({ offer, quantity: 1 })
       else await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
       if (action === "checkout" && navigateToCheckout) await navigateToCheckout()
     } catch (e) {
