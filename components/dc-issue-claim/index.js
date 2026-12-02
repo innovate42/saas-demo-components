@@ -29,17 +29,26 @@ const offerOf = (sub) => {
 }
 const fmtDay = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
 
-/** The issues already sent: the next issue minus one, two, three… frequency steps. */
+/**
+ * The issues already sent. The catalog date can be any issue, so first move it to the
+ * next issue on or after today (as dc-account does), then count back by frequency.
+ */
 export const recentIssues = (attrs, count, today = new Date()) => {
-  const next = attrs.dc_title_next_issue__limio ? new Date(attrs.dc_title_next_issue__limio) : null
+  let next = attrs.dc_title_next_issue__limio ? new Date(attrs.dc_title_next_issue__limio) : null
   if (!next || isNaN(next)) return []
   const monthly = attrs.dc_title_frequency__limio === "monthly"
-  const number = Number(attrs.dc_title_next_issue_number__limio) || null
+  const step = (d, n) => {
+    const x = new Date(d)
+    if (monthly) x.setMonth(x.getMonth() + n)
+    else x.setDate(x.getDate() + 7 * n)
+    return x
+  }
+  let number = Number(attrs.dc_title_next_issue_number__limio) || null
+  while (next < today) { next = step(next, 1); if (number) number += 1 }
+  while (step(next, -1) >= today) { next = step(next, -1); if (number) number -= 1 }
   const out = []
   for (let i = 1; out.length < count && i <= count + 8; i++) {
-    const d = new Date(next)
-    if (monthly) d.setMonth(d.getMonth() - i)
-    else d.setDate(d.getDate() - 7 * i)
+    const d = step(next, -i)
     if (d > today) continue
     const id = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
     out.push({ id, date: d, number: number ? number - i : null })
@@ -55,7 +64,7 @@ const ClaimForm = ({ subId, p }) => {
   // A multi-select in the DC offer template (an array); older offers hold "replace,extend".
   const raw = a.dc_claim_remedies__limio
   const remedies = (Array.isArray(raw) ? raw : String(raw || "").split(",")).map((r) => String(r).trim()).filter((r) => REMEDIES[r])
-  const issues = useMemo(() => recentIssues(a, Number(p.issuesShown) || 4), [a.dc_title_next_issue__limio, a.dc_title_frequency__limio, p.issuesShown])
+  const issues = useMemo(() => recentIssues(a, Number(p.issuesShown) || 4), [a.dc_title_next_issue__limio, a.dc_title_next_issue_number__limio, a.dc_title_frequency__limio, p.issuesShown])
   const [issue, setIssue] = useState("")
   const [problem, setProblem] = useState("missing")
   const [remedy, setRemedy] = useState("")
