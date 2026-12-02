@@ -1,7 +1,7 @@
 {
   "name": "@limio/dc-gift-certificate",
   "version": "1.0.0",
-  "description": "Printable gift certificate for Limio's native gift purchase: recipient, message, start date and gift code from the completed order.",
+  "description": "Gift-complete page for Limio native gifting: thank-you hero, the gift as a card (cover, plan, message, send date, gift code with Copy), what happens next, Print certificate and a treat-yourself offer (purchase link with a promo code).",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {
@@ -31,6 +31,30 @@
       "label": "Redeem page URL (printed on the certificate)",
       "type": "string",
       "default": "https://saas-dev-shop.prod.limio.com/dc-redeem"
+    },
+    {
+      "id": "treatHeading",
+      "label": "Treat-yourself heading (blank hides the panel)",
+      "type": "string",
+      "default": "Treat yourself too"
+    },
+    {
+      "id": "treatText",
+      "label": "Treat-yourself text",
+      "type": "string",
+      "default": "Because you've been so generous: 40% off your own first year with code BLACKFRIDAY40."
+    },
+    {
+      "id": "treatCta",
+      "label": "Treat-yourself button",
+      "type": "string",
+      "default": "Get 40% off"
+    },
+    {
+      "id": "treatUrl",
+      "label": "Treat-yourself link (a purchase link with ?pc= works)",
+      "type": "string",
+      "default": ""
     }
   ]
 }

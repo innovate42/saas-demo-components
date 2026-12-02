@@ -194,7 +194,9 @@ export function useCompleteCheckoutSession() {
   }
 
   function useCheckoutSelector(callback) {
-    return callback({ order, completed: true })
+    // Stories can supply their own completed order as window.__dcStoryOrder.
+    const storyOrder = typeof window !== "undefined" && window.__dcStoryOrder
+    return callback({ order: storyOrder || order, completed: true })
   }
 
   return { useCheckoutSelector }
