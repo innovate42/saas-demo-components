@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { useCompleteCheckoutSession } from "@limio/internal-checkout-sdk"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
@@ -16,12 +16,26 @@ const fmt = (iso) => {
   return d && !isNaN(d) ? d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""
 }
 
+// Print only the certificate. Component CSS is auto-scoped to the component, so a
+// rule on body can't live in index.css: add it as a plain style tag instead.
+const PRINT_CSS = "@media print { body * { visibility: hidden !important; } #dcgc-print, #dcgc-print * { visibility: visible !important; } #dcgc-print { position: fixed; inset: 40px; box-shadow: none; } }"
+const usePrintOnlyCertificate = () => {
+  useEffect(() => {
+    const el = document.createElement("style")
+    el.setAttribute("data-dcgc-print", "")
+    el.textContent = PRINT_CSS
+    document.head.appendChild(el)
+    return () => el.remove()
+  }, [])
+}
+
 const DcGiftCertificate = () => {
   const p = useStaticProps() || {}
   const { skin = "dct", redeemUrl = "", treatHeading = "", treatText = "", treatCta = "", treatUrl = "" } = p
   const { useCheckoutSelector } = useCompleteCheckoutSession?.() || {}
   const order = useCheckoutSelector?.((s) => s?.order) || {}
   const [copied, setCopied] = useState(false)
+  usePrintOnlyCertificate()
   const item = (order?.orderItems || []).find((i) => i?.offer?.data?.attributes?.is_gift__limio) || order?.orderItems?.[0]
   const a = item?.offer?.data?.attributes || {}
   if (!(order?.isGift || a.is_gift__limio)) return null
