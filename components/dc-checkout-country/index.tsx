@@ -8,6 +8,11 @@ import packageData from "./package.json"
 // blank: the address lookup only starts once a country is set, and the postal
 // code label reads "Zip". The billing country is only changed while it still
 // holds the form's default (or is empty), never after the shopper picked one.
+//
+// It also keeps the free-text state empty outside the US and Canada. The
+// address lookup fills it with the county ("Surrey"), the page hides that
+// field, and Salesforce rejects a county as BillingStateCode. US and CA use the
+// state dropdown and are left alone.
 
 type Props = { fallbackCountry: string }
 
@@ -37,6 +42,26 @@ function choose(select: HTMLSelectElement, value: string): boolean {
   select.dispatchEvent(new Event("input", { bubbles: true }))
   select.dispatchEvent(new Event("change", { bubbles: true }))
   return true
+}
+
+const STATE_COUNTRIES = ["US", "CA"]
+
+function clearInput(input: HTMLInputElement) {
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set
+  if (setter) setter.call(input, "")
+  else input.value = ""
+  input.dispatchEvent(new Event("input", { bubbles: true }))
+  input.dispatchEvent(new Event("change", { bubbles: true }))
+}
+
+// Empties a free-text state whose group's country has no states.
+function clearStrayStates(form: HTMLFormElement | null) {
+  if (!form) return
+  form.querySelectorAll<HTMLInputElement>("input[name$='.state']").forEach((input) => {
+    const group = input.name.slice(0, -".state".length)
+    const country = form.querySelector<HTMLSelectElement>(`select[name='${group}.country']`)?.value || ""
+    if (input.value && !STATE_COUNTRIES.includes(country.toUpperCase())) clearInput(input)
+  })
 }
 
 function DcCheckoutCountry(reactProps: Partial<Props>): React.JSX.Element | null {
@@ -71,6 +96,24 @@ function DcCheckoutCountry(reactProps: Partial<Props>): React.JSX.Element | null
     }, 300)
     return () => window.clearInterval(timer)
   }, [ctx?.isInPageBuilder, props.fallbackCountry])
+
+  React.useEffect(() => {
+    if (ctx?.isInPageBuilder) return undefined
+    const formOf = () => (ref.current?.closest(FORM) as HTMLFormElement | null) || document.querySelector<HTMLFormElement>(FORM)
+    const timer = window.setInterval(() => clearStrayStates(formOf()), 400)
+    // And once more as the order is submitted, before the form reads its values.
+    const onSubmit = () => clearStrayStates(formOf())
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("button[type='submit']")) onSubmit()
+    }
+    document.addEventListener("submit", onSubmit, true)
+    document.addEventListener("click", onClick, true)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener("submit", onSubmit, true)
+      document.removeEventListener("click", onClick, true)
+    }
+  }, [ctx?.isInPageBuilder])
 
   return <span ref={ref} hidden />
 }
