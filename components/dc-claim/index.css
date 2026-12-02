@@ -1,4 +1,4 @@
-.dcc { font-family: Poppins, system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; --dcc-btn: #283372; --dcc-btn-ink: #fff; }
+.dcc { font-family: Poppins, system-ui, sans-serif; max-width: 960px; margin: 16px auto 0; padding: 0 16px; --dcc-btn: #283372; --dcc-btn-ink: #fff; }
 .dcc--beano { --dcc-btn: #fee330; --dcc-btn-ink: #1f2937; }
 .dcc-box { background: #fff; border: 1px solid #d3d3d3; border-radius: 10px; padding: 22px; text-align: center; }
 .dcc-box h2 { margin: 0 0 8px; font-size: 22px; }
@@ -17,3 +17,13 @@
 .dcc-busy { display: flex; align-items: center; gap: 8px; }
 .dcc-spin { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dcc-spin .7s linear infinite; }
 @keyframes dcc-spin { to { transform: rotate(360deg); } }
+
+/* Compact guest prompt; scoped hard so the page's own input/button rules don't squash it. */
+.dcc-prompt { margin: 0; font-size: 14px; color: #374151; text-align: right; }
+body .dcc .dcc-link { background: none !important; border: 0 !important; padding: 0 !important; width: auto !important; min-height: 0 !important; color: #283372 !important; font: 700 14px Poppins, sans-serif !important; text-decoration: underline; cursor: pointer; }
+body .dcc .dcc-manual { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; max-width: 560px; margin-left: auto; }
+body .dcc .dcc-manual label { font-weight: 600; font-size: 14px; }
+body .dcc .dcc-manual__row { display: flex !important; gap: 8px; align-items: stretch; }
+body .dcc .dcc-manual input { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; height: 44px; border: 1px solid #c9ccd6 !important; border-radius: 8px !important; padding: 0 12px !important; background: #fff !important; }
+body .dcc .dcc-manual .dcc-btn { flex: 0 0 auto !important; width: auto !important; height: 44px; padding: 0 22px !important; border-radius: 40px !important; background: var(--dcc-btn) !important; color: var(--dcc-btn-ink) !important; }
+body .dcc .dcc-manual .dcc-btn:disabled { opacity: .45; }
