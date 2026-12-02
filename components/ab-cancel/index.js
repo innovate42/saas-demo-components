@@ -92,13 +92,16 @@ const AbCancel = () => {
   const chosen = reasons.find((reason) => (reason.id || reason.label) === selected)
 
   /* Keep subId on the destination — the change-plan and save-offer pages both
-     resolve which subscription they are acting on from the query string. */
+     resolve which subscription they are acting on from the query string.
+     An option without an id (e.g. "No thanks, cancel" on a save page) passes on
+     the reason chosen on the previous page, so the cancellation records it. */
   const destination = useMemo(() => {
     if (!chosen?.url) return null
     const id = subscription?.id
     if (!id) return chosen.url
+    const incoming = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("reason") || "" : ""
     const sep = chosen.url.indexOf("?") === -1 ? "?" : "&"
-    return `${chosen.url}${sep}subId=${encodeURIComponent(id)}&reason=${encodeURIComponent(chosen.id || "")}`
+    return `${chosen.url}${sep}subId=${encodeURIComponent(id)}&reason=${encodeURIComponent(chosen.id || incoming)}`
   }, [chosen, subscription])
 
   const go = async (event) => {
