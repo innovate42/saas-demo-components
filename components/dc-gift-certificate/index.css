@@ -34,8 +34,3 @@
 .dcgc-treat p { font-size: 14px; margin: 0 0 14px; }
 .dcgc-treat a { display: inline-flex; background: #fee330; color: #1f2937; border-radius: 40px; padding: 11px 20px; font-weight: 700; text-decoration: none; }
 @media (max-width: 820px) { .dcgc-layout { grid-template-columns: 1fr; } .dcgc-next { grid-template-columns: 1fr; } .dcgc-treat { position: static; } .dcgc-hero h1 { font-size: 24px; } }
-@media print {
-  body * { visibility: hidden !important; }
-  #dcgc-print, #dcgc-print * { visibility: visible !important; }
-  #dcgc-print { position: fixed; inset: 40px; box-shadow: none; }
-}

@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-gift-certificate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Gift-complete page for Limio native gifting: thank-you hero, the gift as a card (cover, plan, message, send date, gift code with Copy), what happens next, Print certificate and a treat-yourself offer (purchase link with a promo code).",
   "main": "./index.js",
   "dependencies": {},
