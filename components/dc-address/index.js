@@ -33,8 +33,9 @@ const countryName = (cc) => {
     return cc
   }
 }
+// The subscription's main offer: skip discount entries (a cancel-save adds one).
 const offerOf = (sub) => {
-  const offers = sub?.offers || []
+  const offers = (sub?.offers || []).filter((e) => e?.data?.record_subtype !== "discount" && e?.data?.offer?.data?.record_subtype !== "discount")
   return offers[offers.length - 1]?.data?.offer || null
 }
 
@@ -72,9 +73,13 @@ const usePostcodeLookup = (country) => {
     else timer.current = setTimeout(() => run(text), 250)
   }
   const retrieve = async (id) => {
-    const q = new URLSearchParams({ Key: key, Id: id })
-    const res = await fetch(`${LOQATE}/Retrieve/v1.2/json3.ws?${q}`).then((r) => r.json())
-    return (res?.Items || [])[0] || null
+    try {
+      const q = new URLSearchParams({ Key: key, Id: id })
+      const res = await fetch(`${LOQATE}/Retrieve/v1.2/json3.ws?${q}`).then((r) => r.json())
+      return (res?.Items || [])[0] || null
+    } catch (e) {
+      return null
+    }
   }
   return { enabled: !!key, results, loading, find, retrieve, clear: () => setResults([]) }
 }
