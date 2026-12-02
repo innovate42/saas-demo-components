@@ -10,7 +10,7 @@ import "./index.css"
  *   (dc_title_next_issue__limio, dc_title_next_issue_number__limio) and
  *   frequency (dc_title_frequency__limio: weekly | monthly).
  * - The remedies on offer come from the subscription's offer,
- *   dc_claim_remedies__limio ("replace,extend"), so they can differ per title and
+ *   dc_claim_remedies__limio (["replace", "extend"]), so they can differ per title and
  *   delivery territory (e.g. replacement in the UK, extension abroad).
  * - Submits a data_capture order that the back office (or Advantage) picks up.
  */
@@ -52,7 +52,9 @@ const ClaimForm = ({ subId, p }) => {
   const { subscriptions = [] } = useSubscriptions() || {}
   const sub = (subscriptions || []).find((s) => s?.id === subId)
   const a = offerOf(sub)?.data?.attributes || {}
-  const remedies = (a.dc_claim_remedies__limio || "").split(",").map((r) => r.trim()).filter((r) => REMEDIES[r])
+  // A multi-select in the DC offer template (an array); older offers hold "replace,extend".
+  const raw = a.dc_claim_remedies__limio
+  const remedies = (Array.isArray(raw) ? raw : String(raw || "").split(",")).map((r) => String(r).trim()).filter((r) => REMEDIES[r])
   const issues = useMemo(() => recentIssues(a, Number(p.issuesShown) || 4), [a.dc_title_next_issue__limio, a.dc_title_frequency__limio, p.issuesShown])
   const [issue, setIssue] = useState("")
   const [problem, setProblem] = useState("missing")

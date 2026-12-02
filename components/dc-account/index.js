@@ -134,7 +134,7 @@ const AccountBody = ({ p }) => {
             plan: a.display_name__limio || offer?.data?.name || "Subscription",
             payments: upcomingPayments(s),
             issues: issueDates(a),
-            claimable: !!a.dc_claim_remedies__limio,
+            claimable: Array.isArray(a.dc_claim_remedies__limio) ? a.dc_claim_remedies__limio.length > 0 : !!a.dc_claim_remedies__limio,
             auto: a.autoRenew__limio !== false,
             nextDate: pay?.date,
             nextAmount: pay ? fmtMoney(pay.amount, pay.currency) : "",
