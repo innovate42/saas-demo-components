@@ -103,13 +103,19 @@
       "id": "primaryCta",
       "label": "Primary button",
       "type": "string",
-      "default": "Go to My Account"
+      "default": "Set up your account"
     },
     {
       "id": "primaryHref",
       "label": "Primary link",
       "type": "string",
       "default": "/dc-account"
+    },
+    {
+      "id": "accountNote",
+      "label": "Line above the buttons ({email})",
+      "type": "string",
+      "default": "Create a password for {email} to manage your subscription. It takes a minute."
     },
     {
       "id": "secondaryCta",

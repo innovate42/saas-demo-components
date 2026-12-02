@@ -1,4 +1,5 @@
 import React from "react"
+import { useSubscriptions } from "@limio/sdk"
 import { useCompleteCheckoutSession } from "@limio/internal-checkout-sdk"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
@@ -12,6 +13,9 @@ import "./index.css"
  * CTAs. The first issue date rolls dc_title_next_issue__limio forward by the
  * title's frequency to the first issue on or after today. Gift orders are
  * left to dc-gift-certificate.
+ * Account linking (as dc-account-cta did): links to My Account carry
+ * ?claim=<subscription numbers>, so dc-claim adds the guest order to the
+ * account once the customer signs in or creates a password.
  */
 const attrs = (item) => item?.offer?.data?.attributes || {}
 const longDate = (d) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
@@ -37,11 +41,26 @@ const priceOf = (item) => {
 // order.total is { amount, currency, totalDiscount } on a completed checkout.
 const amountOf = (v) => Number(v && typeof v === "object" ? v.amount : v)
 
+const validRef = (n) => typeof n === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(n)
+const withClaim = (href, refs) => {
+  if (!href || !refs.length) return href
+  try {
+    const u = new URL(href, window.location.href)
+    u.searchParams.set("claim", refs.join(","))
+    return u.toString()
+  } catch (e) {
+    return href
+  }
+}
+
 const DcOrderComplete = () => {
   const p = useStaticProps() || {}
-  const { skin = "dct", eyebrow, heading, subheading, steps = [], primaryCta, primaryHref, secondaryCta, secondaryHref } = p
+  const { skin = "dct", eyebrow, heading, subheading, steps = [], primaryCta, primaryHref, secondaryCta, secondaryHref, accountNote } = p
   const { useCheckoutSelector } = useCompleteCheckoutSession?.() || {}
   const order = useCheckoutSelector?.((s) => s?.order) || {}
+  // claimSubscriptionOwnership() takes the billing system's subscription number.
+  const { subscriptions = [] } = useSubscriptions?.() || {}
+  const refs = Array.from(new Set((subscriptions || []).map((x) => x?.name).filter(validRef)))
   const items = (order?.orderItems || []).filter((i) => i?.offer)
   if (order?.isGift || items.some((i) => attrs(i).is_gift__limio)) return null
 
@@ -89,6 +108,7 @@ const DcOrderComplete = () => {
           })}
         </ul>
         {promo && saved > 0 && <p className="dcoc-promo"><span>{promo}</span> You saved {gbp(saved)} today</p>}
+        {refs.length > 0 && <p className="dcoc-subs"><span>Subscription{refs.length > 1 ? "s" : ""}</span> {refs.join(", ")}</p>}
         {addrLine && <p className="dcoc-addr"><span>Delivering to</span> {addrLine}</p>}
       </div>
 
@@ -100,7 +120,7 @@ const DcOrderComplete = () => {
               <li key={s.id || n}>
                 <b>{fill(s.title, vars)}</b>
                 <span>{fill(s.text, vars)}</span>
-                {s.linkLabel && s.linkHref && <a href={s.linkHref}>{s.linkLabel}</a>}
+                {s.linkLabel && s.linkHref && <a href={s.linkHref === primaryHref ? withClaim(s.linkHref, refs) : s.linkHref}>{s.linkLabel}</a>}
               </li>
             ))}
           </ol>
@@ -109,7 +129,10 @@ const DcOrderComplete = () => {
 
       {(primaryCta || secondaryCta) && (
         <div className="dcoc-ctas">
-          {primaryCta && primaryHref && <a className="dcoc-btn" href={primaryHref}>{primaryCta}</a>}
+          {accountNote && order?.customerDetails?.email && (
+            <p className="dcoc-account-note">{fill(accountNote, { ...vars, email: order.customerDetails.email })}</p>
+          )}
+          {primaryCta && primaryHref && <a className="dcoc-btn" href={withClaim(primaryHref, refs)}>{primaryCta}</a>}
           {secondaryCta && secondaryHref && <a className="dcoc-btn dcoc-btn--ghost" href={secondaryHref}>{secondaryCta}</a>}
         </div>
       )}
