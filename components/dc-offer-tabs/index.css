@@ -1,15 +1,8 @@
 .dcot { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 8px 16px 24px; scroll-margin-top: 16px;
   --dcot-tab: #1f2937; --dcot-badge: #d6075c; --dcot-cta: #283372; --dcot-cta-ink: #fff; --dcot-cta-border: 0; --dcot-tick: #8dc044; }
 .dcot--beano { --dcot-badge: #ac1d35; --dcot-cta: #fee330; --dcot-cta-ink: #1f2937; --dcot-cta-border: 1px solid #000; }
-.dcot-tabs { display: grid; max-width: 480px; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--dcot-tab); border-radius: 8px; overflow: hidden; margin: 8px 0 12px; }
-.dcot-tabs button { border: 0; background: #fff; color: #283372; padding: 10px 6px; font: 400 14px Poppins, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
-.dcot-tabs button.on { background: var(--dcot-tab); color: #fff; font-weight: 600; }
-.dcot-tabs button:focus-visible, .dcot-pay button:focus-visible, .dcot-cta:focus-visible { outline: 3px solid #fee330; outline-offset: 2px; }
-.dcot-pay { display: inline-flex; background: #f3f4f6; border-radius: 40px; padding: 4px; margin-bottom: 14px; }
-.dcot-pay button { border: 0; background: transparent; padding: 7px 16px; border-radius: 40px; font: 500 13px Poppins, sans-serif; cursor: pointer; }
-.dcot-pay button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); font-weight: 700; }
 .dcot-error { background: #fdecef; color: #ac1d35; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
-.dcot-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.dcot-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
 .dcot-cards--n1, .dcot-cards--n2 { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); justify-content: center; }
 .dcot-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .dcot-card.rec { border: 2px solid var(--dcot-badge); }
@@ -29,6 +22,12 @@
 .dcot-spin { width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dcot-spin .7s linear infinite; }
 @keyframes dcot-spin { to { transform: rotate(360deg); } }
 @media (max-width: 560px) {
-  .dcot-tabs button { font-size: 12px; padding: 9px 2px; gap: 4px; }
-  .dcot-cards { grid-template-columns: 1fr; }
+    .dcot-cards { grid-template-columns: 1fr; }
 }
+
+.dcot-modes { display: inline-flex; flex-wrap: wrap; gap: 4px; border: 1px solid var(--dcot-tab); border-radius: 40px; padding: 4px; background: #fff; margin: 4px 0 14px; }
+.dcot-modes button { border: 0; background: transparent; color: var(--dcot-tab); padding: 9px 18px; min-height: 40px; border-radius: 40px; font: 600 14px Poppins, sans-serif; cursor: pointer; }
+.dcot-modes button.on { background: var(--dcot-tab); color: #fff; }
+.dcot-tag { background: #eef2ff; color: #283372; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+@media (max-width: 560px) { .dcot-modes { display: flex; } .dcot-modes button { flex: 1 1 auto; padding: 9px 10px; } }
+.dcot-modes button:focus-visible, .dcot-cta:focus-visible { outline: 3px solid #fee330; outline-offset: 2px; }

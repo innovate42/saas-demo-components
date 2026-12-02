@@ -1,57 +1,103 @@
-import React from "react"
+import React, { useState } from "react"
 import { useCompleteCheckoutSession } from "@limio/internal-checkout-sdk"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
 
 /*
- * Printable gift certificate for Limio's native gift purchase. Reads the
- * completed order: isGift, recipientDetails (firstName, startDate, message) and
- * redeemCode (the gift code). Sits under the stock order-confirmation on the
- * gift-complete page. Shows nothing for a non-gift order.
+ * The gift-complete page for Limio's native gift purchase, in the style of the
+ * stripe-demo club gift pages: a thank-you hero, the gift as a card (cover,
+ * plan, message, send date, gift code with Copy), what happens next, a Print
+ * button (prints only the card) and a "treat yourself" offer, a purchase link
+ * with a promo code. Reads the completed order: isGift, recipientDetails,
+ * redeemCode, order_reference, customerDetails. Shows nothing for a non-gift order.
  */
 const fmt = (iso) => {
   const d = iso ? new Date(iso) : null
-  return d && !isNaN(d) ? d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""
+  return d && !isNaN(d) ? d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : ""
 }
 
 const DcGiftCertificate = () => {
-  const { skin = "dct", redeemUrl = "" } = useStaticProps() || {}
+  const p = useStaticProps() || {}
+  const { skin = "dct", redeemUrl = "", treatHeading = "", treatText = "", treatCta = "", treatUrl = "" } = p
   const { useCheckoutSelector } = useCompleteCheckoutSession?.() || {}
   const order = useCheckoutSelector?.((s) => s?.order) || {}
+  const [copied, setCopied] = useState(false)
   const item = (order?.orderItems || []).find((i) => i?.offer?.data?.attributes?.is_gift__limio) || order?.orderItems?.[0]
   const a = item?.offer?.data?.attributes || {}
-  const isGift = order?.isGift || !!a.is_gift__limio
-  if (!isGift) return null
+  if (!(order?.isGift || a.is_gift__limio)) return null
 
   const r = order?.recipientDetails || {}
+  const name = r.firstName || "them"
   const titleName = a.dc_title_name__limio || item?.offer?.data?.name || "your gift"
   const plan = (a.display_name__limio || "").replace(/^Gift:\s*/i, "")
   const from = order?.customerDetails?.firstName || ""
+  const when = fmt(r.startDate)
+  const redeemHost = redeemUrl.replace(/^https?:\/\//, "")
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(order.redeemCode)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (e) {
+      setCopied(false)
+    }
+  }
 
   return (
     <section className={`dcgc dcgc--${skin}`}>
-      <div className="dcgc-actions">
-        <h2>Your gift certificate</h2>
-        <p>Print it or save it as a PDF to give on the day.</p>
-        <button onClick={() => window.print()}>Print / save as PDF</button>
-      </div>
-      <div className="dcgc-card" id="dcgc-print">
-        <div className="dcgc-ribbon" aria-hidden="true">🎁</div>
-        <p className="dcgc-kicker">A gift for</p>
-        <p className="dcgc-name">{r.firstName || "you"}</p>
-        <div className="dcgc-body">
-          {a.dc_title_image__limio && <img src={a.dc_title_image__limio} alt={titleName} />}
-          <div>
-            <p className="dcgc-title">{titleName}</p>
-            {plan && <p className="dcgc-plan">{plan}</p>}
-            {r.startDate && <p className="dcgc-start">Starts {fmt(r.startDate)}</p>}
+      <header className="dcgc-hero">
+        <span className="dcgc-hero__icon" aria-hidden="true">🎁</span>
+        <h1>Thanks{from ? `, ${from}` : ""}! You've made {name}'s day.</h1>
+        <p>
+          {when ? <>We'll email {name} their gift code on <b>{when}</b>, with your message.</> : <>We'll email {name} their gift code with your message.</>}
+          {order?.order_reference ? <span className="dcgc-ref"> Order {order.order_reference}</span> : null}
+        </p>
+      </header>
+
+      <div className="dcgc-layout">
+        <div className="dcgc-main">
+          <div className="dcgc-card" id="dcgc-print">
+            <div className="dcgc-card__top">
+              {a.dc_title_image__limio && <img src={a.dc_title_image__limio} alt="" />}
+              <div>
+                <p className="dcgc-kicker">A gift for {r.firstName || "you"}</p>
+                <p className="dcgc-title">{titleName}</p>
+                {plan && <p className="dcgc-plan">{plan}, delivered to their door</p>}
+                {when && <p className="dcgc-start">Starts {when}</p>}
+              </div>
+            </div>
+            {r.message && <blockquote className="dcgc-message">“{r.message}”{from && <cite>{from}</cite>}</blockquote>}
+            {order?.redeemCode && (
+              <div className="dcgc-code">
+                <span>Gift code</span>
+                <strong>{order.redeemCode}</strong>
+                {redeemHost && <small>Redeem at {redeemHost}</small>}
+              </div>
+            )}
           </div>
+
+          <div className="dcgc-actions">
+            {order?.redeemCode && (
+              <button type="button" onClick={copy} aria-live="polite">{copied ? "Copied ✓" : "Copy gift code"}</button>
+            )}
+            <button type="button" className="dcgc-secondary" onClick={() => window.print()}>Print certificate</button>
+          </div>
+
+          <ol className="dcgc-next" aria-label="What happens next">
+            <li><b>{when || "On the day"}</b><span>{name} gets an email with the gift code and your message.</span></li>
+            <li><b>They redeem it</b><span>In a couple of clicks{redeemHost ? ` at ${redeemHost}` : ""}, with their delivery address.</span></li>
+            <li><b>The fun arrives</b><span>Issues land through their letterbox. No renewal, nothing to cancel.</span></li>
+          </ol>
         </div>
-        {r.message && <blockquote className="dcgc-message">“{r.message}”</blockquote>}
-        {order?.redeemCode && (
-          <p className="dcgc-code">Gift code <strong>{order.redeemCode}</strong>{redeemUrl ? <><br />Redeem at {redeemUrl.replace(/^https?:\/\//, "")}</> : null}</p>
+
+        {treatHeading && treatUrl && (
+          <aside className="dcgc-treat">
+            <p className="dcgc-treat__h">{treatHeading}</p>
+            {treatText && <p>{treatText}</p>}
+            <a href={treatUrl}>{treatCta || "Treat yourself"}</a>
+          </aside>
         )}
-        {from && <p className="dcgc-from">With love from {from}</p>}
       </div>
     </section>
   )

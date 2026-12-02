@@ -5,7 +5,6 @@ import DcTitleHero from "../../../components/dc-title-hero/index"
 import DcOfferTabs from "../../../components/dc-offer-tabs/index"
 import DcTitleBenefits from "../../../components/dc-title-benefits/index"
 import DcBasketBar from "../../../components/dc-basket-bar/index"
-import DcGiftPicker from "../../../components/dc-gift-picker/index"
 import DcGiftCertificate from "../../../components/dc-gift-certificate/index"
 import DcAddress from "../../../components/dc-address/index"
 import DcCountryPicker from "../../../components/dc-country-picker/index"
@@ -44,7 +43,6 @@ export const BeanoProductPage = {
         <div style={{ background: "#fff" }}>
           <C props={{ skin: "beano" }}><DcCountryPicker /></C>
           <C props={{ skin: "beano" }}><DcTitleHero /></C>
-          <C props={{ skin: "beano" }}><DcGiftPicker /></C>
           <C props={{ skin: "beano", action: "checkout" }}><DcOfferTabs /></C>
           <C props={{ skin: "beano" }}><DcTitleBenefits /></C>
         </div>
@@ -116,16 +114,14 @@ export const ShopGridFromUSA = {
 }
 
 // Gift mode pre-selected (as if the shopper chose "As a gift").
+// Gift mode opened by link (?buy=gift).
 export const BeanoGiftMode = {
   render: () => {
     withTitle(null)
-    try {
-      window.sessionStorage.setItem("dc-gift", JSON.stringify({ gift: true, title: "beano" }))
-    } catch (e) {}
+    const u = new URL(window.location.href); u.searchParams.set("buy", "gift"); window.history.replaceState({}, "", u.toString())
     return (
       <Page value={shop(labelled("dcbeano"))}>
         <div style={{ background: "#fff" }}>
-          <C props={{ skin: "beano" }}><DcGiftPicker /></C>
           <C props={{ skin: "beano", action: "checkout" }}><DcOfferTabs /></C>
         </div>
       </Page>
@@ -133,12 +129,24 @@ export const BeanoGiftMode = {
   },
 }
 
-export const GiftCertificate = {
+export const GiftConfirmation = {
   render: () => {
-    try {
-      window.sessionStorage.setItem("dc-gift", JSON.stringify({ gift: true, title: "beano", titleName: "Beano", titleImage: "https://cms.dcthomsonshop.co.uk/wp-content/uploads/2026/06/Beano-Comic-Subscription-cat-JUNE.png", recipientName: "Sam", message: "Happy Christmas Sam! Lots of laughs all year. Love, Auntie Jo", startDate: "2026-12-23", startIssue: "4368" }))
-    } catch (e) {}
-    return <Page value={shop(labelled("dcbeano"))}><C props={{ skin: "beano" }}><DcGiftCertificate /></C></Page>
+    const gift = dcOffers.find((o) => o.name === "DC Beano Gift 25 Issues")
+    window.__dcStoryOrder = {
+      isGift: true,
+      order_reference: "7U4Q36373BQ0",
+      redeemCode: "Y8jYpz3QZiv",
+      customerDetails: { firstName: "Jo" },
+      recipientDetails: { firstName: "Sam", startDate: "2026-12-23", message: "Happy Christmas Sam! Lots of laughs all year. Love, Auntie Jo" },
+      orderItems: [{ offer: gift, quantity: 1 }],
+    }
+    return (
+      <Page value={shop([])}>
+        <div style={{ background: "#fff" }}>
+          <C props={{ skin: "beano", redeemUrl: "https://saas-dev-shop.prod.limio.com/dc-redeem", treatHeading: "Treat yourself too", treatText: "Because you've been so generous: 40% off your own first year with code BLACKFRIDAY40.", treatCta: "Get 40% off", treatUrl: "/dc-checkout?purchase=%2Foffers2%2FDC%20Beano%20UK%205%20Issues&pc=BLACKFRIDAY40" }}><DcGiftCertificate /></C>
+        </div>
+      </Page>
+    )
   },
 }
 

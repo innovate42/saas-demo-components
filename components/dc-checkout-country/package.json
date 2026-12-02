@@ -1,0 +1,20 @@
+{
+  "name": "@limio/dc-checkout-country",
+  "version": "1.0.0",
+  "description": "Custom subcomponent for the stock checkout form. Pre-selects the delivery country (and the billing country, while still on the default) from the shopper's country: their choice in dc-country-picker, else the limio-country IP cookie. Without it the delivery country starts blank, so the address lookup (Loqate) never starts and a US shopper sees United Kingdom. Renders nothing.",
+  "main": "./index.tsx",
+  "isCustomSubcomponent": true,
+  "scripts": {
+    "build": "yarn component:webpack"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "fallbackCountry", "label": "Country when the shopper's country isn't known or isn't allowed", "type": "string", "default": "GB" }
+  ]
+}
