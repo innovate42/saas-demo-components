@@ -1,5 +1,5 @@
 import React from "react"
-import { useCampaign } from "@limio/sdk"
+import { useCampaign, sanitiseHTML } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
 import { useSelectedTitle, isAutoRenew, Skeleton } from "./titles"
 import "./index.css"
@@ -14,7 +14,7 @@ const DcTitleBenefits = () => {
   const { skin = "dct" } = useStaticProps() || {}
   const title = useSelectedTitle(offers)
   if (title === undefined) return <Skeleton lines={4} />
-  const items = ((title?.reasons || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<[^>]+>/g, "").trim()).filter(Boolean)
+  const items = ((title?.reasons || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<\/?li[^>]*>/gi, "").trim()).filter(Boolean)
   if (!items.length) return null
   const subscribable = title.offers.some(isAutoRenew)
   const heading = title.reasonsHeading || (subscribable ? `Top reasons to subscribe to ${title.name}` : `Why you'll love the ${title.name}`)
@@ -22,7 +22,7 @@ const DcTitleBenefits = () => {
   return (
     <section className={`dctb dctb--${skin}`}>
       <h2>{heading}</h2>
-      <ul>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
+      <ul>{items.map((t, i) => <li key={i} dangerouslySetInnerHTML={{ __html: sanitiseHTML(t) }} />)}</ul>
     </section>
   )
 }
