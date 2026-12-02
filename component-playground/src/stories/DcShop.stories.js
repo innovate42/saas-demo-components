@@ -156,14 +156,14 @@ export const OrderComplete = {
     const trial = dcOffers.find((o) => o.name === "DC Beano UK 5 Issues")
     window.__dcStoryOrder = {
       order_reference: "26G1QRKAEJMG",
-      customerDetails: { firstName: "Amaury" },
+      customerDetails: { firstName: "Amaury", email: "reader@example.com" },
       total: { amount: 0.6, currency: "GBP", totalDiscount: 0.4 },
       orderDiscount: { name: "BLACKFRIDAY40" },
       deliveryDetails: { address1: "444 Kingston Road", city: "Epsom", postalCode: "KT19 0DN" },
       orderItems: [{ offer: trial, quantity: 1 }],
     }
     return (
-      <Page value={shop([])}>
+      <Page value={{ ...shop([]), subscriptions: subsFor(["DC Beano UK 5 Issues"]) }}>
         <div style={{ background: "#fff" }}>
           <C props={{ skin: "beano" }}><DcOrderComplete /></C>
         </div>

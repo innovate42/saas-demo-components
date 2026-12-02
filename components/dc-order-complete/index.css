@@ -1,7 +1,7 @@
 .dcoc { font-family: Poppins, system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; color: #1f2937;
   --dcoc-accent: #283372; --dcoc-soft: #f4f5fa; --dcoc-btn: #283372; --dcoc-btn-ink: #fff; --dcoc-tick: #8dc044; }
 .dcoc--beano { --dcoc-accent: #ac1d35; --dcoc-soft: #fff7cc; --dcoc-btn: #fee330; --dcoc-btn-ink: #1f2937; --dcoc-tick: #e2001a; }
-.dcoc-hero { text-align: center; margin: 0 auto 28px; }
+.dcoc-hero { text-align: center; margin: 0 auto 28px; padding: 32px 24px 30px; border-radius: 16px; }
 .dcoc-tick { display: inline-flex; width: 60px; height: 60px; border-radius: 50%; align-items: center; justify-content: center; background: var(--dcoc-tick); color: #fff; font-size: 30px; font-weight: 700; margin-bottom: 12px; }
 .dcoc-eyebrow { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--dcoc-accent); }
 .dcoc-hero h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
@@ -20,6 +20,9 @@
 .dcoc-item-price { margin: 0; font-weight: 700; }
 .dcoc-promo { margin: 10px 0 0; font-size: 14px; color: #2f6b12; font-weight: 600; }
 .dcoc-promo span { display: inline-block; background: #eaf6e1; border-radius: 6px; padding: 1px 8px; margin-right: 6px; font-weight: 700; }
+.dcoc-subs { margin: 10px 0 0; font-size: 14px; font-weight: 600; }
+.dcoc-subs span { color: #6b7280; font-weight: 400; margin-right: 6px; }
+.dcoc-account-note { flex-basis: 100%; text-align: center; margin: 0 0 4px; font-size: 14px; color: #4b5563; }
 .dcoc-addr { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #eef0f4; font-size: 14px; }
 .dcoc-addr span { color: #6b7280; margin-right: 6px; }
 .dcoc-next { margin-top: 30px; }

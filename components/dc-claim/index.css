@@ -27,3 +27,10 @@ body .dcc .dcc-manual__row { display: flex !important; gap: 8px; align-items: st
 body .dcc .dcc-manual input { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; height: 44px; border: 1px solid #c9ccd6 !important; border-radius: 8px !important; padding: 0 12px !important; background: #fff !important; }
 body .dcc .dcc-manual .dcc-btn { flex: 0 0 auto !important; width: auto !important; height: 44px; padding: 0 22px !important; border-radius: 40px !important; background: var(--dcc-btn) !important; color: var(--dcc-btn-ink) !important; }
 body .dcc .dcc-manual .dcc-btn:disabled { opacity: .45; }
+
+/* The account page's pageStyle uses body.lmb .lmo …!important rules for inputs and
+   buttons, which tie with the ones above and load later. Out-rank them. */
+body.lmb .lmo .dcc .dcc-manual .dcc-manual__row { display: flex !important; flex-wrap: nowrap !important; gap: 8px !important; }
+body.lmb .lmo .dcc .dcc-manual .dcc-manual__row input { flex: 1 1 auto !important; width: auto !important; min-width: 200px !important; max-width: none !important; height: 44px !important; }
+body.lmb .lmo .dcc .dcc-manual .dcc-manual__row .dcc-btn { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; max-width: 160px !important; height: 44px !important; padding: 0 22px !important; }
+@media (max-width: 480px) { body.lmb .lmo .dcc .dcc-manual .dcc-manual__row input { min-width: 0 !important; } }
