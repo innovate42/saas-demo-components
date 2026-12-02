@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react"
+import React, { Suspense, useMemo, useState } from "react"
 import { useBasket, useSubscriptions, useUser } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
@@ -8,6 +8,11 @@ import "./index.css"
  * Lists every subscription on the signed-in account, grouped by title, with the
  * renewal date and amount up front (DMCCA: clear renewal info, easy cancel) and
  * one-click actions into the stock self-service pages (?subId=…).
+ * useSubscriptions() suspends while it loads, so the list sits in its own
+ * Suspense boundary with grey placeholder rows. "Renew" on a one-off
+ * subscription and "Resubscribe" on a cancelled one go back to that title's
+ * page in the shop (renewUrl, {title} = the title slug): buying again is a new
+ * order, not a change to the old subscription.
  */
 
 
@@ -45,17 +50,33 @@ const nextPayment = (sub) =>
 
 const brandOf = (offer) => {
   const a = offer?.data?.attributes || {}
-  return { id: a.dc_title__limio || "other", name: a.dc_title_name__limio || a.display_name__limio || "Subscription", image: a.dc_title_image__limio || "" }
+  return { id: a.dc_title__limio || "", name: a.dc_title_name__limio || a.display_name__limio || "Subscription", image: a.dc_title_image__limio || "" }
 }
 
 const withSub = (url, id) => (url || "#") + ((url || "").includes("?") ? "&" : "?") + "subId=" + encodeURIComponent(id)
 
-const DcAccount = () => {
-  const p = { heading: "My DC Thomson account", intro: "Every subscription, every title, one login.", emptyText: "No subscriptions on this account yet. Bought as a guest? Enter the subscription number from your confirmation email in the box on this page.", ...(useStaticProps() || {}) }
-  const { attributes = {} } = useUser() || {}
+const titleUrl = (template, slug) => (template || "").replace("{title}", encodeURIComponent(slug || ""))
+
+const AccountSkeleton = () => (
+  <div className="dca-list" role="status" aria-label="Loading your subscriptions">
+    {[0, 1].map((i) => (
+      <div key={i} className="dca-card dca-card--skel" aria-hidden="true">
+        <div className="dca-brand"><span className="dca-skel dca-skel--img" /></div>
+        <div className="dca-body">
+          <span className="dca-skel dca-skel--h" />
+          <span className="dca-skel" />
+          <span className="dca-skel dca-skel--short" />
+        </div>
+      </div>
+    ))}
+  </div>
+)
+
+const AccountBody = ({ p }) => {
   const { subscriptions = [] } = useSubscriptions() || {}
-  const { initiateCheckout } = useBasket() || {}
+  const { initiateCheckout, basketLoading } = useBasket() || {}
   const [busy, setBusy] = useState("")
+  const [error, setError] = useState("")
   const remind = Number(p.reminderDays || 14)
 
   const rows = useMemo(
@@ -71,7 +92,6 @@ const DcAccount = () => {
             status: s.status || "active",
             brand: brandOf(offer),
             plan: a.display_name__limio || offer?.data?.name || "Subscription",
-            renew: a.checkout_description__limio || "",
             auto: a.autoRenew__limio !== false,
             nextDate: pay?.date,
             nextAmount: pay ? fmtMoney(pay.amount, pay.currency) : "",
@@ -86,31 +106,30 @@ const DcAccount = () => {
   const startChange = async (row) => {
     setBusy(row.id)
     try {
+      setError("")
       const basket = await initiateCheckout({ order: { order_type: "update_subscription", forSubscription: { id: row.id } } })
       const checkoutId = basket?.order?.checkoutId
       window.location.href = withSub(p.changeUrl, row.id) + (checkoutId ? `&basket=${encodeURIComponent(checkoutId)}` : "")
     } catch (e) {
-      window.location.href = withSub(p.changeUrl, row.id)
+      console.error("dc-account: could not start the plan change", e)
+      setError("Sorry, we couldn't open the plan change just now. Please try again.")
     } finally {
       setBusy("")
     }
   }
 
-  const first = attributes.given_name || attributes.firstName || ""
   const active = rows.filter((r) => r.status !== "cancelled")
+  const titles = new Set(active.map((r) => r.brand.id || r.brand.name)).size
 
   return (
-    <section className="dca">
-      <header className="dca-head">
-        <h1>{first ? `Hi ${first}, ` : ""}{p.heading}</h1>
-        <p>{p.intro}</p>
+    <>
         <div className="dca-summary">
           <span><b>{active.length}</b> active subscription{active.length === 1 ? "" : "s"}</span>
-          <span><b>{new Set(active.map((r) => r.brand.id)).size}</b> title{new Set(active.map((r) => r.brand.id)).size === 1 ? "" : "s"}</span>
+          <span><b>{titles}</b> title{titles === 1 ? "" : "s"}</span>
           <a href={p.shopUrl}>Add another title →</a>
         </div>
-      </header>
 
+      {error && <p className="dca-error" role="alert">{error}</p>}
       {!rows.length && <p className="dca-empty">{p.emptyText}</p>}
 
       <div className="dca-list">
@@ -141,15 +160,21 @@ const DcAccount = () => {
                 {r.status === "cancelled" && (
                   <div className="dca-ended">
                     {r.endDate ? <span>Cancelled. You'll keep receiving issues until {fmtDay(r.endDate)}.</span> : <span>Cancelled.</span>}
-                    <a href={p.shopUrl}>Resubscribe</a>
+                    <a href={r.brand.id ? titleUrl(p.renewUrl, r.brand.id) : p.shopUrl}>Resubscribe<span className="dca-sr"> to {r.brand.name}</span></a>
                   </div>
                 )}
                 {r.status !== "cancelled" && (
                   <div className="dca-actions">
-                    {p.addressUrl ? <a href={withSub(p.addressUrl, r.id)}>Change address</a> : null}
-                    <a href={withSub(p.paymentUrl, r.id)}>Payment method</a>
-                    <button onClick={() => startChange(r)} disabled={busy === r.id}>{busy === r.id ? "…" : r.auto ? "Change plan" : "Renew"}</button>
-                    <a className="dca-cancel" href={withSub(p.cancelUrl, r.id)}>Cancel</a>
+                    {p.addressUrl ? <a href={withSub(p.addressUrl, r.id)}>Change address<span className="dca-sr"> for {r.brand.name}</span></a> : null}
+                    <a href={withSub(p.paymentUrl, r.id)}>Payment method<span className="dca-sr"> for {r.brand.name}</span></a>
+                    {r.auto ? (
+                      <button onClick={() => startChange(r)} disabled={busy === r.id || !!basketLoading} aria-busy={busy === r.id}>
+                        {busy === r.id ? "Opening…" : "Change plan"}<span className="dca-sr"> for {r.brand.name}</span>
+                      </button>
+                    ) : (
+                      <a href={r.brand.id ? titleUrl(p.renewUrl, r.brand.id) : p.shopUrl}>Renew<span className="dca-sr"> {r.brand.name}</span></a>
+                    )}
+                    {r.auto && <a className="dca-cancel" href={withSub(p.cancelUrl, r.id)}>Cancel<span className="dca-sr"> {r.brand.name}</span></a>}
                   </div>
                 )}
               </div>
@@ -157,6 +182,28 @@ const DcAccount = () => {
           )
         })}
       </div>
+    </>
+  )
+}
+
+const DcAccount = () => {
+  const p = {
+    heading: "My DC Thomson account",
+    intro: "Every subscription, every title, one login.",
+    emptyText: "No subscriptions on this account yet. Bought as a guest? Enter the subscription number from your confirmation email in the box on this page.",
+    ...(useStaticProps() || {}),
+  }
+  const { attributes = {} } = useUser() || {}
+  const first = attributes.given_name || attributes.firstName || ""
+  return (
+    <section className="dca">
+      <header className="dca-head">
+        <h1>{first ? `Hi ${first}, ` : ""}{p.heading}</h1>
+        <p>{p.intro}</p>
+      </header>
+      <Suspense fallback={<AccountSkeleton />}>
+        <AccountBody p={p} />
+      </Suspense>
     </section>
   )
 }

@@ -29,3 +29,10 @@
 .dcad-all { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; font-weight: 600; background: #eef6e6; border-radius: 10px; padding: 12px 14px; }
 .dcad-all input { margin-top: 3px; width: 18px; height: 18px; }
 .dcad-all small { display: block; font-weight: 400; color: #555; font-size: 12px; margin-top: 2px; }
+.dcad-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.dcad-results button:focus-visible { outline: 3px solid #d6075c; outline-offset: -3px; }
+.dcad-skel { display: block; height: 16px; margin: 12px 0; border-radius: 6px; background: linear-gradient(90deg, #ececec 25%, #f6f6f6 37%, #ececec 63%); background-size: 400% 100%; animation: dcad-skel 1.4s ease infinite; }
+.dcad-skel--h { height: 28px; width: 55%; }
+.dcad-skel--short { width: 30%; }
+@keyframes dcad-skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .dcad-skel { animation: none; } }

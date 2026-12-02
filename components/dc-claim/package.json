@@ -25,6 +25,36 @@
         }
       ],
       "default": "dct"
+    },
+    {
+      "id": "claimHeading",
+      "label": "Heading while linking",
+      "type": "string",
+      "default": "Adding your new subscriptions to your account"
+    },
+    {
+      "id": "claimedText",
+      "label": "Message once linked",
+      "type": "string",
+      "default": "Done, your subscriptions are now in your account."
+    },
+    {
+      "id": "signInText",
+      "label": "Message when signed out",
+      "type": "string",
+      "default": "Sign in with the email you used at checkout and we'll add these subscriptions to your account straight away."
+    },
+    {
+      "id": "manualLabel",
+      "label": "Label for linking a number by hand",
+      "type": "string",
+      "default": "Bought as a guest? Enter the subscription number from your confirmation email"
+    },
+    {
+      "id": "errorText",
+      "label": "Message when a number can't be linked",
+      "type": "string",
+      "default": "We couldn't link this one. Check it was bought with the same email, or contact us."
     }
   ]
 }

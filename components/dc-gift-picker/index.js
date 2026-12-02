@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { useCampaign } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
-import { useSelectedTitle } from "./titles"
+import { useSelectedTitle, isGiftOffer } from "./titles"
 import "./index.css"
 
 /*
@@ -12,13 +12,12 @@ import "./index.css"
  * only tells dc-offer-tabs which offers to show, via sessionStorage "dc-gift"
  * and a "dc-gift-change" event. It renders nothing when the title has no gift offers.
  */
-const isGiftOffer = (o) => !!o?.data?.attributes?.is_gift__limio
-
 const DcGiftPicker = () => {
   const { offers = [] } = useCampaign() || {}
   const { skin = "dct" } = useStaticProps() || {}
   const title = useSelectedTitle(offers)
   const [gift, setGift] = useState(false)
+  const refs = useRef([])
   const hasGifts = (title?.offers || []).some(isGiftOffer)
 
   useEffect(() => {
@@ -40,14 +39,29 @@ const DcGiftPicker = () => {
 
   if (!title || !hasGifts) return null
 
+  const options = [{ value: false, label: "For me" }, { value: true, label: "As a gift", icon: "🎁" }]
+  const onKey = (e, i) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const next = (i + step + options.length) % options.length
+    choose(options[next].value)
+    refs.current[next]?.focus()
+  }
+
   return (
-    <section className={`dcgp dcgp--${skin}`} aria-label="Who is it for?">
+    <section className={`dcgp dcgp--${skin}`}>
       <div className="dcgp-switch" role="radiogroup" aria-label="Who is it for?">
-        <button role="radio" aria-checked={!gift} className={!gift ? "on" : ""} onClick={() => choose(false)}>For me</button>
-        <button role="radio" aria-checked={gift} className={gift ? "on" : ""} onClick={() => choose(true)}><span aria-hidden="true">🎁</span> As a gift</button>
+        {options.map((o, i) => (
+          <button key={o.label} ref={(el) => (refs.current[i] = el)} role="radio" aria-checked={gift === o.value}
+            tabIndex={gift === o.value ? 0 : -1} className={gift === o.value ? "on" : ""}
+            onKeyDown={(e) => onKey(e, i)} onClick={() => choose(o.value)}>
+            {o.icon && <span aria-hidden="true">{o.icon} </span>}{o.label}
+          </button>
+        ))}
       </div>
       {gift && (
-        <p className="dcgp-lead">
+        <p className="dcgp-lead" aria-live="polite">
           At checkout you'll add their name and email, the day we should send it and your message. They get a gift code to redeem,
           and you get a printable certificate to give on the day.
         </p>

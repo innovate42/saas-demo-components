@@ -1,0 +1,8 @@
+.dc-skel { display: grid; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 16px; }
+.dc-skel span { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, #ececec 25%, #f6f6f6 37%, #ececec 63%); background-size: 400% 100%; animation: dc-skel 1.4s ease infinite; }
+.dc-skel span:first-child { height: 28px; width: 55%; }
+.dc-skel span:last-child { width: 35%; }
+.dc-skel--cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.dc-skel--cards span, .dc-skel--cards span:first-child, .dc-skel--cards span:last-child { height: 260px; width: auto; border-radius: 12px; }
+@keyframes dc-skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .dc-skel span { animation: none; } }
