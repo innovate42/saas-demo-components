@@ -106,6 +106,7 @@ const AbCancel = () => {
 
   const go = async (event) => {
     if (!chosen) return
+    if (busy) { event.preventDefault(); return } // ignore a second click while the first is starting
     if (chosen.mode !== "update" || !initiateCheckout || !subscription?.id) return
     event.preventDefault()
     setBusy(true)
