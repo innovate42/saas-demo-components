@@ -18,10 +18,9 @@ const DcAccountCta = () => {
   const { subscriptions = [] } = useSubscriptions?.() || {}
   const email = order?.customerDetails?.email || ""
 
-  const refs = Array.from(new Set([
-    order?.sub_reference, order?.subscriptionReference,
-    ...(subscriptions || []).map((s) => s?.name || s?.reference),
-  ].filter(valid)))
+  // claimSubscriptionOwnership() takes the subscription name (the billing
+  // system's number, e.g. A-S00012345), not Limio's internal reference.
+  const refs = Array.from(new Set((subscriptions || []).map((s) => s?.name).filter(valid)))
 
   let href = accountUrl
   try {

@@ -30,6 +30,8 @@ export function useBasket() {
         orderItems: shop.basketItems || [],
         basketItems: shop.basketItems || [],
         basketLoading: Boolean(shop.basketLoading),
+        // The real SDK formats the server-priced basket total (state.order.total); stories pass it in.
+        formattedTotal: shop.formattedTotal,
         pageOptions: shop.campaign?.attributes || { pushToCheckout: false },
         addToBasket: shop.addToBasket || ((offer) => console.log("[Storybook] addToBasket", offer)),
         addOfferToBasket: shop.addOfferToBasket || (async (data) => console.log("[Storybook] addOfferToBasket", data)),

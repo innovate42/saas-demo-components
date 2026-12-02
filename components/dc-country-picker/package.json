@@ -1,0 +1,28 @@
+{
+  "name": "@limio/dc-country-picker",
+  "version": "1.0.0",
+  "description": "Where should we deliver? Defaults to the visitor's country from their IP (the limio-country cookie) and lists only the countries the page's offers deliver to. The other DC components show only that country's offers.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        { "id": "beano", "label": "Beano", "value": "beano" },
+        { "id": "dct", "label": "DC Thomson Shop", "value": "dct" }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "label",
+      "label": "Label",
+      "type": "string",
+      "default": "Delivering to"
+    }
+  ]
+}

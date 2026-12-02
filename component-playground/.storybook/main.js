@@ -10,7 +10,8 @@ function getAbsolutePath(value) {
 
 /** @type { import('@storybook/react-webpack5').StorybookConfig } */
 const config = {
-    stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+    // SB_STORIES=../src/stories/X.stories.js loads one story file (quicker, and skips stories whose deps aren't installed).
+    stories: process.env.SB_STORIES ? [process.env.SB_STORIES] : ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
     addons: [
         getAbsolutePath("@storybook/addon-onboarding"),
         getAbsolutePath("@storybook/addon-links"),

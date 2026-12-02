@@ -202,3 +202,8 @@ export function useCompleteCheckoutSession() {
 export function useLimioUserSubscriptionPaymentMethods() {
   return useLimioUserPaymentMethods()
 }
+
+// Delivery/billing addresses for one subscription. Stories pass them as subscriptionAddresses on the provider value.
+export function useLimioUserSubscriptionAddresses() {
+  return { addresses: (typeof window !== "undefined" && window.__dcStoryAddresses) || [] }
+}

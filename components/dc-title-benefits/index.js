@@ -1,7 +1,7 @@
 import React from "react"
 import { useCampaign } from "@limio/sdk"
 import { useStaticProps } from "./componentStaticProps"
-import { useSelectedTitle, isAutoRenew } from "./titles"
+import { useSelectedTitle, isAutoRenew, Skeleton } from "./titles"
 import "./index.css"
 
 /*
@@ -13,6 +13,7 @@ const DcTitleBenefits = () => {
   const { offers = [] } = useCampaign() || {}
   const { skin = "dct" } = useStaticProps() || {}
   const title = useSelectedTitle(offers)
+  if (title === undefined) return <Skeleton lines={4} />
   const items = ((title?.reasons || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<[^>]+>/g, "").trim()).filter(Boolean)
   if (!items.length) return null
   const subscribable = title.offers.some(isAutoRenew)

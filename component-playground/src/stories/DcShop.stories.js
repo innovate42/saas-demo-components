@@ -8,18 +8,22 @@ import DcBasketBar from "../../../components/dc-basket-bar/index"
 import DcGiftPicker from "../../../components/dc-gift-picker/index"
 import DcGiftCertificate from "../../../components/dc-gift-certificate/index"
 import DcAddress from "../../../components/dc-address/index"
+import DcCountryPicker from "../../../components/dc-country-picker/index"
 import dcOffers from "../../data/dcOffers.json"
 
 // Real DC offers exported from saas-dev (component-playground/data/dcOffers.json).
 const labelled = (label) => dcOffers.filter((o) => (o.data.attributes.label__limio || []).includes(label))
-const shop = (offers, basketItems = []) => ({ shop: { campaign: {}, offers, addOns: [], basketItems } })
-const withTitle = (slug) => {
+const shop = (offers, basketItems = [], formattedTotal) => ({ shop: { campaign: {}, offers, addOns: [], basketItems, formattedTotal } })
+// Stories set ?title= and ?country= the way a visitor's URL (or a journey) would.
+const withParams = ({ title = null, country = "GB" } = {}) => {
   if (typeof window === "undefined") return
   const u = new URL(window.location.href)
-  if (slug) u.searchParams.set("title", slug)
+  if (title) u.searchParams.set("title", title)
   else u.searchParams.delete("title")
+  u.searchParams.set("country", country)
   window.history.replaceState({}, "", u.toString())
 }
+const withTitle = (title) => withParams({ title })
 const Page = ({ value, children }) => (
   <LimioProvider value={value}>
     <div style={{ background: "#f5f5f7", minHeight: "100vh", paddingBottom: 40 }}>{children}</div>
@@ -35,6 +39,7 @@ export const BeanoProductPage = {
     return (
       <Page value={shop(labelled("dcbeano"))}>
         <div style={{ background: "#fff" }}>
+          <C props={{ skin: "beano" }}><DcCountryPicker /></C>
           <C props={{ skin: "beano" }}><DcTitleHero /></C>
           <C props={{ skin: "beano" }}><DcGiftPicker /></C>
           <C props={{ skin: "beano", action: "checkout" }}><DcOfferTabs /></C>
@@ -50,7 +55,8 @@ export const ShopGrid = {
     withTitle(null)
     return (
       <Page value={shop(labelled("dctitles"))}>
-        <h1 style={{ fontFamily: "Poppins, sans-serif", maxWidth: 1100, margin: "0 auto", padding: "24px 16px 8px" }}>DC Thomson Shop</h1>
+        <C props={{ skin: "dct" }}><DcCountryPicker /></C>
+        <h1 style={{ fontFamily: "Poppins, sans-serif", maxWidth: 1100, margin: "0 auto", padding: "8px 16px" }}>DC Thomson Shop</h1>
         <C props={{ skin: "dct", detailUrl: "/dc-title" }}><DcTitleGrid /></C>
       </Page>
     )
@@ -61,11 +67,12 @@ const detail = (slug) => () => {
   withTitle(slug)
   const offers = labelled("dctitles")
   const basket = [
-    { offer: offers.find((o) => o.name === "DC Beano UK 5 Issues"), quantity: 1 },
-    { offer: offers.find((o) => o.name === "DC Beano Annual 2027"), quantity: 1 },
+    { id: "line-1", offer: offers.find((o) => o.name === "DC Beano UK 5 Issues"), quantity: 1 },
+    { id: "line-2", offer: offers.find((o) => o.name === "DC Beano Annual 2027"), quantity: 1 },
   ]
   return (
-    <Page value={shop(offers, basket)}>
+    <Page value={shop(offers, basket, "£12.99")}>
+      <C props={{ skin: "dct" }}><DcCountryPicker /></C>
       <C props={{ skin: "dct" }}><DcTitleHero /></C>
       <C props={{ skin: "dct", action: "basket" }}><DcOfferTabs /></C>
       <C props={{ skin: "dct" }}><DcTitleBenefits /></C>
@@ -77,12 +84,40 @@ export const TitleDetailPeoplesFriend = { render: detail("peoples-friend") }
 export const TitleDetailScots = { render: detail("scots-magazine") }
 export const TitleDetailAnnual = { render: detail("beano-annual") }
 
+// A visitor from Ireland (limio-country=IE, or ?country=IE): only the Europe offers show.
+export const BeanoFromIreland = {
+  render: () => {
+    withParams({ country: "IE" })
+    return (
+      <Page value={shop(labelled("dcbeano"))}>
+        <div style={{ background: "#fff" }}>
+          <C props={{ skin: "beano" }}><DcCountryPicker /></C>
+          <C props={{ skin: "beano" }}><DcTitleHero /></C>
+          <C props={{ skin: "beano", action: "checkout" }}><DcOfferTabs /></C>
+        </div>
+      </Page>
+    )
+  },
+}
+
+export const ShopGridFromUSA = {
+  render: () => {
+    withParams({ country: "US" })
+    return (
+      <Page value={shop(labelled("dctitles"))}>
+        <C props={{ skin: "dct" }}><DcCountryPicker /></C>
+        <C props={{ skin: "dct", detailUrl: "/dc-title" }}><DcTitleGrid /></C>
+      </Page>
+    )
+  },
+}
+
 // Gift mode pre-selected (as if the shopper chose "As a gift").
 export const BeanoGiftMode = {
   render: () => {
     withTitle(null)
     try {
-      window.sessionStorage.setItem("dc-gift", JSON.stringify({ gift: true, title: "beano", titleName: "Beano", titleImage: "https://cms.dcthomsonshop.co.uk/wp-content/uploads/2026/06/Beano-Comic-Subscription-cat-JUNE.png", recipientName: "Sam", message: "Happy Christmas Sam! Lots of laughs all year. Love, Auntie Jo", startDate: "2026-12-23", startIssue: "4368" }))
+      window.sessionStorage.setItem("dc-gift", JSON.stringify({ gift: true, title: "beano" }))
     } catch (e) {}
     return (
       <Page value={shop(labelled("dcbeano"))}>

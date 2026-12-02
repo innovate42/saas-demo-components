@@ -15,10 +15,16 @@
       "default": "https://saas-dev-demo-shop.prod.limio.com/dc-shop"
     },
     {
+      "id": "renewUrl",
+      "label": "Renew / resubscribe link ({title} = title slug)",
+      "type": "string",
+      "default": "https://saas-dev-demo-shop.prod.limio.com/dc-title?title={title}"
+    },
+    {
       "id": "addressUrl",
       "label": "Change address URL",
       "type": "string",
-      "default": ""
+      "default": "/dc-account-address"
     },
     {
       "id": "paymentUrl",

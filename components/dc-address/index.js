@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useSubscriptions } from "@limio/sdk"
 import { useLimioUserSubscriptionAddresses } from "@limio/internal-checkout-sdk"
 import { sendOrder } from "@limio/shop/src/shop/helpers/postRequests.ts"
@@ -9,9 +9,11 @@ import "./index.css"
 /*
  * Change the delivery address of the subscription in ?subId=, or of every
  * active subscription on the account. Sends one change_address order
- * ({ subscriptionId, type: "delivery", address }) per subscription.
+ * ({ forSubscription: { id }, type: "delivery", address }) per subscription.
  * Postcode lookup uses Loqate Capture (Find / Retrieve) with the shop's own
  * Loqate key (shop.loqate_key); without a key the form is plain manual entry.
+ * The country list is the countries the subscription's offer delivers to
+ * (allowed_countries__limio).
  */
 const FIELDS = [
   ["firstName", "First name"], ["lastName", "Last name"],
@@ -19,11 +21,23 @@ const FIELDS = [
   ["city", "Town/City"], ["postalCode", "Postcode"],
 ]
 const LOQATE = "https://api.addressy.com/Capture/Interactive"
+const FALLBACK_COUNTRIES = ["GB"]
+let regionNames = null
+const countryName = (cc) => {
+  try {
+    regionNames = regionNames || new Intl.DisplayNames(["en-GB"], { type: "region" })
+    return regionNames.of(cc) || cc
+  } catch (e) {
+    return cc
+  }
+}
+const offerOf = (sub) => {
+  const offers = sub?.offers || []
+  return offers[offers.length - 1]?.data?.offer || null
+}
 
 const titleOf = (sub) => {
-  const offers = sub?.offers || []
-  const o = offers[offers.length - 1]?.data?.offer
-  const a = o?.data?.attributes || {}
+  const a = offerOf(sub)?.data?.attributes || {}
   return a.dc_title_name__limio ? `${a.dc_title_name__limio} · ${a.display_name__limio || ""}` : a.display_name__limio || sub?.name || "Subscription"
 }
 
@@ -31,18 +45,29 @@ const usePostcodeLookup = (country) => {
   const key = (() => { try { return getAppConfigValue(["shop", "loqate_key"]) } catch (e) { return "" } })()
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
-  const find = async (text, container) => {
-    if (!key || (!text && !container)) return
+  const latest = useRef(0)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  // Only the newest request may update the list, so a slow reply never overwrites a newer one.
+  const run = async (text, container) => {
+    const id = ++latest.current
     setLoading(true)
     try {
       const q = new URLSearchParams({ Key: key, Text: text || "", Countries: country || "GB", Limit: "20", ...(container ? { Container: container } : {}) })
       const res = await fetch(`${LOQATE}/Find/v1.10/json3.ws?${q}`).then((r) => r.json())
-      setResults((res?.Items || []).filter((i) => !i.Error))
+      if (id === latest.current) setResults((res?.Items || []).filter((i) => !i.Error))
     } catch (e) {
-      setResults([])
+      if (id === latest.current) setResults([])
     } finally {
-      setLoading(false)
+      if (id === latest.current) setLoading(false)
     }
+  }
+  /** Typing waits 250 ms before searching; opening a group of addresses searches at once. */
+  const find = (text, container) => {
+    if (!key || (!text && !container)) return
+    clearTimeout(timer.current)
+    if (container) run(text, container)
+    else timer.current = setTimeout(() => run(text), 250)
   }
   const retrieve = async (id) => {
     const q = new URLSearchParams({ Key: key, Id: id })
@@ -52,14 +77,14 @@ const usePostcodeLookup = (country) => {
   return { enabled: !!key, results, loading, find, retrieve, clear: () => setResults([]) }
 }
 
-const DcAddress = () => {
-  const { skin = "dct", returnUrl = "/dc-account" } = useStaticProps() || {}
-  const subId = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("subId") : null
+const AddressForm = ({ subId, skin, returnUrl }) => {
   const { addresses = [] } = useLimioUserSubscriptionAddresses?.(subId) || {}
   const { subscriptions = [] } = useSubscriptions() || {}
   const current = (addresses || []).find((a) => (a?.type || a?.data?.type) === "delivery") || addresses?.[0]
   const cur = current?.data || current || {}
   const active = useMemo(() => (subscriptions || []).filter((s) => s?.status === "active"), [subscriptions])
+  const thisSub = (subscriptions || []).find((s) => s?.id === subId)
+  const countries = offerOf(thisSub)?.data?.attributes?.allowed_countries__limio || FALLBACK_COUNTRIES
 
   const [form, setForm] = useState({ country: "GB" })
   const [allSubs, setAllSubs] = useState(false)
@@ -90,7 +115,7 @@ const DcAddress = () => {
     const ok = []
     try {
       for (const id of targets.filter(Boolean)) {
-        await sendOrder({ order_type: "change_address", subscriptionId: id, type: "delivery", address: { ...form, attributes: {} } })
+        await sendOrder({ order_type: "change_address", forSubscription: { id }, type: "delivery", address: { ...form, attributes: {} } })
         ok.push(id)
       }
       setDone(ok)
@@ -101,8 +126,6 @@ const DcAddress = () => {
       setState("error")
     }
   }
-
-  if (!subId) return <div className={`dcad dcad--${skin}`}><p>Choose a subscription from <a href={returnUrl}>My Account</a> first.</p></div>
 
   return (
     <div className={`dcad dcad--${skin}`}>
@@ -123,10 +146,11 @@ const DcAddress = () => {
               <div className="dcad-lookup__row">
                 <input id="dcad-pc" value={postcode} placeholder="Start typing a postcode or street" autoComplete="off"
                   onChange={(e) => { setPostcode(e.target.value); if (e.target.value.trim().length >= 3) lookup.find(e.target.value.trim()) }} />
-                {lookup.loading && <span className="dcad-spin" aria-label="Searching" />}
+                {lookup.loading && <span className="dcad-spin" role="img" aria-label="Searching" />}
               </div>
+              <p className="dcad-sr" aria-live="polite">{lookup.results.length ? `${lookup.results.length} addresses found` : ""}</p>
               {lookup.results.length > 0 && (
-                <ul className="dcad-results" role="listbox">
+                <ul className="dcad-results" aria-label="Matching addresses">
                   {lookup.results.map((r) => (
                     <li key={r.Id}><button type="button" onClick={() => pick(r)}>{r.Text} <span>{r.Description}</span></button></li>
                   ))}
@@ -144,9 +168,8 @@ const DcAddress = () => {
             ))}
             <label>
               <span>Country</span>
-              <select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}>
-                <option value="GB">United Kingdom</option><option value="IE">Ireland</option><option value="FR">France</option>
-                <option value="DE">Germany</option><option value="US">United States</option><option value="CA">Canada</option><option value="AU">Australia</option>
+              <select autoComplete="country" value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}>
+                {[...new Set([...countries, form.country].filter(Boolean))].map((cc) => <option key={cc} value={cc}>{countryName(cc)}</option>)}
               </select>
             </label>
           </div>
@@ -168,6 +191,23 @@ const DcAddress = () => {
       )}
     </div>
   )
+}
+
+const DcAddress = () => {
+  const { skin = "dct", returnUrl = "/dc-account" } = useStaticProps() || {}
+  // undefined until hydration: the page is pre-built without a query string.
+  const [subId, setSubId] = useState(undefined)
+  useEffect(() => setSubId(new URLSearchParams(window.location.search).get("subId")), [])
+
+  if (subId === undefined) {
+    return (
+      <div className={`dcad dcad--${skin}`} role="status" aria-label="Loading">
+        <span className="dcad-skel dcad-skel--h" /><span className="dcad-skel" /><span className="dcad-skel" /><span className="dcad-skel dcad-skel--short" />
+      </div>
+    )
+  }
+  if (!subId) return <div className={`dcad dcad--${skin}`}><p>Choose a subscription from <a href={returnUrl}>My Account</a> first.</p></div>
+  return <AddressForm subId={subId} skin={skin} returnUrl={returnUrl} />
 }
 
 export default DcAddress

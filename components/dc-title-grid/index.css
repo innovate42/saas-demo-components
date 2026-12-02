@@ -1,6 +1,6 @@
 .dctg { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 8px 16px 32px; --dctg-cta: #283372; --dctg-cta-ink: #fff; --dctg-save: #d6075c; }
 .dctg--beano { --dctg-cta: #fee330; --dctg-cta-ink: #1f2937; --dctg-save: #ac1d35; }
-.dctg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.dctg-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
 .dctg-card { display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.1); text-decoration: none; color: #000; transition: transform .15s, box-shadow .15s; }
 .dctg-card:hover, .dctg-card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
 .dctg-card:focus-visible { outline: 3px solid #fee330; outline-offset: 2px; }
@@ -21,3 +21,8 @@
   .dctg-body p { display: none; }
   .dctg-cta { width: 100%; text-align: center; }
 }
+
+.dctg-grid > li { display: flex; }
+.dctg-grid > li > .dctg-card { flex: 1; }
+.dctg-card:focus-visible { outline: 3px solid #fee330; outline-offset: 3px; }
+.dctg-empty { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 16px; font-size: 15px; }

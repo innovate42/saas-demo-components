@@ -1,7 +1,7 @@
 {
   "name": "@limio/dc-offer-tabs",
   "version": "1.0.0",
-  "description": "Region tabs and offer cards for the selected title. Prices, features, badges and renewal copy all come from the offers.",
+  "description": "Offer cards for the selected title, limited to the visitor's country, with print / digital tabs and a subscription / one-off toggle. Prices, features, badges and renewal copy all come from the offers.",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {
