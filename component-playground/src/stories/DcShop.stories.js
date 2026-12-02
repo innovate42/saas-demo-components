@@ -3,6 +3,7 @@ import { LimioProvider, ComponentContext } from "@limio/sdk"
 import DcTitleGrid from "../../../components/dc-title-grid/index"
 import DcTitleHero from "../../../components/dc-title-hero/index"
 import DcOfferTabs from "../../../components/dc-offer-tabs/index"
+import DcOrderComplete from "../../../components/dc-order-complete/index"
 import DcTitleBenefits from "../../../components/dc-title-benefits/index"
 import DcBasketBar from "../../../components/dc-basket-bar/index"
 import DcGiftCertificate from "../../../components/dc-gift-certificate/index"
@@ -144,6 +145,25 @@ export const GiftConfirmation = {
       <Page value={shop([])}>
         <div style={{ background: "#fff" }}>
           <C props={{ skin: "beano", redeemUrl: "https://saas-dev-shop.prod.limio.com/dc-redeem", treatHeading: "Treat yourself too", treatText: "Because you've been so generous: 40% off your own first year with code BLACKFRIDAY40.", treatCta: "Get 40% off", treatUrl: "/dc-checkout?purchase=%2Foffers2%2FDC%20Beano%20UK%205%20Issues&pc=BLACKFRIDAY40" }}><DcGiftCertificate /></C>
+        </div>
+      </Page>
+    )
+  },
+}
+
+export const OrderComplete = {
+  render: () => {
+    const trial = dcOffers.find((o) => o.name === "DC Beano UK 5 Issues")
+    window.__dcStoryOrder = {
+      order_reference: "26G1QRKAEJMG",
+      customerDetails: { firstName: "Amaury" },
+      deliveryDetails: { address1: "444 Kingston Road", city: "Epsom", postalCode: "KT19 0DN" },
+      orderItems: [{ offer: trial, quantity: 1 }],
+    }
+    return (
+      <Page value={shop([])}>
+        <div style={{ background: "#fff" }}>
+          <C props={{ skin: "beano" }}><DcOrderComplete /></C>
         </div>
       </Page>
     )

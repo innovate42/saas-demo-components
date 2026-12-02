@@ -1,0 +1,127 @@
+{
+  "name": "@limio/dc-order-complete",
+  "version": "1.0.0",
+  "description": "DC Thomson order-complete page: centred welcome, the order as one card, onboarding steps (what happens next) and account/app CTAs. Gift orders are left to dc-gift-certificate.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "type": "string",
+      "default": "Order confirmed"
+    },
+    {
+      "id": "heading",
+      "label": "Heading ({title}, {firstName})",
+      "type": "string",
+      "default": "Welcome to {title}, {firstName}!"
+    },
+    {
+      "id": "subheading",
+      "label": "Subheading ({firstIssueOn})",
+      "type": "string",
+      "default": "Your receipt is on its way by email. Your first issue arrives {firstIssueOn}."
+    },
+    {
+      "id": "steps",
+      "label": "What happens next",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "title": {
+          "id": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        "text": {
+          "id": "text",
+          "label": "Text",
+          "type": "string"
+        },
+        "linkLabel": {
+          "id": "linkLabel",
+          "label": "Link label",
+          "type": "string"
+        },
+        "linkHref": {
+          "id": "linkHref",
+          "label": "Link",
+          "type": "string"
+        }
+      },
+      "default": [
+        {
+          "id": "issue",
+          "title": "{firstIssue}",
+          "text": "Your first issue of {title} lands on your doormat. Free UK delivery, every time.",
+          "linkLabel": "",
+          "linkHref": ""
+        },
+        {
+          "id": "account",
+          "title": "Set up My Account",
+          "text": "Change your address, update your card or report a missing issue, any time.",
+          "linkLabel": "Go to My Account",
+          "linkHref": "/dc-account"
+        },
+        {
+          "id": "help",
+          "title": "We're here to help",
+          "text": "Questions about your subscription? Our assistant and team can help.",
+          "linkLabel": "Get help",
+          "linkHref": "/dc-account"
+        }
+      ]
+    },
+    {
+      "id": "primaryCta",
+      "label": "Primary button",
+      "type": "string",
+      "default": "Go to My Account"
+    },
+    {
+      "id": "primaryHref",
+      "label": "Primary link",
+      "type": "string",
+      "default": "/dc-account"
+    },
+    {
+      "id": "secondaryCta",
+      "label": "Secondary button",
+      "type": "string",
+      "default": "Keep shopping"
+    },
+    {
+      "id": "secondaryHref",
+      "label": "Secondary link",
+      "type": "string",
+      "default": "/dc-shop"
+    }
+  ]
+}
