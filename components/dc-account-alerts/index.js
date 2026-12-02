@@ -22,7 +22,7 @@ const money = (n, currency = "GBP") => {
 }
 
 const Alert = ({ tone, text, cta, url }) => (
-  <div className={`dcaa-alert dcaa-alert--${tone}`} role="alert">
+  <div className={`dcaa-alert dcaa-alert--${tone}`} role="status">
     <span className="dcaa-icon" aria-hidden="true">{tone === "urgent" ? "!" : "i"}</span>
     <p>{text}</p>
     {cta && url && <a href={url}>{cta}</a>}
