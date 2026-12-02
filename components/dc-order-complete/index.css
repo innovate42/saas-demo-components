@@ -18,6 +18,8 @@
 .dcoc-item-title { margin: 0; font-weight: 700; }
 .dcoc-item-plan, .dcoc-item-then { margin: 1px 0 0; font-size: 13px; color: #4b5563; }
 .dcoc-item-price { margin: 0; font-weight: 700; }
+.dcoc-promo { margin: 10px 0 0; font-size: 14px; color: #2f6b12; font-weight: 600; }
+.dcoc-promo span { display: inline-block; background: #eaf6e1; border-radius: 6px; padding: 1px 8px; margin-right: 6px; font-weight: 700; }
 .dcoc-addr { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #eef0f4; font-size: 14px; }
 .dcoc-addr span { color: #6b7280; margin-right: 6px; }
 .dcoc-next { margin-top: 30px; }

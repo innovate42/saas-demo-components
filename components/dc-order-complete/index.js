@@ -30,9 +30,12 @@ export const firstIssue = (a, today = new Date()) => {
 }
 
 const priceOf = (item) => {
-  const p = item?.offer?.data?.price__limio?.[0]?.value
+  const d = item?.offer?.data || {}
+  const p = (d.attributes?.price__limio || d.price__limio || [])[0]?.value
   return Number(p) * (item?.quantity || 1)
 }
+// order.total is { amount, currency, totalDiscount } on a completed checkout.
+const amountOf = (v) => Number(v && typeof v === "object" ? v.amount : v)
 
 const DcOrderComplete = () => {
   const p = useStaticProps() || {}
@@ -49,7 +52,9 @@ const DcOrderComplete = () => {
   const vars = { title: titleName, firstName, firstIssue: issue ? longDate(issue) : "Your first issue", firstIssueOn: issue ? `on ${longDate(issue)}` : "soon" }
   const addr = order?.deliveryDetails || order?.billingDetails || {}
   const addrLine = [addr.address1 || addr.line1, addr.city, addr.postalCode || addr.postcode].filter(Boolean).join(", ")
-  const total = Number(order?.total ?? order?.totals?.total) || items.reduce((s, i) => s + (priceOf(i) || 0), 0)
+  const total = amountOf(order?.total) || items.reduce((s, i) => s + (priceOf(i) || 0), 0)
+  const saved = amountOf(order?.total?.totalDiscount)
+  const promo = order?.orderDiscount?.name || order?.promoCode || ""
   const when = order?.created ? new Date(order.created) : new Date()
 
   return (
@@ -83,6 +88,7 @@ const DcOrderComplete = () => {
             )
           })}
         </ul>
+        {promo && saved > 0 && <p className="dcoc-promo"><span>{promo}</span> You saved {gbp(saved)} today</p>}
         {addrLine && <p className="dcoc-addr"><span>Delivering to</span> {addrLine}</p>}
       </div>
 
