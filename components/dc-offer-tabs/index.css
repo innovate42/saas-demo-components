@@ -31,3 +31,17 @@
 .dcot-tag { background: #eef2ff; color: #283372; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
 @media (max-width: 560px) { .dcot-modes { display: flex; } .dcot-modes button { flex: 1 1 auto; padding: 9px 10px; } }
 .dcot-modes button:focus-visible, .dcot-cta:focus-visible { outline: 3px solid #fee330; outline-offset: 2px; }
+
+.dcot-extras { margin-top: 18px; border: 1px dashed #c7cbe0; border-radius: 10px; padding: 12px 16px; background: #fafbff; }
+.dcot-extras-h { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.dcot-extras-list { list-style: none; margin: 0; padding: 0; }
+.dcot-extra { display: grid; grid-template-columns: minmax(160px, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; }
+.dcot-extra + .dcot-extra { border-top: 1px solid #eceef6; }
+.dcot-extra-name { font-weight: 600; }
+.dcot-extra-then { color: #555; font-size: 13px; }
+.dcot-extra-price { text-align: right; }
+@media (max-width: 560px) { .dcot-extra-price { text-align: left; } }
+.dcot-cta--sm { min-height: 38px; padding: 7px 18px; font-size: 14px; }
+@media (max-width: 560px) {
+  .dcot-extra { grid-template-columns: 1fr; gap: 6px; }
+}

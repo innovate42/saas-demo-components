@@ -12,8 +12,9 @@ import "./index.css"
  * you like to buy? Subscribe, Pay once, or Give as a gift (each only when the
  * title has such offers). Subscription and one-off cards are limited to the
  * visitor's country (dc-country-picker / IP); gift cards are UK delivery.
- * Digital and print + digital offers sit among the cards with a small label
- * (dc_package__limio). Everything on a card comes from the offer:
+ * Print offers are the cards; digital and print + digital offers
+ * (dc_package__limio) sit in a compact "Prefer digital?" strip below them, so
+ * the row stays readable. With no print offers they become the cards. Everything on a card comes from the offer:
  * display_name, display_price, dc_renewal ("then £14.50 every 5 issues"),
  * detailed_display_price (RRP / saving), per_issue, offer_features (ticks),
  * recommended (badge) and dc_offer_order (sort). ?buy=gift opens gift mode.
@@ -57,7 +58,10 @@ const DcOfferTabs = () => {
   }
   const modes = MODES.filter((m) => byMode[m.id].length)
   const active = modes.some((m) => m.id === mode) ? mode : modes[0]?.id
-  const shown = [...(byMode[active] || [])].sort(byPackageThenCatalog)
+  const all = [...(byMode[active] || [])].sort(byPackageThenCatalog)
+  const isPrint = (o) => !PACKAGE_TAG[packageOf(o)]
+  const main = all.some(isPrint) ? all.filter(isPrint) : all
+  const extras = all.filter((o) => !main.includes(o))
   const inBasket = new Set((orderItems || []).map((i) => i?.offer?.path).filter(Boolean))
   const basketHasGift = (orderItems || []).some((i) => isGiftOffer(i?.offer))
 
@@ -96,6 +100,13 @@ const DcOfferTabs = () => {
     }
   }
 
+  const ctaLabel = (o, added) => isGiftOffer(o) ? attrs(o).cta_text__limio || "Give this gift"
+    : action === "basket" && added ? "In your basket ✓"
+    : action === "basket" ? "Add to basket"
+    : attrs(o).cta_text__limio || (isAutoRenew(o) ? "Subscribe" : "Buy now")
+  const ctaBody = (o, added) => busy === o.path ? <span className="dcot-spin" role="img" aria-label="Adding" /> : ctaLabel(o, added)
+  const ctaDisabled = (o, added) => !!basketLoading || busy === o.path || (action === "basket" && added)
+
   return (
     <section id="offers" className={`dcot dcot--${skin}`} aria-label={`${title.name} offers`}>
       {modes.length > 1 && (
@@ -123,17 +134,13 @@ const DcOfferTabs = () => {
 
       {error && <p className="dcot-error" role="alert">{error}</p>}
 
-      <div className={`dcot-cards dcot-cards--n${Math.min(shown.length, 4)}`}>
-        {shown.map((o) => {
+      <div className={`dcot-cards dcot-cards--n${Math.min(main.length, 4)}`}>
+        {main.map((o) => {
           const a = attrs(o)
           const added = inBasket.has(o.path) && !isGiftOffer(o)
           const rrp = plain(a.detailed_display_price__limio)
           const then = renewalLine(o)
           const tag = PACKAGE_TAG[packageOf(o)]
-          const label = isGiftOffer(o) ? a.cta_text__limio || "Give this gift"
-            : action === "basket" && added ? "In your basket ✓"
-            : action === "basket" ? "Add to basket"
-            : a.cta_text__limio || (isAutoRenew(o) ? "Subscribe" : "Buy now")
           return (
             <article key={o.path} className={`dcot-card${a.recommended__limio ? " rec" : ""}`} aria-label={`${title.name}, ${a.display_name__limio}`}>
               <div className="dcot-main">
@@ -150,14 +157,39 @@ const DcOfferTabs = () => {
                   {ticks(a.offer_features__limio).map((t, i) => <li key={i} dangerouslySetInnerHTML={{ __html: sanitiseHTML(t) }} />)}
                 </ul>
               </div>
-              <button className="dcot-cta" disabled={!!basketLoading || busy === o.path || (action === "basket" && added)}
-                onClick={() => buy(o)} aria-busy={busy === o.path}>
-                {busy === o.path ? <span className="dcot-spin" role="img" aria-label="Adding" /> : label}
+              <button className="dcot-cta" disabled={ctaDisabled(o, added)} onClick={() => buy(o)} aria-busy={busy === o.path}>
+                {ctaBody(o, added)}
               </button>
             </article>
           )
         })}
       </div>
+
+      {extras.length > 0 && (
+        <div className="dcot-extras" role="group" aria-labelledby="dcot-extras-h">
+          <h3 id="dcot-extras-h" className="dcot-extras-h">Prefer digital?</h3>
+          <ul className="dcot-extras-list">
+            {extras.map((o) => {
+              const a = attrs(o)
+              const added = inBasket.has(o.path)
+              const then = renewalLine(o)
+              return (
+                <li key={o.path} className="dcot-extra">
+                  <span className="dcot-extra-name">{plain(a.display_name__limio).replace(/^NEW\s*·\s*/i, "")}</span>
+                  <span className="dcot-extra-price">
+                    <strong>{a.display_price__limio || gbp(priceValue(o))}</strong>
+                    {then && <span className="dcot-extra-then"> {then}</span>}
+                  </span>
+                  <button className="dcot-cta dcot-cta--sm" disabled={ctaDisabled(o, added)} onClick={() => buy(o)}
+                    aria-busy={busy === o.path} aria-label={`${ctaLabel(o, added)}: ${title.name}, ${plain(a.display_name__limio)}`}>
+                    {ctaBody(o, added)}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }
