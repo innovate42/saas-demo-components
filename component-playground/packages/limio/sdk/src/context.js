@@ -150,3 +150,10 @@ const dummyContext = {
     },
     user: docUser
 };
+
+
+// Invoices for the signed-in customer. Stories pass them as `invoices` on the provider value.
+export function useUserInvoices() {
+    const context = React.useContext(LimioContext);
+    return {invoices: (context && context.invoices) || [], revalidate: () => {}, mutate: () => {}, nextPage: null};
+}

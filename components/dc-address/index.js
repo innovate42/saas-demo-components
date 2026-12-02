@@ -7,9 +7,10 @@ import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
 
 /*
- * Change the delivery address of the subscription in ?subId=, or of every
- * active subscription on the account. Sends one change_address order
- * ({ forSubscription: { id }, type: "delivery", address }) per subscription.
+ * Change the delivery or billing address of the subscription in ?subId=. A new
+ * delivery address can also go on every active subscription on the account.
+ * Sends one change_address order ({ forSubscription: { id }, type, address })
+ * per subscription; type is "delivery" or "billing".
  * Postcode lookup uses Loqate Capture (Find / Retrieve) with the shop's own
  * Loqate key (shop.loqate_key); without a key the form is plain manual entry.
  * The country list is the countries the subscription's offer delivers to
@@ -80,7 +81,9 @@ const usePostcodeLookup = (country) => {
 const AddressForm = ({ subId, skin, returnUrl }) => {
   const { addresses = [] } = useLimioUserSubscriptionAddresses?.(subId) || {}
   const { subscriptions = [] } = useSubscriptions() || {}
-  const current = (addresses || []).find((a) => (a?.type || a?.data?.type) === "delivery") || addresses?.[0]
+  const [kind, setKind] = useState("delivery")
+  const typeOf = (a) => a?.type || a?.data?.type
+  const current = (addresses || []).find((a) => typeOf(a) === kind) || (kind === "delivery" ? addresses?.[0] : null)
   const cur = current?.data || current || {}
   const active = useMemo(() => (subscriptions || []).filter((s) => s?.status === "active"), [subscriptions])
   const thisSub = (subscriptions || []).find((s) => s?.id === subId)
@@ -98,8 +101,13 @@ const AddressForm = ({ subId, skin, returnUrl }) => {
       setForm((f) => ({ ...f, firstName: cur.firstName || "", lastName: cur.lastName || "", address1: cur.address1 || "", address2: cur.address2 || "",
         city: cur.city || "", postalCode: cur.postalCode || cur.postcode || "", country: cur.country || "GB" }))
     }
-  }, [cur?.firstName, cur?.address1])
-  const countryChanged = cur?.country && form.country && cur.country !== form.country
+  }, [kind, cur?.firstName, cur?.address1])
+  const countryChanged = kind === "delivery" && cur?.country && form.country && cur.country !== form.country
+  const chooseKind = (k) => {
+    setKind(k)
+    setAllSubs(false)
+    setForm({ country: form.country || "GB" })
+  }
 
   const pick = async (item) => {
     if (item.Type !== "Address") { lookup.find("", item.Id); return }
@@ -111,11 +119,11 @@ const AddressForm = ({ subId, skin, returnUrl }) => {
   const submit = async (e) => {
     e.preventDefault()
     setState("busy")
-    const targets = allSubs ? active.map((s) => s.id) : [subId]
+    const targets = allSubs && kind === "delivery" ? active.map((s) => s.id) : [subId]
     const ok = []
     try {
       for (const id of targets.filter(Boolean)) {
-        await sendOrder({ order_type: "change_address", forSubscription: { id }, type: "delivery", address: { ...form, attributes: {} } })
+        await sendOrder({ order_type: "change_address", forSubscription: { id }, type: kind, address: { ...form, attributes: {} } })
         ok.push(id)
       }
       setDone(ok)
@@ -129,13 +137,27 @@ const AddressForm = ({ subId, skin, returnUrl }) => {
 
   return (
     <div className={`dcad dcad--${skin}`}>
-      <h1>Change delivery address</h1>
+      <h1>Change your address</h1>
+      {state !== "done" && (
+        <div className="dcad-kind" role="radiogroup" aria-label="Which address?">
+          {[["delivery", "Delivery address"], ["billing", "Billing address"]].map(([k, label]) => (
+            <label key={k} className={kind === k ? "on" : ""}>
+              <input type="radio" name="dcad-kind" value={k} checked={kind === k} onChange={() => chooseKind(k)} />
+              {label}
+            </label>
+          ))}
+        </div>
+      )}
       {cur?.address1 && (
-        <p className="dcad-current">Currently delivered to: <strong>{[cur.address1, cur.address2, cur.city, cur.postalCode].filter(Boolean).join(", ")}</strong></p>
+        <p className="dcad-current">{kind === "delivery" ? "Currently delivered to" : "Current billing address"}: <strong>{[cur.address1, cur.address2, cur.city, cur.postalCode].filter(Boolean).join(", ")}</strong></p>
       )}
       {state === "done" ? (
         <div className="dcad-done">
-          <p>Thanks, your new address is saved for {done.length > 1 ? `all ${done.length} subscriptions` : "this subscription"}. Your next available issue, usually within 7 to 10 days, will go to the new address. Issues already in the post will arrive at the old one.</p>
+          {kind === "billing" ? (
+            <p>Thanks, your billing address is updated. Your next bill and receipt will show it.</p>
+          ) : (
+            <p>Thanks, your new address is saved for {done.length > 1 ? `all ${done.length} subscriptions` : "this subscription"}. Your next available issue, usually within 7 to 10 days, will go to the new address. Issues already in the post will arrive at the old one.</p>
+          )}
           <a href={returnUrl}>Back to My Account</a>
         </div>
       ) : (
@@ -173,7 +195,7 @@ const AddressForm = ({ subId, skin, returnUrl }) => {
               </select>
             </label>
           </div>
-          {active.length > 1 && (
+          {kind === "delivery" && active.length > 1 && (
             <label className="dcad-all">
               <input type="checkbox" checked={allSubs} onChange={(e) => setAllSubs(e.target.checked)} />
               <span>Use this address for all my subscriptions ({active.length})

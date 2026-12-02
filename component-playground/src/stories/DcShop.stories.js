@@ -9,6 +9,9 @@ import DcGiftPicker from "../../../components/dc-gift-picker/index"
 import DcGiftCertificate from "../../../components/dc-gift-certificate/index"
 import DcAddress from "../../../components/dc-address/index"
 import DcCountryPicker from "../../../components/dc-country-picker/index"
+import DcAccount from "../../../components/dc-account/index"
+import DcAccountAlerts from "../../../components/dc-account-alerts/index"
+import DcIssueClaim from "../../../components/dc-issue-claim/index"
 import dcOffers from "../../data/dcOffers.json"
 
 // Real DC offers exported from saas-dev (component-playground/data/dcOffers.json).
@@ -139,14 +142,69 @@ export const GiftCertificate = {
   },
 }
 
-const subsFor = (names) => names.map((n, i) => {
+// Future payments every `weeks` weeks from the first date.
+const scheduleOf = (amount, first, weeks, count = 6) =>
+  Array.from({ length: count }, (_, i) => {
+    const d = new Date(first)
+    d.setDate(d.getDate() + 7 * weeks * i)
+    return { status: "pending", data: { date: d.toISOString(), amount, currency: "GBP" } }
+  })
+const subsFor = (names, schedules = []) => names.map((n, i) => {
   const o = dcOffers.find((x) => x.name === n)
-  return { id: `sub-demo-${i}`, name: `A-S0000${i + 1}`, status: "active", offers: [{ data: { offer: o } }], schedule: [] }
+  return { id: `sub-demo-${i}`, name: `A-S0000${i + 1}`, status: "active", created: `2026-11-0${i + 1}`, offers: [{ data: { offer: o } }], schedule: schedules[i] || [] }
 })
+const setSubId = (id) => {
+  const u = new URL(window.location.href)
+  if (id) u.searchParams.set("subId", id)
+  else u.searchParams.delete("subId")
+  window.history.replaceState({}, "", u.toString())
+}
 export const ChangeAddress = {
   render: () => {
-    const u = new URL(window.location.href); u.searchParams.set("subId", "sub-demo-0"); window.history.replaceState({}, "", u.toString())
+    setSubId("sub-demo-0")
     const value = { ...shop([]), subscriptions: subsFor(["DC Beano UK 5 Issues", "DC Peoples Friend UK 5 Issues", "DC Scots Magazine UK 3 Issues"]) }
     return <Page value={value}><div style={{ background: "#fff" }}><C props={{ skin: "dct", returnUrl: "/dc-account" }}><DcAddress /></C></div></Page>
+  },
+}
+
+// My Account with a bill to pay and no email on file: both alerts show. Beano runs
+// on the 5-issue trial, so the upcoming payments list and the issue dates appear.
+export const MyAccount = {
+  render: () => {
+    setSubId(null)
+    window.__dcStoryNoEmail = true
+    const soon = new Date(Date.now() + 9 * 86400000).toISOString()
+    const value = {
+      ...shop([]),
+      invoices: [{ id: "inv-1", balance: 14.5, amount: 14.5, currency: "GBP" }],
+      subscriptions: subsFor(
+        ["DC Beano UK 5 Issues", "DC Peoples Friend UK 50 Issues", "DC Scots Magazine UK 12 Issues One-Off"].filter((n) => dcOffers.some((o) => o.name === n)),
+        [scheduleOf("14.50", soon, 5), scheduleOf("108.50", "2027-10-01", 50, 1), []]
+      ),
+    }
+    return (
+      <Page value={value}>
+        <div style={{ background: "#fff", paddingTop: 16 }}>
+          <C props={{}}><DcAccountAlerts /></C>
+          <C props={{}}><DcAccount /></C>
+        </div>
+      </Page>
+    )
+  },
+}
+
+export const IssueClaim = {
+  render: () => {
+    setSubId("sub-demo-0")
+    const value = { ...shop([]), subscriptions: subsFor(["DC Beano UK 5 Issues"]) }
+    return <Page value={value}><div style={{ background: "#fff" }}><C props={{ skin: "dct" }}><DcIssueClaim /></C></div></Page>
+  },
+}
+
+export const IssueClaimAbroad = {
+  render: () => {
+    setSubId("sub-demo-0")
+    const value = { ...shop([]), subscriptions: subsFor(["DC Scots Magazine EU 3 Issues"]) }
+    return <Page value={value}><div style={{ background: "#fff" }}><C props={{ skin: "dct" }}><DcIssueClaim /></C></div></Page>
   },
 }

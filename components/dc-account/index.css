@@ -38,3 +38,9 @@
 @keyframes dca-skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 @media (prefers-reduced-motion: reduce) { .dca-skel { animation: none; } }
 .dca-actions a:focus-visible, .dca-actions button:focus-visible, .dca-summary a:focus-visible { outline: 3px solid #d6075c; outline-offset: 2px; }
+.dca-issues { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: 13px; color: #374151; }
+.dca-payments { margin: 8px 0 0; font-size: 13px; }
+.dca-payments summary { cursor: pointer; font-weight: 600; color: #283372; }
+.dca-payments summary:focus-visible { outline: 3px solid #d6075c; outline-offset: 2px; }
+.dca-payments ul { list-style: none; margin: 6px 0 0; padding: 0; max-width: 320px; }
+.dca-payments li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #eee; }

@@ -49,6 +49,18 @@
       "label": "Renewal reminder days",
       "type": "string",
       "default": "14"
+    },
+    {
+      "id": "detailsUrl",
+      "label": "My details (name, email, phone) URL",
+      "type": "string",
+      "default": "/dc-contact-details"
+    },
+    {
+      "id": "claimUrl",
+      "label": "Missing or damaged issue URL",
+      "type": "string",
+      "default": "/dc-issue-claim"
     }
   ]
 }

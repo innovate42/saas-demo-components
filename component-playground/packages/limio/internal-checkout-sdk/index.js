@@ -83,11 +83,12 @@ function useCheckout() {
 export { useCheckout }
 
 export function useLimioUserCustomer() {
+  const noEmail = typeof window !== "undefined" && window.__dcStoryNoEmail
   return {
     customer: {
       id: "cus-mock-123",
       data: {
-        email: "test@example.com",
+        email: noEmail ? "" : "test@example.com",
         firstName: "Test",
         lastName: "User",
         defaultPaymentMethodId: "pm-mock-456"

@@ -253,7 +253,17 @@
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
     "dc_renewal__limio": "Renews at £5.99 a month",
-    "dc_package__limio": "digital"
+    "dc_package__limio": "digital",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano Print and Digital",
+      "id": "aa273ff9752c71dcbce5b50a2bdfc7f6115ae7b8",
+      "label": "DC Beano Print and Digital"
+     }
+    ],
+    "downgrade_offers__limio": [],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to digital only"
    },
    "products": [
     "/products/DC Beano"
@@ -376,7 +386,8 @@
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
-    "dc_renewal__limio": "Renews at £28.97 every 5 issues"
+    "dc_renewal__limio": "Renews at £28.97 every 5 issues",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC Beano"
@@ -499,7 +510,8 @@
     "dc_title_rating__limio": "Excellent · 4.7 out of 5 · 327 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
-    "dc_title_next_issue_number__limio": 4367
+    "dc_title_next_issue_number__limio": 4367,
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC Beano"
@@ -808,7 +820,23 @@
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
     "dc_renewal__limio": "Renews at £159.00 every 50 issues",
-    "dc_package__limio": "bundle"
+    "dc_package__limio": "bundle",
+    "upgrade_offers__limio": [],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano Digital Monthly",
+      "id": "94f92ea51c3e51ce057c83b9d4bc0fb99f9fe56d",
+      "label": "DC Beano Digital Monthly"
+     },
+     {
+      "path": "/offers2/DC Beano UK 50 Issues",
+      "id": "2707c02148f791b66d99f7c42f054a61a4b2f017",
+      "label": "DC Beano UK 50 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC Beano"
@@ -911,7 +939,8 @@
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
-    "dc_renewal__limio": "Renews at £22.37 every 5 issues"
+    "dc_renewal__limio": "Renews at £22.37 every 5 issues",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC Beano"
@@ -1014,7 +1043,8 @@
     "dc_title_rating__limio": "Excellent · 4.7 out of 5 · 327 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
-    "dc_title_next_issue_number__limio": 4367
+    "dc_title_next_issue_number__limio": 4367,
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC Beano"
@@ -1126,7 +1156,29 @@
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
-    "dc_renewal__limio": "Renews at £73.50 every 25 issues"
+    "dc_renewal__limio": "Renews at £73.50 every 25 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano UK 50 Issues",
+      "id": "2707c02148f791b66d99f7c42f054a61a4b2f017",
+      "label": "DC Beano UK 50 Issues"
+     },
+     {
+      "path": "/offers2/DC Beano Print and Digital",
+      "id": "aa273ff9752c71dcbce5b50a2bdfc7f6115ae7b8",
+      "label": "DC Beano Print and Digital"
+     }
+    ],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano UK 5 Issues",
+      "id": "19234f92d6a257d897865ac367bfcefa994c4402",
+      "label": "DC Beano UK 5 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC Beano"
@@ -1240,7 +1292,28 @@
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
-    "dc_renewal__limio": "then £14.50 every 5 issues"
+    "dc_renewal__limio": "then £14.50 every 5 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano UK 25 Issues",
+      "id": "e228311f2152ec204c0a68315dea95714eed551d",
+      "label": "DC Beano UK 25 Issues"
+     },
+     {
+      "path": "/offers2/DC Beano UK 50 Issues",
+      "id": "2707c02148f791b66d99f7c42f054a61a4b2f017",
+      "label": "DC Beano UK 50 Issues"
+     },
+     {
+      "path": "/offers2/DC Beano Print and Digital",
+      "id": "aa273ff9752c71dcbce5b50a2bdfc7f6115ae7b8",
+      "label": "DC Beano Print and Digital"
+     }
+    ],
+    "downgrade_offers__limio": [],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC Beano"
@@ -1333,7 +1406,8 @@
     "dc_title_rating__limio": "Excellent · 4.7 out of 5 · 327 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
-    "dc_title_next_issue_number__limio": 4367
+    "dc_title_next_issue_number__limio": 4367,
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC Beano"
@@ -1445,7 +1519,24 @@
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2026-12-16",
     "dc_title_next_issue_number__limio": 4367,
-    "dc_renewal__limio": "Renews at £135.00 every 50 issues"
+    "dc_renewal__limio": "Renews at £135.00 every 50 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano Print and Digital",
+      "id": "aa273ff9752c71dcbce5b50a2bdfc7f6115ae7b8",
+      "label": "DC Beano Print and Digital"
+     }
+    ],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Beano UK 25 Issues",
+      "id": "e228311f2152ec204c0a68315dea95714eed551d",
+      "label": "DC Beano UK 25 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC Beano"
@@ -1567,7 +1658,8 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2027-01-02",
-    "dc_renewal__limio": "Renews at £31.00 every 5 issues"
+    "dc_renewal__limio": "Renews at £31.00 every 5 issues",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -1689,7 +1781,8 @@
     "dc_title_cutoff__limio": "Christmas gift? Order by 4 December for the 2 January issue.",
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
-    "dc_title_next_issue__limio": "2027-01-02"
+    "dc_title_next_issue__limio": "2027-01-02",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -1983,7 +2076,8 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2027-01-02",
-    "dc_renewal__limio": "Renews at £22.25 every 5 issues"
+    "dc_renewal__limio": "Renews at £22.25 every 5 issues",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -2085,7 +2179,8 @@
     "dc_title_cutoff__limio": "Christmas gift? Order by 4 December for the 2 January issue.",
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
-    "dc_title_next_issue__limio": "2027-01-02"
+    "dc_title_next_issue__limio": "2027-01-02",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -2192,7 +2287,24 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2027-01-02",
-    "dc_renewal__limio": "Renews at £58.00 every 25 issues"
+    "dc_renewal__limio": "Renews at £58.00 every 25 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Peoples Friend UK 50 Issues",
+      "id": "07859f6caad256e25c3626732a4f35c13d66a6a6",
+      "label": "DC Peoples Friend UK 50 Issues"
+     }
+    ],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Peoples Friend UK 5 Issues",
+      "id": "f462bb771be68b60e77387a5dcaf2eceb1bd5399",
+      "label": "DC Peoples Friend UK 5 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -2301,7 +2413,23 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2027-01-02",
-    "dc_renewal__limio": "then £11.50 every 5 issues"
+    "dc_renewal__limio": "then £11.50 every 5 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Peoples Friend UK 25 Issues",
+      "id": "d5a19a442b4aa75601814a0fbcf7c27ad0a0113f",
+      "label": "DC Peoples Friend UK 25 Issues"
+     },
+     {
+      "path": "/offers2/DC Peoples Friend UK 50 Issues",
+      "id": "07859f6caad256e25c3626732a4f35c13d66a6a6",
+      "label": "DC Peoples Friend UK 50 Issues"
+     }
+    ],
+    "downgrade_offers__limio": [],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -2409,7 +2537,18 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "weekly",
     "dc_title_next_issue__limio": "2027-01-02",
-    "dc_renewal__limio": "Renews at £108.50 every 50 issues"
+    "dc_renewal__limio": "Renews at £108.50 every 50 issues",
+    "upgrade_offers__limio": [],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Peoples Friend UK 25 Issues",
+      "id": "d5a19a442b4aa75601814a0fbcf7c27ad0a0113f",
+      "label": "DC Peoples Friend UK 25 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC The Peoples Friend"
@@ -2531,7 +2670,8 @@
     "dc_title_cutoff__limio": "Christmas gift? Order by 14 December for the 7 January issue.",
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
-    "dc_title_next_issue__limio": "2027-01-07"
+    "dc_title_next_issue__limio": "2027-01-07",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Scots Magazine"
@@ -2653,7 +2793,8 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
     "dc_title_next_issue__limio": "2027-01-07",
-    "dc_renewal__limio": "Renews at £35.54 every 3 issues"
+    "dc_renewal__limio": "Renews at £35.54 every 3 issues",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Scots Magazine"
@@ -2947,7 +3088,8 @@
     "dc_title_cutoff__limio": "Christmas gift? Order by 14 December for the 7 January issue.",
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
-    "dc_title_next_issue__limio": "2027-01-07"
+    "dc_title_next_issue__limio": "2027-01-07",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Scots Magazine"
@@ -3049,7 +3191,8 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
     "dc_title_next_issue__limio": "2027-01-07",
-    "dc_renewal__limio": "Renews at £27.80 every 3 issues"
+    "dc_renewal__limio": "Renews at £27.80 every 3 issues",
+    "dc_claim_remedies__limio": "extend"
    },
    "products": [
     "/products/DC The Scots Magazine"
@@ -3157,7 +3300,18 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
     "dc_title_next_issue__limio": "2027-01-07",
-    "dc_renewal__limio": "Renews at £62.50 every 12 issues"
+    "dc_renewal__limio": "Renews at £62.50 every 12 issues",
+    "upgrade_offers__limio": [],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Scots Magazine UK 6 Issues",
+      "id": "1598fe28e345cb948978d4cd8a9eebdd4460d96f",
+      "label": "DC Scots Magazine UK 6 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC The Scots Magazine"
@@ -3266,7 +3420,23 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
     "dc_title_next_issue__limio": "2027-01-07",
-    "dc_renewal__limio": "then £16.25 every 3 issues"
+    "dc_renewal__limio": "then £16.25 every 3 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Scots Magazine UK 6 Issues",
+      "id": "1598fe28e345cb948978d4cd8a9eebdd4460d96f",
+      "label": "DC Scots Magazine UK 6 Issues"
+     },
+     {
+      "path": "/offers2/DC Scots Magazine UK 12 Issues",
+      "id": "4a9ed6b647d5f63a13937ddab80c5fdec1867fe2",
+      "label": "DC Scots Magazine UK 12 Issues"
+     }
+    ],
+    "downgrade_offers__limio": [],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC The Scots Magazine"
@@ -3373,7 +3543,24 @@
     "dc_title_rating__limio": "Excellent · 4.8 out of 5 · 1,306 reviews",
     "dc_title_frequency__limio": "monthly",
     "dc_title_next_issue__limio": "2027-01-07",
-    "dc_renewal__limio": "Renews at £32.75 every 6 issues"
+    "dc_renewal__limio": "Renews at £32.75 every 6 issues",
+    "upgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Scots Magazine UK 12 Issues",
+      "id": "4a9ed6b647d5f63a13937ddab80c5fdec1867fe2",
+      "label": "DC Scots Magazine UK 12 Issues"
+     }
+    ],
+    "downgrade_offers__limio": [
+     {
+      "path": "/offers2/DC Scots Magazine UK 3 Issues",
+      "id": "5f8a87aff17e0fa7c0ed8edf9f155d1dec617013",
+      "label": "DC Scots Magazine UK 3 Issues"
+     }
+    ],
+    "upgrade_cta__limio": "Upgrade",
+    "downgrade_cta__limio": "Switch to this plan",
+    "dc_claim_remedies__limio": "replace,extend"
    },
    "products": [
     "/products/DC The Scots Magazine"

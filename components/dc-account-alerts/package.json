@@ -1,0 +1,20 @@
+{
+  "name": "@limio/dc-account-alerts",
+  "version": "1.0.0",
+  "description": "Alerts at the top of My Account for actions the customer needs to take: an unpaid bill (payment needed) and a missing email address. Each alert can be switched off and its text and link changed. Card expiry has its own component (payment-expiry-alert).",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "showPaymentAlert", "label": "Show the payment needed alert", "type": "boolean", "default": true },
+    { "id": "paymentText", "label": "Payment needed: message ({{amount}}, {{count}})", "type": "string", "default": "You have {{amount}} to pay on {{count}} bill(s). Pay now to keep your subscription running." },
+    { "id": "paymentCta", "label": "Payment needed: button", "type": "string", "default": "Pay now" },
+    { "id": "paymentUrl", "label": "Payment needed: link", "type": "string", "default": "/dc-invoices" },
+    { "id": "showEmailAlert", "label": "Show the missing email alert", "type": "boolean", "default": true },
+    { "id": "emailText", "label": "Missing email: message", "type": "string", "default": "We don't have an email address for you, so we can't send renewal reminders or receipts." },
+    { "id": "emailCta", "label": "Missing email: button", "type": "string", "default": "Add your email" },
+    { "id": "emailUrl", "label": "Missing email: link", "type": "string", "default": "/dc-contact-details" }
+  ]
+}

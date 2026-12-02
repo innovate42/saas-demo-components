@@ -1,0 +1,28 @@
+{
+  "name": "@limio/dc-issue-claim",
+  "version": "1.0.0",
+  "description": "Report a missing or damaged issue for the subscription in ?subId=. Recent issues come from the title's next-issue date and frequency; the remedies offered (replacement, extension) come from the offer's dc_claim_remedies__limio, so they differ by title and delivery territory. Sends a data_capture order.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        { "id": "beano", "label": "Beano", "value": "beano" },
+        { "id": "dct", "label": "DC Thomson Shop", "value": "dct" }
+      ],
+      "default": "dct"
+    },
+    { "id": "heading", "label": "Heading", "type": "string", "default": "Report a missing or damaged issue" },
+    { "id": "returnUrl", "label": "Back to account URL", "type": "string", "default": "/dc-account" },
+    { "id": "issuesShown", "label": "How many recent issues to list", "type": "number", "default": 4 },
+    { "id": "replaceText", "label": "Replacement: confirmation", "type": "string", "default": "We'll post a replacement copy of {{issue}} within 5 working days." },
+    { "id": "extendText", "label": "Extension: confirmation", "type": "string", "default": "We've added one issue to the end of your subscription, so you won't miss out." },
+    { "id": "noRemedyText", "label": "Message when this subscription has no claim options", "type": "string", "default": "This subscription can't be claimed for online. Please contact us and we'll help." }
+  ]
+}
