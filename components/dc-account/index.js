@@ -43,11 +43,6 @@ const currentOffer = (sub) => {
   })
   return (live[live.length - 1] || entries[entries.length - 1])?.data?.offer || null
 }
-const nextPayment = (sub) =>
-  (sub?.schedule || [])
-    .filter((s) => s?.status !== "cancelled" && s?.data?.date && new Date(s.data.date).getTime() >= Date.now())
-    .sort((a, b) => new Date(a.data.date) - new Date(b.data.date))[0]?.data || null
-
 /** Future payments, soonest first (the RFI asks for more than just the next one). */
 const upcomingPayments = (sub, count = 6) =>
   (sub?.schedule || [])
@@ -125,14 +120,15 @@ const AccountBody = ({ p }) => {
         .map((s) => {
           const offer = currentOffer(s)
           const a = offer?.data?.attributes || {}
-          const pay = nextPayment(s)
+          const payments = upcomingPayments(s)
+          const pay = payments[0] || null
           return {
             id: s.id,
             ref: s.reference || s.name || s.id,
             status: s.status || "active",
             brand: brandOf(offer),
             plan: a.display_name__limio || offer?.data?.name || "Subscription",
-            payments: upcomingPayments(s),
+            payments,
             issues: issueDates(a),
             claimable: Array.isArray(a.dc_claim_remedies__limio) ? a.dc_claim_remedies__limio.length > 0 : !!a.dc_claim_remedies__limio,
             auto: a.autoRenew__limio !== false,
