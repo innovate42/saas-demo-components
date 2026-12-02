@@ -1,5 +1,7 @@
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { useBasket } from "@limio/sdk"
+import { useCheckout } from "@limio/internal-checkout-sdk"
+import { getCurrentBasketId } from "@limio/shop/src/shop/checkout/basket"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
 
@@ -9,7 +11,17 @@ import "./index.css"
  * codes and currency are already applied), what each subscription costs
  * afterwards (dc_renewal__limio on the offer) and a checkout button. Pads the
  * page so it never covers the content above it. Hidden while the basket is empty.
+ *
+ * It also loads the visitor's basket on pages that have no checkout component
+ * (a product grid, a title page). useBasket() alone doesn't fetch it, so
+ * without this the next "Add to basket" would start a new basket and the
+ * mixed basket would lose what was added on earlier pages. It only loads when
+ * the session already has a basket, so product pages don't count as checkout views.
  */
+const LoadSessionBasket = () => {
+  useCheckout({ allowEmptyBasketSession: true })
+  return null
+}
 const A = (item) => item?.offer?.data?.attributes || {}
 const nameOf = (item) => {
   const title = A(item).dc_title_name__limio || ""
@@ -23,6 +35,11 @@ const DcBasketBar = () => {
   const { orderItems = [], formattedTotal, basketLoading, navigateToCheckout, removeFromBasket } = useBasket() || {}
   const items = (orderItems || []).filter((i) => i?.offer)
   const ref = useRef(null)
+  const [hasBasket, setHasBasket] = useState(false)
+
+  useEffect(() => {
+    setHasBasket(!!(getCurrentBasketId?.() || new URLSearchParams(window.location.search).get("basket")))
+  }, [])
 
   useEffect(() => {
     const h = items.length && ref.current ? ref.current.offsetHeight + 16 : 0
@@ -32,7 +49,8 @@ const DcBasketBar = () => {
     }
   }, [items.length])
 
-  if (!items.length) return null
+  const loader = hasBasket ? <LoadSessionBasket /> : null
+  if (!items.length) return loader
 
   const renewals = items.map((i) => ({ name: A(i).dc_title_name__limio || nameOf(i), line: renewalOf(i) })).filter((r) => r.line)
   const go = async () => {
@@ -41,6 +59,8 @@ const DcBasketBar = () => {
   }
 
   return (
+    <>
+    {loader}
     <div ref={ref} className={`dcbb dcbb--${skin}`} role="region" aria-label="Your basket" aria-busy={!!basketLoading}>
       <div className="dcbb-inner">
         <div className="dcbb-items">
@@ -67,6 +87,7 @@ const DcBasketBar = () => {
         </div>
       </div>
     </div>
+    </>
   )
 }
 
