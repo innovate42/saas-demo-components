@@ -44,7 +44,7 @@ const DcTitleGrid = () => {
                   {t.tagline && <p>{t.tagline}</p>}
                   <div className="dctg-foot">
                     <span className="dctg-from">
-                      {single ? "" : isAutoRenew(lead) ? `${la.display_name__limio} for ` : "From "}
+                      {single ? "" : isAutoRenew(lead) && la.display_name__limio ? `${la.display_name__limio} for ` : "From "}
                       <b>{price}</b>
                     </span>
                     <span className="dctg-cta" aria-hidden="true">{single ? "View" : "View offers"}</span>
