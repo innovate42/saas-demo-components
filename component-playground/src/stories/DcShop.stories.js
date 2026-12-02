@@ -157,6 +157,8 @@ export const OrderComplete = {
     window.__dcStoryOrder = {
       order_reference: "26G1QRKAEJMG",
       customerDetails: { firstName: "Amaury" },
+      total: { amount: 0.6, currency: "GBP", totalDiscount: 0.4 },
+      orderDiscount: { name: "BLACKFRIDAY40" },
       deliveryDetails: { address1: "444 Kingston Road", city: "Epsom", postalCode: "KT19 0DN" },
       orderItems: [{ offer: trial, quantity: 1 }],
     }
