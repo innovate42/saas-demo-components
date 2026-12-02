@@ -21,7 +21,8 @@ const FIELDS = [
   ["address1", "Address line 1"], ["address2", "Address line 2"],
   ["city", "Town/City"], ["postalCode", "Postcode"],
 ]
-const LOQATE = "https://api.addressy.com/Capture/Interactive"
+// api.pcapredict.com, not api.addressy.com: the shop's CSP (connect-src) only allows *.pcapredict.com.
+const LOQATE = "https://api.pcapredict.com/Capture/Interactive"
 const FALLBACK_COUNTRIES = ["GB"]
 let regionNames = null
 const countryName = (cc) => {

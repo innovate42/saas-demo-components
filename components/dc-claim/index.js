@@ -17,6 +17,7 @@ const ClaimMode = ({ p }) => {
   const signedIn = !!(user?.attributes?.email || user?.loginStatus === "logged-in" || user?.loginStatus === "LOGGED_IN")
   const [results, setResults] = useState([])
   const [manual, setManual] = useState("")
+  const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [hasClaimParam, setHasClaimParam] = useState(false)
   const ran = useRef(false)
@@ -79,7 +80,16 @@ const ClaimMode = ({ p }) => {
           {results.length > 0 && results.every((r) => r.ok) && <p>{p.claimedText}</p>}
         </div>
       )}
+      {!open && !(hasClaimParam || results.length > 0) ? (
+        <p className="dcc-prompt">
+          {p.manualLabel.split("?")[0]}?{" "}
+          <button type="button" className="dcc-link" onClick={() => setOpen(true)} aria-expanded="false" aria-controls="dcc-form">
+            Link a subscription
+          </button>
+        </p>
+      ) : (
       <form
+        id="dcc-form"
         className="dcc-manual"
         onSubmit={(e) => {
           e.preventDefault()
@@ -89,10 +99,11 @@ const ClaimMode = ({ p }) => {
       >
         <label htmlFor="dcc-sub">{p.manualLabel}</label>
         <div className="dcc-manual__row">
-          <input id="dcc-sub" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="e.g. A-S00012345" autoComplete="off" />
+          <input id="dcc-sub" autoFocus={open} value={manual} onChange={(e) => setManual(e.target.value)} placeholder="e.g. A-S00012345" autoComplete="off" />
           <button className="dcc-btn" type="submit" disabled={busy || !manual.trim()}>Link</button>
         </div>
       </form>
+      )}
     </div>
   )
 }
