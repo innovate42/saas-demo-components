@@ -17,7 +17,8 @@ const DcTitleHero = () => {
 
   const lead = country ? leadOffer(title.offers, country) : null
   const la = attrs(lead)
-  const chip = lead ? `${la.display_name__limio} for ${la.display_price__limio || gbp(priceValue(lead))}` : ""
+  const price = lead ? la.display_price__limio || gbp(priceValue(lead)) : ""
+  const chip = lead ? (la.display_name__limio ? `${la.display_name__limio} for ${price}` : `From ${price}`) : ""
 
   return (
     <section className={`dcth dcth--${skin}`}>
