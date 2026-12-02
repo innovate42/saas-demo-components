@@ -66,14 +66,17 @@ const DcBasketBar = () => {
         <div className="dcbb-items">
           <h2 className="dcbb-count" aria-live="polite">{items.length} item{items.length === 1 ? "" : "s"} in your basket</h2>
           <ul>
-            {items.map((i, n) => (
-              <li key={i.id || n}>
-                {nameOf(i)}
-                {removeFromBasket && i.id && (
-                  <button className="dcbb-remove" aria-label={`Remove ${nameOf(i)}`} disabled={!!basketLoading} onClick={() => removeFromBasket({ id: i.id })}>×</button>
-                )}
-              </li>
-            ))}
+            {items.map((i, n) => {
+              const name = nameOf(i)
+              return (
+                <li key={i.id || n}>
+                  {name}
+                  {removeFromBasket && i.id && (
+                    <button className="dcbb-remove" aria-label={`Remove ${name}`} disabled={!!basketLoading} onClick={() => removeFromBasket({ id: i.id })}>×</button>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </div>
         <div className="dcbb-right">
