@@ -21,7 +21,7 @@
 /* Compact guest prompt (repeated classes out-rank the page's input/button rules). */
 .dcc-prompt { margin: 0; font-size: 14px; color: #374151; text-align: right; }
 .dcc.dcc .dcc-link { background: none !important; border: 0 !important; padding: 0 !important; width: auto !important; min-height: 0 !important; color: #283372 !important; font: 700 14px Poppins, sans-serif !important; text-decoration: underline; cursor: pointer; }
-.dcc.dcc .dcc-manual { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; max-width: 560px; margin-left: auto; }
+.dcc.dcc .dcc-manual { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px 22px; }
 .dcc.dcc .dcc-manual label { font-weight: 600; font-size: 14px; }
 .dcc.dcc .dcc-manual__row { display: flex !important; gap: 8px; align-items: stretch; }
 .dcc.dcc .dcc-manual input { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; height: 44px; border: 1px solid #c9ccd6 !important; border-radius: 8px !important; padding: 0 12px !important; background: #fff !important; }

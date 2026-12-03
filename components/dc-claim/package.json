@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-claim",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Signed-in account page: claims the guest subscriptions passed in ?claim= (claimSubscriptionOwnership) and lets the subscriber link a number by hand.",
   "main": "./index.js",
   "dependencies": {},
