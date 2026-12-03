@@ -10,10 +10,14 @@ import "./index.css"
  * signed-in email and fails with a 404 for every reason, so errors stay generic.
  */
 
-const { useUser } = LimioSDK
+const { useUser, useSubscriptions } = LimioSDK
 
 const ClaimMode = ({ p }) => {
   const user = useUser?.() || {}
+  const { subscriptions = [] } = useSubscriptions?.() || {}
+  // A claim on a subscription this account already owns also 404s (e.g. the
+  // claim link opened a second time): report that as linked, not as a failure.
+  const owned = (n) => (subscriptions || []).some((s) => s?.name === n || s?.reference === n)
   const signedIn = !!(user?.attributes?.email || user?.loginStatus === "logged-in" || user?.loginStatus === "LOGGED_IN")
   const [results, setResults] = useState([])
   const [manual, setManual] = useState("")
@@ -41,7 +45,8 @@ const ClaimMode = ({ p }) => {
         await fn(n)
         out.push({ name: n, ok: true })
       } catch (e) {
-        out.push({ name: n, ok: false, msg: p.errorText })
+        if (owned(n)) out.push({ name: n, ok: true, already: true })
+        else out.push({ name: n, ok: false, msg: p.errorText })
       }
     }
     setResults(out)
@@ -74,7 +79,7 @@ const ClaimMode = ({ p }) => {
           {results.map((r) => (
             <p key={r.name} className={r.ok ? "dcc-ok" : "dcc-err"}>
               <span aria-hidden="true">{r.ok ? "✓" : "✕"} </span>
-              {r.name}{r.ok ? " added" : `: ${r.msg}`}
+              {r.name}{r.already ? " is already in your account" : r.ok ? " added" : `: ${r.msg}`}
             </p>
           ))}
           {results.length > 0 && results.every((r) => r.ok) && <p>{p.claimedText}</p>}
