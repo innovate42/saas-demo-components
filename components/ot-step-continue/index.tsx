@@ -107,6 +107,22 @@ function OtStepContinue(reactProps: Partial<Props>): React.JSX.Element {
     return () => target.removeEventListener("validate", onValidate)
   }, [inBuilder, formContext, step, findForm, open])
 
+  // Enter in a field would submit the whole form, which validates every step
+  // at once and shows "required" errors on steps the shopper hasn't reached.
+  // While this (non-final) step is open, Enter does not submit; the address
+  // lookup still gets the key, so picking an address with Enter still works.
+  React.useEffect(() => {
+    if (inBuilder) return
+    const form = findForm()
+    if (!form) return
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key !== "Enter" || form.getAttribute(ACTIVE) !== String(step)) return
+      if ((e.target as HTMLElement | null)?.tagName === "INPUT") e.preventDefault()
+    }
+    form.addEventListener("keydown", onKeyDown, true)
+    return () => form.removeEventListener("keydown", onKeyDown, true)
+  }, [inBuilder, step, findForm])
+
   // A declined payment comes back after validation: reopen the payment step.
   React.useEffect(() => {
     if (inBuilder || !submitError) return

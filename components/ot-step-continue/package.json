@@ -1,6 +1,6 @@
 {
   "name": "@limio/ot-step-continue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Checkout accordion Continue button (custom subcomponent for the stock checkout form). Validates the fields of its own step before advancing, reopens the right step on a failed submit or a declined payment. Pairs with ot-step-header.",
   "main": "./index.tsx",
   "isCustomSubcomponent": true,
