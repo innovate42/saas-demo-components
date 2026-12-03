@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-address",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Change the delivery address of the subscription in ?subId= (sends a change_address order). Shows the current address first.",
   "main": "./index.js",
   "dependencies": {},

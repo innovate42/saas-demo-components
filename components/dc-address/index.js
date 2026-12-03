@@ -33,9 +33,8 @@ const countryName = (cc) => {
     return cc
   }
 }
-// The subscription's main offer: skip discount entries (a cancel-save adds one).
 const offerOf = (sub) => {
-  const offers = (sub?.offers || []).filter((e) => e?.data?.record_subtype !== "discount" && e?.data?.offer?.data?.record_subtype !== "discount")
+  const offers = sub?.offers || []
   return offers[offers.length - 1]?.data?.offer || null
 }
 
@@ -73,13 +72,9 @@ const usePostcodeLookup = (country) => {
     else timer.current = setTimeout(() => run(text), 250)
   }
   const retrieve = async (id) => {
-    try {
-      const q = new URLSearchParams({ Key: key, Id: id })
-      const res = await fetch(`${LOQATE}/Retrieve/v1.2/json3.ws?${q}`).then((r) => r.json())
-      return (res?.Items || [])[0] || null
-    } catch (e) {
-      return null
-    }
+    const q = new URLSearchParams({ Key: key, Id: id })
+    const res = await fetch(`${LOQATE}/Retrieve/v1.2/json3.ws?${q}`).then((r) => r.json())
+    return (res?.Items || [])[0] || null
   }
   return { enabled: !!key, results, loading, find, retrieve, clear: () => setResults([]) }
 }
@@ -154,11 +149,13 @@ const AddressForm = ({ subId, skin, returnUrl }) => {
           ))}
         </div>
       )}
-      {cur?.address1 && (
+      {cur?.address1 && state !== "done" && (
         <p className="dcad-current">{kind === "delivery" ? "Currently delivered to" : "Current billing address"}: <strong>{[cur.address1, cur.address2, cur.city, cur.postalCode].filter(Boolean).join(", ")}</strong></p>
       )}
       {state === "done" ? (
         <div className="dcad-done">
+          {/* What was just sent: the saved address takes a few seconds to come back from the billing system. */}
+          <p className="dcad-current">{kind === "delivery" ? "New delivery address" : "New billing address"}: <strong>{[form.address1, form.address2, form.city, form.postalCode].filter(Boolean).join(", ")}</strong></p>
           {kind === "billing" ? (
             <p>Thanks, your billing address is updated. Your next bill and receipt will show it.</p>
           ) : (
