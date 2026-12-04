@@ -1,13 +1,57 @@
 {
   "name": "@limio/dc-title-hero",
-  "version": "1.0.0",
-  "description": "Hero for the selected title (?title=, else the page's only title): image, name, tagline and description from the catalog.",
+  "version": "1.1.0",
+  "description": "Hero for a title: image, name, rating, tagline, gift notice and description, each a prop in the page builder. Blank props fall back to the title's catalog data, so one page can serve every title with ?title=.",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {
     "react": "*"
   },
   "limioProps": [
+    {
+      "id": "name",
+      "label": "Title name (Blank = from the title's offers)",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "image",
+      "label": "Cover image URL (Blank = from the title's offers)",
+      "type": "string",
+      "format": "uri",
+      "purpose": "image",
+      "default": ""
+    },
+    {
+      "id": "rating",
+      "label": "Trustpilot line, e.g. Excellent · 4.7 out of 5 (Blank = from the title's offers)",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "tagline",
+      "label": "Tagline (Blank = from the title's offers)",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "notice",
+      "label": "Gift notice, e.g. Christmas cut-off (Blank = from the title's offers)",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "description",
+      "label": "Description (Blank = from the title's offers)",
+      "type": "richtext",
+      "default": ""
+    },
+    {
+      "id": "showPriceChip",
+      "label": "Show the lead price chip",
+      "type": "boolean",
+      "default": true
+    },
     {
       "id": "skin",
       "label": "Brand skin",
