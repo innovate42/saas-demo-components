@@ -1,0 +1,42 @@
+{
+  "name": "@limio/dc-shop-gifts",
+  "version": "1.0.0",
+  "description": "The gift band: words are props; every title with a gift offer is listed, linking to its gift mode.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "type": "string",
+      "default": "Gift subscriptions"
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "string",
+      "default": "A gift that arrives all year"
+    },
+    {
+      "id": "text",
+      "label": "Text",
+      "type": "string",
+      "default": "Pay once, choose the day it starts and add a message. They get a gift code by email and you get a certificate to print."
+    },
+    {
+      "id": "linkLabel",
+      "label": "Text under each title",
+      "type": "string",
+      "default": "Give as a gift"
+    },
+    {
+      "id": "detailUrl",
+      "label": "Title page URL",
+      "type": "string",
+      "default": "/dc-title"
+    }
+  ]
+}
