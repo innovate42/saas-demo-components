@@ -43,13 +43,42 @@ const currentOffer = (sub) => {
   })
   return (live[live.length - 1] || entries[entries.length - 1])?.data?.offer || null
 }
-/** Future payments, soonest first (the RFI asks for more than just the next one). */
-const upcomingPayments = (sub, count = 6) =>
-  (sub?.schedule || [])
+/*
+ * Future payments, soonest first (the RFI asks for more than just the next one).
+ * The subscription's schedule often only holds the current term, so when it has
+ * fewer than `count` payments, the rest are projected from the offer: its billing
+ * period (price__limio repeat_interval / _type) and its renewal price (the amount
+ * in dc_renewal__limio, "then £14.50 every 5 issues"). Projected rows are marked
+ * estimated: they assume today's renewal price.
+ */
+const STEP = {
+  days: (d, n) => d.setDate(d.getDate() + n),
+  weeks: (d, n) => d.setDate(d.getDate() + 7 * n),
+  months: (d, n) => d.setMonth(d.getMonth() + n),
+  years: (d, n) => d.setFullYear(d.getFullYear() + n),
+}
+const upcomingPayments = (sub, offer, count = 6) => {
+  const known = (sub?.schedule || [])
     .filter((s) => s?.status !== "cancelled" && s?.data?.date && new Date(s.data.date).getTime() >= Date.now())
     .sort((a, b) => new Date(a.data.date) - new Date(b.data.date))
-    .slice(0, count)
-    .map((s) => s.data)
+    .map((s) => ({ ...s.data, estimated: false }))
+  const a = offer?.data?.attributes || {}
+  const price = (a.price__limio || [])[0] || {}
+  const every = Number(price.repeat_interval) || 0
+  const type = String(price.repeat_interval_type || "").toLowerCase()
+  const unit = type.endsWith("s") ? type : `${type}s`
+  if (a.autoRenew__limio === false || !known.length || !every || !STEP[unit] || sub?.status === "cancelled") return known.slice(0, count)
+  const renewal = Number((String(a.dc_renewal__limio || "").match(/[£$€]\s?([\d.,]+)/) || [])[1]?.replace(",", ""))
+  const out = [...known]
+  let last = out[out.length - 1]
+  while (out.length < count) {
+    const d = new Date(last.date)
+    STEP[unit](d, every)
+    last = { date: d.toISOString(), amount: isFinite(renewal) && renewal > 0 ? renewal : last.amount, currency: last.currency, estimated: true }
+    out.push(last)
+  }
+  return out.slice(0, count)
+}
 
 /** Last issue sent and next issue due, from the title's next issue date and frequency (print only). */
 const issueDates = (a) => {
@@ -120,7 +149,7 @@ const AccountBody = ({ p }) => {
         .map((s) => {
           const offer = currentOffer(s)
           const a = offer?.data?.attributes || {}
-          const payments = upcomingPayments(s)
+          const payments = upcomingPayments(s, offer, Math.max(1, Number(p.paymentCount) || 6))
           const pay = payments[0] || null
           return {
             id: s.id,
@@ -139,7 +168,7 @@ const AccountBody = ({ p }) => {
           }
         })
         .sort((x, y) => new Date(y.created || 0) - new Date(x.created || 0)),
-    [subscriptions]
+    [subscriptions, p.paymentCount]
   )
 
   const startChange = async (row) => {
@@ -199,13 +228,14 @@ const AccountBody = ({ p }) => {
                   </p>
                 )}
                 {r.auto && r.status !== "cancelled" && r.payments.length > 1 && (
-                  <details className="dca-payments">
-                    <summary>Upcoming payments</summary>
+                  <details className="dca-payments" open={p.paymentsOpen !== false}>
+                    <summary>{p.paymentsLabel || "Upcoming payments"}</summary>
                     <ul>
                       {r.payments.map((x, i) => (
-                        <li key={i}><span>{fmtDay(x.date)}</span><b>{fmtMoney(x.amount, x.currency)}</b></li>
+                        <li key={i}><span>{fmtDay(x.date)}{x.estimated ? " *" : ""}</span><b>{fmtMoney(x.amount, x.currency)}</b></li>
                       ))}
                     </ul>
+                    {r.payments.some((x) => x.estimated) && <p className="dca-payments__note">* At today's renewal price. You'll get a reminder before each renewal.</p>}
                   </details>
                 )}
                 {soon && (

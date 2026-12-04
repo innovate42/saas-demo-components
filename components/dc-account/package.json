@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-account",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DC Thomson cross-brand My Account: every subscription grouped by title, renewal reminder and one-click actions (address, payment, change, cancel).",
   "main": "./index.js",
   "dependencies": {},
@@ -61,6 +61,24 @@
       "label": "Missing or damaged issue URL",
       "type": "string",
       "default": "/dc-issue-claim"
+    },
+    {
+      "id": "paymentCount",
+      "label": "Upcoming payments to show per subscription",
+      "type": "string",
+      "default": "6"
+    },
+    {
+      "id": "paymentsLabel",
+      "label": "Upcoming payments heading",
+      "type": "string",
+      "default": "Next payments"
+    },
+    {
+      "id": "paymentsOpen",
+      "label": "Show upcoming payments open (not collapsed)",
+      "type": "boolean",
+      "default": true
     }
   ]
 }
