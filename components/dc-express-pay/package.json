@@ -1,0 +1,27 @@
+{
+  "name": "@limio/dc-express-pay",
+  "version": "1.0.0",
+  "description": "Custom subcomponent for the stock checkout form: a row of Apple Pay, Google Pay and PayPal buttons above the payment methods. Demo-only. The buttons don't take a payment: a click opens a short note saying the wallet is supported through Zuora and switched on at go-live, and points the shopper at card or Direct Debit.",
+  "main": "./index.tsx",
+  "isCustomSubcomponent": true,
+  "scripts": {
+    "build": "yarn component:webpack"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "heading", "label": "Heading", "type": "string", "default": "Express checkout" },
+    { "id": "showApplePay", "label": "Show Apple Pay", "type": "boolean", "default": true },
+    { "id": "showGooglePay", "label": "Show Google Pay", "type": "boolean", "default": true },
+    { "id": "showPayPal", "label": "Show PayPal", "type": "boolean", "default": true },
+    { "id": "applePayNote", "label": "Apple Pay note", "type": "string", "default": "Apple Pay runs through Zuora and is switched on for your shop domain at go-live. In this demo, pay by card or Direct Debit below." },
+    { "id": "googlePayNote", "label": "Google Pay note", "type": "string", "default": "Google Pay runs through Zuora and is switched on at go-live. In this demo, pay by card or Direct Debit below." },
+    { "id": "payPalNote", "label": "PayPal note", "type": "string", "default": "PayPal connects through your existing PayPal account and Zuora, and is switched on at go-live. In this demo, pay by card or Direct Debit below." },
+    { "id": "dividerText", "label": "Divider text", "type": "string", "default": "or pay another way" }
+  ]
+}
