@@ -1,13 +1,37 @@
 {
   "name": "@limio/dc-title-benefits",
-  "version": "1.0.0",
-  "description": "'Top reasons to subscribe' list for the selected title, from the catalog.",
+  "version": "1.1.0",
+  "description": "The title's reasons to subscribe, as a heading and a list set in the page builder. Blank props fall back to the title's catalog data, so one page can serve every title with ?title=.",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {
     "react": "*"
   },
   "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading (blank = from the title's offers, or 'Top reasons to subscribe to …')",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "reasons",
+      "label": "Reasons (empty = from the title's offers)",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Reason",
+          "type": "string"
+        }
+      },
+      "default": []
+    },
     {
       "id": "skin",
       "label": "Brand skin",
