@@ -50,7 +50,7 @@ const DcOfferTabs = () => {
   const { offers = [] } = useCampaign() || {}
   const {
     skin = "dct", action = "checkout", giftCheckoutUrl = "", packages = "split", heading = "",
-    stripHeading = "Prefer digital?", showSubscribe = true, showPayOnce = true, showGift = true,
+    stripHeading = "Prefer digital?", showSubscribe = true, showPayOnce = true, showGift = true, cardWidth = "",
   } = useStaticProps() || {}
   const { addOfferToBasket, initiateCheckout, navigateToCheckout, orderItems = [], basketLoading } = useBasket() || {}
   const title = useSelectedTitle(offers)
@@ -90,6 +90,8 @@ const DcOfferTabs = () => {
   // Nothing matches this block's filter or tabs (e.g. "Digital only" on a print-only title): show nothing.
   if (!titleOffers.length || (!modes.length && local.length)) return null
 
+  // "Card width" in px; blank = cards share the row.
+  const width = Math.round(Number(String(cardWidth).replace(/px$/i, ""))) || 0
   const all = byMode[active] || []
   // "split": print offers are the cards, digital goes in the strip below (unless there is no print).
   const main = packages === "split" && all.some(isPrint) ? all.filter(isPrint) : all
@@ -169,7 +171,10 @@ const DcOfferTabs = () => {
 
       {error && <p className="dcot-error" role="alert">{error}</p>}
 
-      <div className={`dcot-cards dcot-cards--n${Math.min(main.length, 4)}`}>
+      <div
+        className={`dcot-cards dcot-cards--n${Math.min(main.length, 4)}${width ? " dcot-cards--fixed" : ""}`}
+        style={width ? { "--dcot-card-w": `${width}px` } : undefined}
+      >
         {main.map((o) => {
           const a = attrs(o)
           const added = inBasket.has(o.path) && !isGiftOffer(o)
