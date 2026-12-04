@@ -5,8 +5,9 @@ import "./skel.css"
 // Title-level data lives on every offer of a title as custom catalog attributes:
 //   dc_title__limio (slug), dc_title_name__limio, dc_title_tagline__limio, dc_title_image__limio,
 //   dc_title_hero__limio, dc_title_description__limio, dc_title_reasons__limio
-// Offer-level: dc_package__limio (print | digital | bundle; blank = print), dc_renewal__limio
-// ("then £14.50 every 5 issues"), allowed_countries__limio.
+// Offer-level, standard Limio fields: group__limio (print | digital | bundle; blank = print),
+// display_description__limio (the renewal line, "then £14.50 every 5 issues"), allowed_countries__limio.
+// The old dc_package__limio / dc_renewal__limio are still read as a fallback.
 // Order comes from the page: titles and offers keep the order of the page's offers
 // (drag them in Page Settings). There are no sort-order fields on the offers.
 export const attrs = (o) => o?.data?.attributes || {}
@@ -135,14 +136,15 @@ export const flagOf = (cc) => (/^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoin
 
 /* ---------- Offers ---------- */
 export const isGiftOffer = (o) => !!attrs(o).is_gift__limio
-export const packageOf = (o) => attrs(o).dc_package__limio || "print"
+const PACKAGES = ["print", "digital", "bundle"]
+export const packageOf = (o) => (PACKAGES.includes(attrs(o).group__limio) ? attrs(o).group__limio : attrs(o).dc_package__limio || "print")
 export const priceValue = (o) => Number(attrs(o).price__limio?.[0]?.value || 0)
 export const gbp = (n) => `£${Number(n).toFixed(2)}`
 export const isAutoRenew = (o) => attrs(o).autoRenew__limio !== false
 /** Recommended first; otherwise the page's offer order is kept (Array.sort is stable). */
 export const byCatalogOrder = (a, b) => Number(!!attrs(b).recommended__limio) - Number(!!attrs(a).recommended__limio)
 /** What it costs afterwards, from the offer: "then £14.50 every 5 issues" / "Renews at £73.50 every 25 issues". */
-export const renewalLine = (o) => (isAutoRenew(o) ? attrs(o).dc_renewal__limio || "" : "")
+export const renewalLine = (o) => (isAutoRenew(o) ? attrs(o).display_description__limio || attrs(o).dc_renewal__limio || "" : "")
 /** "Save 94%" from the RRP line, if any. */
 export const saveOf = (o) => ((attrs(o).detailed_display_price__limio || "").match(/save\s+(\d+%)/i) || [])[1] || ""
 /** The offers a visitor in `country` can buy (gift offers excluded). */
