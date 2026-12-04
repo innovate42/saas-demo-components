@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-country-picker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Where should we deliver? Defaults to the visitor's country from their IP (the limio-country cookie) and lists only the countries the page's offers deliver to. The other DC components show only that country's offers.",
   "main": "./index.js",
   "dependencies": {},
