@@ -9,7 +9,7 @@ import "./index.css"
  * Sticky basket summary: what's in the basket (removable), the basket's own
  * total from the SDK (formattedTotal, the figure cart-summary shows, so promo
  * codes and currency are already applied), what each subscription costs
- * afterwards (dc_renewal__limio on the offer) and a checkout button. Pads the
+ * afterwards (display_description__limio on the offer) and a checkout button. Pads the
  * page so it never covers the content above it. Hidden while the basket is empty.
  *
  * It also loads the visitor's basket on pages that have no checkout component
@@ -28,7 +28,7 @@ const nameOf = (item) => {
   const plan = A(item).display_name__limio || item?.offer?.data?.name || ""
   return title && !plan.toLowerCase().includes(title.toLowerCase()) && plan !== title ? `${title} · ${plan}` : plan || title
 }
-const renewalOf = (item) => (A(item).autoRenew__limio === false ? "" : A(item).dc_renewal__limio || "")
+const renewalOf = (item) => (A(item).autoRenew__limio === false ? "" : A(item).display_description__limio || A(item).dc_renewal__limio || "")
 
 const DcBasketBar = () => {
   const { skin = "dct", checkoutUrl = "" } = useStaticProps() || {}
