@@ -1,0 +1,19 @@
+/* Categories */
+.dch .dch-cats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.dch .dch-cats > li { display: flex; }
+.dch.dch .dch-cat {
+  position: relative; width: 100% !important; min-height: 0 !important; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left; padding: 18px !important;
+  background: #fff !important; border: 1px solid var(--line) !important; border-radius: 14px !important; color: var(--ink) !important; font-weight: 400 !important; font-size: 14px !important;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.dch.dch .dch-cat:hover { border-color: var(--navy) !important; box-shadow: 0 8px 20px rgba(17, 24, 39, .08); transform: translateY(-1px); }
+.dch .dch-cat__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--c-bg, #eef0fa); color: var(--c-fg, var(--navy)); }
+.dch .dch-cat--women-fiction { --c-bg: #fde7f0; --c-fg: #b0064c; }
+.dch .dch-cat--puzzles { --c-bg: #e8f2da; --c-fg: #4f7a17; }
+.dch .dch-cat--kids-comics { --c-bg: #fff6c2; --c-fg: #a3700a; }
+.dch .dch-cat--scotland-sport { --c-bg: #e3ecfb; --c-fg: #1d4fa8; }
+.dch .dch-cat--annuals-gifts { --c-bg: #f1e7fb; --c-fg: #6b2fb3; }
+.dch .dch-cat__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.dch .dch-cat__text b { font-size: 15.5px; font-weight: 700; }
+.dch .dch-cat__text small { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.dch .dch-cat__n { position: absolute; top: 18px; right: 16px; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--mist); border-radius: 999px; padding: 3px 9px; }
