@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-title-hero",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Hero for a title: image, name, rating, tagline, gift notice and description, each a prop in the page builder. Blank props fall back to the title's catalog data, so one page can serve every title with ?title=.",
   "main": "./index.js",
   "dependencies": {},
