@@ -212,24 +212,10 @@ PaymentExpiryAlert.Skeleton = function PaymentExpiryAlertSkeleton() {
     )
 }
 
-PaymentExpiryAlert.Error = function PaymentExpiryAlertError({ errorText = "Unable to load payment information." }: { errorText?: string }) {
-    return (
-        <div style={s.centerWrapper}>
-        <div className="expiry-alert-grid" style={s.outerGrid}>
-            <div style={{
-                background: "#fff7ed",
-                border: "1px solid #fed7aa",
-                borderRadius: 10,
-                padding: "14px 20px",
-                fontSize: 14,
-                color: "#9a3412",
-                lineHeight: 1.5,
-            }}>
-                {errorText}
-            </div>
-        </div>
-        </div>
-    )
+// An alert that can't load its data shows nothing: customers paying by invoice or
+// Direct Debit have no card to check, and an error banner there only confuses.
+PaymentExpiryAlert.Error = function PaymentExpiryAlertError() {
+    return null
 }
 
 export default PaymentExpiryAlert
