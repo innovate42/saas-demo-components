@@ -1,0 +1,12 @@
+/* Doubled classes and !important: the checkout's page style resets buttons and lists with !important. */
+.dcrd.dcrd { margin: 4px 0 18px; font: inherit; font-size: 14px; color: inherit; }
+.dcrd.dcrd .dcrd-toggle { all: unset !important; cursor: pointer !important; font-size: 14px !important; font-weight: 600 !important; text-decoration: underline !important; text-underline-offset: 3px !important; color: inherit !important; }
+.dcrd.dcrd .dcrd-toggle:focus-visible { outline: 3px solid #d6075c !important; outline-offset: 2px !important; }
+.dcrd.dcrd .dcrd-panel { margin-top: 12px; display: grid; gap: 12px; }
+.dcrd.dcrd .dcrd-block { margin: 0 !important; padding: 0 0 10px !important; border-bottom: 1px solid rgba(0, 0, 0, .1); }
+.dcrd.dcrd .dcrd-block:last-of-type { border-bottom: 0; padding-bottom: 0 !important; }
+.dcrd.dcrd .dcrd-name { font-weight: 700; margin: 0 0 4px; }
+.dcrd.dcrd .dcrd-row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.dcrd.dcrd .dcrd-row dt { margin: 0; font-weight: 400; }
+.dcrd.dcrd .dcrd-row dd { margin: 0 !important; font-weight: 600; text-align: right; }
+.dcrd.dcrd .dcrd-note { margin: 0 !important; font-size: 12.5px; line-height: 1.5; opacity: .8; }

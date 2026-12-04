@@ -1,0 +1,21 @@
+{
+  "name": "@limio/dc-renewal-details",
+  "version": "1.0.0",
+  "description": "Checkout sidebar: a 'See renewal details' link that opens, for each auto-renewing item in the basket, what's due today, the auto-renewal price, how often and the first auto-renewal date. One-off and gift items are left out. All wording is set on the page.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "showLabel", "label": "Link text (closed)", "type": "string", "default": "See renewal details" },
+    { "id": "hideLabel", "label": "Link text (open)", "type": "string", "default": "Hide renewal details" },
+    { "id": "startOpen", "label": "Start open", "type": "boolean", "default": false },
+    { "id": "todayLabel", "label": "Due today label", "type": "string", "default": "Due today" },
+    { "id": "renewalLabel", "label": "Renewal price label", "type": "string", "default": "Auto-renewal price" },
+    { "id": "oftenLabel", "label": "How often label", "type": "string", "default": "Charged" },
+    { "id": "fromLabel", "label": "First renewal date label", "type": "string", "default": "First auto-renewal date" },
+    { "id": "termsText", "label": "Terms line (blank = none)", "type": "string", "default": "No minimum term. Cancel anytime in My Account; no further payments are taken after you cancel." },
+    { "id": "coolingOffText", "label": "Cooling-off line (blank = none)", "type": "string", "default": "You have 14 days from today to change your mind and cancel for a full refund." }
+  ]
+}
