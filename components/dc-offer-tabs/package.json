@@ -1,13 +1,19 @@
 {
   "name": "@limio/dc-offer-tabs",
-  "version": "1.0.0",
-  "description": "Offer cards for the selected title, limited to the visitor's country, with print / digital tabs and a subscription / one-off toggle. Prices, features, badges and renewal copy all come from the offers.",
+  "version": "1.1.0",
+  "description": "Offer cards for the selected title: Subscribe / Pay once / Gift tabs, limited to the visitor's country. Choose which offers it shows (print, digital or all) and which tabs; cards follow the page's offer order. Prices, features, badges and renewal copy come from the offers.",
   "main": "./index.js",
   "dependencies": {},
   "peerDependencies": {
     "react": "*"
   },
   "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading above the cards (optional)",
+      "type": "string",
+      "default": ""
+    },
     {
       "id": "skin",
       "label": "Brand skin",
@@ -49,6 +55,58 @@
       "label": "Gift checkout URL (blank = the gift offer's checkout)",
       "type": "string",
       "default": ""
+    },
+    {
+      "id": "packages",
+      "label": "Offers to show",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "split",
+          "label": "Print as cards, digital in a strip below",
+          "value": "split"
+        },
+        {
+          "id": "print",
+          "label": "Print only",
+          "value": "print"
+        },
+        {
+          "id": "digital",
+          "label": "Digital only (digital and print + digital)",
+          "value": "digital"
+        },
+        {
+          "id": "all",
+          "label": "Every offer as a card",
+          "value": "all"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "id": "stripHeading",
+      "label": "Strip heading (print + digital strip layout)",
+      "type": "string",
+      "default": "Prefer digital?"
+    },
+    {
+      "id": "showSubscribe",
+      "label": "Show the Subscribe tab",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "showPayOnce",
+      "label": "Show the Pay once tab",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "showGift",
+      "label": "Show the Give as a gift tab",
+      "type": "boolean",
+      "default": true
     }
   ]
 }
