@@ -45,3 +45,4 @@
 @media (max-width: 560px) {
   .dcot-extra { grid-template-columns: 1fr; gap: 6px; }
 }
+.dcot-heading { margin: 0 0 14px; font-size: 22px; font-weight: 700; }

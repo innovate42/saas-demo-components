@@ -4,21 +4,30 @@ import { getCurrentBasketId } from "@limio/shop/src/shop/checkout/basket"
 import { useStaticProps } from "./componentStaticProps"
 import {
   useSelectedTitle, useCountry, countryName, attrs, priceValue, gbp, isAutoRenew, isGiftOffer,
-  packageOf, byCatalogOrder, renewalLine, forCountry, Skeleton,
+  packageOf, renewalLine, forCountry, Skeleton,
 } from "./titles"
 import "./index.css"
 
 /*
  * Offer cards for the selected title, with one choice above them: how would
  * you like to buy? Subscribe, Pay once, or Give as a gift (each only when the
- * title has such offers). Subscription and one-off cards are limited to the
- * visitor's country (dc-country-picker / IP); gift cards are UK delivery.
- * Print offers are the cards; digital and print + digital offers
- * (dc_package__limio) sit in a compact "Prefer digital?" strip below them, so
- * the row stays readable. With no print offers they become the cards. Everything on a card comes from the offer:
- * display_name, display_price, dc_renewal ("then £14.50 every 5 issues"),
- * detailed_display_price (RRP / saving), per_issue, offer_features (ticks),
- * recommended (badge) and dc_offer_order (sort). ?buy=gift opens gift mode.
+ * title has such offers and the tab is switched on). Subscription and one-off
+ * cards are limited to the visitor's country (dc-country-picker / IP); gift
+ * cards are UK delivery.
+ *
+ * Configure it in the page builder:
+ * - "Offers to show": print only, digital only (digital + print & digital,
+ *   from dc_package__limio), every offer, or print cards with digital in a
+ *   compact strip below (the original layout). For a separate strip anywhere
+ *   on the page, use dc-offer-strip.
+ * - The three tabs can each be switched off, and a heading can go above.
+ *
+ * Cards keep the page's offer order: drag offers in Page Settings to reorder.
+ * Everything on a card comes from the offer: display_name, display_price,
+ * dc_renewal ("then £14.50 every 5 issues"), detailed_display_price (RRP /
+ * saving), per_issue, offer_features (ticks) and recommended (badge).
+ * ?buy=gift opens gift mode. The chosen tab is announced to the page
+ * (window event "dc-buy-mode") so a dc-offer-strip can follow it.
  */
 const MODES = [
   { id: "auto", label: "Subscribe" },
@@ -26,14 +35,23 @@ const MODES = [
   { id: "gift", label: "Give as a gift", icon: "🎁" },
 ]
 const PACKAGE_TAG = { digital: "Digital", bundle: "Print + digital" }
-const PACKAGE_ORDER = { print: 0, bundle: 1, digital: 2 }
-const byPackageThenCatalog = (a, b) => (PACKAGE_ORDER[packageOf(a)] ?? 0) - (PACKAGE_ORDER[packageOf(b)] ?? 0) || byCatalogOrder(a, b)
+export const BUY_MODE_EVENT = "dc-buy-mode"
+const isPrint = (o) => !PACKAGE_TAG[packageOf(o)]
+const PACKAGE_FILTERS = {
+  print: isPrint,
+  digital: (o) => !isPrint(o),
+  all: () => true,
+  split: () => true,
+}
 const ticks = (s) => ((s || "").match(/<li[\s\S]*?<\/li>/gi) || []).map((li) => li.replace(/<\/?li[^>]*>/gi, ""))
 const plain = (s) => (s || "").replace(/<[^>]+>/g, "").trim()
 
 const DcOfferTabs = () => {
   const { offers = [] } = useCampaign() || {}
-  const { skin = "dct", action = "checkout", giftCheckoutUrl = "" } = useStaticProps() || {}
+  const {
+    skin = "dct", action = "checkout", giftCheckoutUrl = "", packages = "split", heading = "",
+    stripHeading = "Prefer digital?", showSubscribe = true, showPayOnce = true, showGift = true,
+  } = useStaticProps() || {}
   const { addOfferToBasket, initiateCheckout, navigateToCheckout, orderItems = [], basketLoading } = useBasket() || {}
   const title = useSelectedTitle(offers)
   const country = useCountry()
@@ -47,22 +65,35 @@ const DcOfferTabs = () => {
     if (new URLSearchParams(window.location.search).get("buy") === "gift") setMode("gift")
   }, [])
 
-  if (title === undefined || country === undefined) return <Skeleton lines={3} className="dc-skel--cards" />
-  if (!title) return null
-
-  const local = forCountry(title.offers, country)
-  const gifts = title.offers.filter(isGiftOffer)
+  // Offers stay in the page's order (Page Settings), filtered by "Offers to show".
+  const keep = PACKAGE_FILTERS[packages] || PACKAGE_FILTERS.split
+  const titleOffers = (title?.offers || []).filter(keep)
+  const local = forCountry(titleOffers, country)
   const byMode = {
     auto: local.filter(isAutoRenew),
     oneoff: local.filter((o) => !isAutoRenew(o)),
-    gift: gifts,
+    gift: titleOffers.filter(isGiftOffer),
   }
-  const modes = MODES.filter((m) => byMode[m.id].length)
+  const enabled = { auto: showSubscribe !== false, oneoff: showPayOnce !== false, gift: showGift !== false }
+  const modes = MODES.filter((m) => enabled[m.id] && byMode[m.id].length)
   const active = modes.some((m) => m.id === mode) ? mode : modes[0]?.id
-  const all = [...(byMode[active] || [])].sort(byPackageThenCatalog)
-  const isPrint = (o) => !PACKAGE_TAG[packageOf(o)]
-  const main = all.some(isPrint) ? all.filter(isPrint) : all
-  const extras = all.filter((o) => !main.includes(o))
+
+  // Tell the page which tab is open, for a dc-offer-strip that follows it.
+  useEffect(() => {
+    if (!active) return
+    window.__dcBuyMode = active
+    window.dispatchEvent(new CustomEvent(BUY_MODE_EVENT, { detail: active }))
+  }, [active])
+
+  if (title === undefined || country === undefined) return <Skeleton lines={3} className="dc-skel--cards" />
+  if (!title) return null
+  // Nothing matches this block's filter or tabs (e.g. "Digital only" on a print-only title): show nothing.
+  if (!titleOffers.length || (!modes.length && local.length)) return null
+
+  const all = byMode[active] || []
+  // "split": print offers are the cards, digital goes in the strip below (unless there is no print).
+  const main = packages === "split" && all.some(isPrint) ? all.filter(isPrint) : all
+  const extras = packages === "split" ? all.filter((o) => !main.includes(o)) : []
   const inBasket = new Set((orderItems || []).map((i) => i?.offer?.path).filter(Boolean))
   const basketHasGift = (orderItems || []).some((i) => isGiftOffer(i?.offer))
 
@@ -112,6 +143,7 @@ const DcOfferTabs = () => {
 
   return (
     <section id="offers" className={`dcot dcot--${skin}`} aria-label={`${title.name} offers`}>
+      {heading && <h2 className="dcot-heading">{heading}</h2>}
       {modes.length > 1 && (
         <div className="dcot-modes" role="radiogroup" aria-label="How would you like to buy?">
           {modes.map((m, i) => (
@@ -170,7 +202,7 @@ const DcOfferTabs = () => {
 
       {extras.length > 0 && (
         <div className="dcot-extras" role="group" aria-labelledby="dcot-extras-h">
-          <h3 id="dcot-extras-h" className="dcot-extras-h">Prefer digital?</h3>
+          {stripHeading && <h3 id="dcot-extras-h" className="dcot-extras-h">{stripHeading}</h3>}
           <ul className="dcot-extras-list">
             {extras.map((o) => {
               const a = attrs(o)
