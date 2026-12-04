@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-shop-titles",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Every title with category chips, how-often filter, sort and Load more. Search and category are shared with the header and tiles.",
   "main": "./index.js",
   "dependencies": {},
