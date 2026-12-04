@@ -1,0 +1,80 @@
+{
+  "name": "@limio/dc-shop-header",
+  "version": "1.0.0",
+  "description": "The DC Shop header: logo, search, deliver-to country, My Account, basket count and category tabs. Search and tabs drive the titles grid.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "logo",
+      "label": "Logo image URL",
+      "type": "string",
+      "default": "https://cms.dcthomsonshop.co.uk/wp-content/uploads/2026/02/DC-Thomson-Shop-site.svg",
+      "format": "uri",
+      "purpose": "image"
+    },
+    {
+      "id": "logoHref",
+      "label": "Logo link",
+      "type": "string",
+      "default": "/dc-shop"
+    },
+    {
+      "id": "searchPlaceholder",
+      "label": "Search box placeholder (blank = 'Search N magazines, comics and puzzles')",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "showCountry",
+      "label": "Show the deliver-to country picker",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "accountLabel",
+      "label": "Account link text",
+      "type": "string",
+      "default": "My Account"
+    },
+    {
+      "id": "accountUrl",
+      "label": "Account link URL (blank = hide)",
+      "type": "string",
+      "default": "https://saas-dev-shop.prod.limio.com/dc-account"
+    },
+    {
+      "id": "basketLabel",
+      "label": "Basket link text",
+      "type": "string",
+      "default": "Basket"
+    },
+    {
+      "id": "checkoutUrl",
+      "label": "Basket link URL (blank = hide)",
+      "type": "string",
+      "default": "/dc-shop-checkout"
+    },
+    {
+      "id": "showCategoryTabs",
+      "label": "Show the category tabs",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "allTabLabel",
+      "label": "First tab text",
+      "type": "string",
+      "default": "All titles"
+    },
+    {
+      "id": "giftLinkLabel",
+      "label": "Gift link at the end of the tabs (blank = hide)",
+      "type": "string",
+      "default": "Gift subscriptions"
+    }
+  ]
+}
