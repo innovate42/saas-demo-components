@@ -1,0 +1,42 @@
+{
+  "name": "@limio/dc-shop-popular",
+  "version": "1.0.0",
+  "description": "Most popular: a numbered rail of title cards in catalog order. Hides while searching or filtering.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "string",
+      "default": "Most popular"
+    },
+    {
+      "id": "count",
+      "label": "Number of cards",
+      "type": "string",
+      "default": "6"
+    },
+    {
+      "id": "viewAllLabel",
+      "label": "'View all' link text (blank = hide)",
+      "type": "string",
+      "default": "View all"
+    },
+    {
+      "id": "detailUrl",
+      "label": "Title page URL",
+      "type": "string",
+      "default": "/dc-title"
+    },
+    {
+      "id": "hideWhileFiltering",
+      "label": "Hide while the visitor searches or filters",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
