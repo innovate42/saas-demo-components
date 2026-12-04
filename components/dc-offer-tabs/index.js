@@ -17,7 +17,7 @@ import "./index.css"
  *
  * Configure it in the page builder:
  * - "Offers to show": print only, digital only (digital + print & digital,
- *   from dc_package__limio), every offer, or print cards with digital in a
+ *   from the offer's Group, group__limio), every offer, or print cards with digital in a
  *   compact strip below (the original layout). For a separate strip anywhere
  *   on the page, use dc-offer-strip.
  * - The three tabs can each be switched off, and a heading can go above.
