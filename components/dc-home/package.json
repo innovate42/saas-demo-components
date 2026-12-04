@@ -1,0 +1,66 @@
+{
+  "name": "@limio/dc-home",
+  "version": "1.0.0",
+  "description": "DC Thomson Shop homepage: branded header with search, basket and country, a cover-led hero, category tiles, most popular, and every title with filters, sort and load more.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "logo",
+      "label": "Logo URL",
+      "type": "string",
+      "default": "https://cms.dcthomsonshop.co.uk/wp-content/uploads/2026/02/DC-Thomson-Shop-site.svg"
+    },
+    {
+      "id": "heroEyebrow",
+      "label": "Hero eyebrow",
+      "type": "string",
+      "default": "Christmas gifting is open"
+    },
+    {
+      "id": "heroHeading",
+      "label": "Hero heading",
+      "type": "string",
+      "default": "Britain's best-loved magazines, delivered to your door"
+    },
+    {
+      "id": "heroText",
+      "label": "Hero text",
+      "type": "string",
+      "default": "Fiction, puzzles, comics, golf and Scotland. Mix any titles in one basket and pay once. Free UK delivery on every subscription."
+    },
+    {
+      "id": "strip",
+      "label": "Top strip messages (separate with |)",
+      "type": "string",
+      "default": "Excellent · 4.8 out of 5 on Trustpilot|Free UK delivery|Cancel anytime|Christmas gift? Order by 14 December"
+    },
+    {
+      "id": "detailUrl",
+      "label": "Title detail page URL",
+      "type": "string",
+      "default": "/dc-title"
+    },
+    {
+      "id": "checkoutUrl",
+      "label": "Basket / checkout URL",
+      "type": "string",
+      "default": "/dc-shop-checkout"
+    },
+    {
+      "id": "accountUrl",
+      "label": "My Account URL",
+      "type": "string",
+      "default": "https://saas-dev-shop.prod.limio.com/dc-account"
+    },
+    {
+      "id": "pageSize",
+      "label": "Titles shown before Load more",
+      "type": "string",
+      "default": "8"
+    }
+  ]
+}
