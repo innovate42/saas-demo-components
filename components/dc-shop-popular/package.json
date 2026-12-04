@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-shop-popular",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Most popular: a numbered rail of title cards in catalog order. Hides while searching or filtering.",
   "main": "./index.js",
   "dependencies": {},
