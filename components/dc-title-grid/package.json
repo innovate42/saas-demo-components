@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-title-grid",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Grid of titles from the page's offers (grouped by product), each linking to the shared title detail page with ?title=.",
   "main": "./index.js",
   "dependencies": {},
