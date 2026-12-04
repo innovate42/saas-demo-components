@@ -21,7 +21,7 @@
 .dch .dch-bar { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; }
 .dch .dch-logo img { height: 40px; width: auto; display: block; }
 .dch .dch-search { position: relative; display: flex; align-items: center; max-width: 620px; width: 100%; justify-self: center; }
-.dch .dch-search .dch-icon { position: absolute; left: 16px; color: var(--muted); pointer-events: none; }
+.dch.dch .dch-search .dch-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); margin: 0 !important; color: var(--muted); pointer-events: none; z-index: 1; }
 .dch.dch .dch-search input {
   width: 100% !important; height: 48px !important; padding: 0 18px 0 46px !important; border-radius: 999px !important;
   border: 1.5px solid transparent !important; background: #f1f2f5 !important; font-size: 15px !important; color: var(--ink);
