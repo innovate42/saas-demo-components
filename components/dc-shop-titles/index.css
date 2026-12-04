@@ -1,0 +1,37 @@
+/* Toolbar */
+.dch .dch-browse { scroll-margin-top: 150px; }
+.dch .dch-tools { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.dch .dch-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dch.dch .dch-chips button {
+  flex: none; white-space: nowrap; min-height: 0 !important; width: auto !important; padding: 8px 14px !important; border-radius: 999px !important; border: 1px solid var(--line) !important;
+  background: #fff !important; color: var(--slate) !important; font-size: 13.5px !important; font-weight: 500 !important; letter-spacing: 0 !important;
+}
+.dch.dch .dch-chips button span { margin-left: 4px; color: var(--muted); font-size: 12px; }
+.dch.dch .dch-chips button:hover { border-color: var(--navy) !important; }
+.dch.dch .dch-chips button.on { background: var(--slate) !important; border-color: var(--slate) !important; color: #fff !important; }
+.dch.dch .dch-chips button.on span { color: rgba(255, 255, 255, .7); }
+.dch .dch-tools__right { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.dch .dch-seg { display: flex; background: var(--mist); border-radius: 999px; padding: 3px; }
+.dch.dch .dch-seg button { min-height: 0 !important; width: auto !important; border: 0 !important; border-radius: 999px !important; padding: 6px 12px !important; background: transparent !important; color: var(--slate) !important; font-size: 13px !important; font-weight: 500 !important; }
+.dch.dch .dch-seg button.on { background: #fff !important; color: var(--ink) !important; font-weight: 700 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .12) !important; }
+.dch .dch-sort { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.dch .dch-searching { margin: -6px 0 18px; font-size: 14px; color: var(--muted); }
+
+/* Grid + load more */
+.dch .dch-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.dch .dch-grid > li { animation: dch-in .35s ease both; }
+@keyframes dch-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.dch .dch-more { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; }
+.dch .dch-more p { margin: 0; font-size: 14px; color: var(--muted); }
+.dch .dch-progress { width: 200px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.dch .dch-progress span { display: block; height: 100%; background: var(--navy); transition: width .3s ease; }
+.dch .dch-empty { padding: 40px; text-align: center; background: #fff; border: 1px dashed var(--line); border-radius: 14px; }
+.dch .dch-empty p { margin: 0 0 16px; }
+@media (max-width: 600px) {
+  .dch .dch-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dch .dch-tools { padding: 10px; }
+  .dch .dch-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .dch .dch-browse { scroll-margin-top: 150px; }
+  .dch .dch-seg { overflow-x: auto; max-width: 100%; }
+  .dch.dch .dch-seg button { flex: none; }
+}

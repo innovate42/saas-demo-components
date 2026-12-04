@@ -1,0 +1,54 @@
+{
+  "name": "@limio/dc-shop-titles",
+  "version": "1.0.0",
+  "description": "Every title with category chips, how-often filter, sort and Load more. Search and category are shared with the header and tiles.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "string",
+      "default": "All titles"
+    },
+    {
+      "id": "pageSize",
+      "label": "Titles shown before Load more",
+      "type": "string",
+      "default": "8"
+    },
+    {
+      "id": "detailUrl",
+      "label": "Title page URL",
+      "type": "string",
+      "default": "/dc-title"
+    },
+    {
+      "id": "cardCta",
+      "label": "Card button text (blank = hide)",
+      "type": "string",
+      "default": "View offers"
+    },
+    {
+      "id": "showCategoryChips",
+      "label": "Show category chips",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "showFrequency",
+      "label": "Show the how-often filter",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "showSort",
+      "label": "Show sort",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
