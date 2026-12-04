@@ -1,0 +1,12 @@
+/* Promise strip */
+.dch .dch-promise { max-width: 1240px; margin: 0 auto; padding: 40px 24px 56px; }
+.dch .dch-promise ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dch .dch-promise li { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; background: #fff; border-radius: 14px; border: 1px solid var(--line); border-left: 4px solid var(--green); }
+.dch .dch-promise b { font-size: 15px; }
+.dch .dch-promise span { font-size: 13px; color: var(--muted); }
+@media (max-width: 960px) {
+  .dch .dch-promise ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .dch .dch-promise ul { grid-template-columns: 1fr; }
+}

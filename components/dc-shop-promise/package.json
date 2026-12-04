@@ -1,0 +1,62 @@
+{
+  "name": "@limio/dc-shop-promise",
+  "version": "1.0.0",
+  "description": "A row of short promises: a bold line and a smaller line each.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "items",
+      "label": "Promises",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Bold line",
+          "type": "string"
+        },
+        "text": {
+          "id": "text",
+          "label": "Small line",
+          "type": "string"
+        }
+      },
+      "default": [
+        {
+          "id": "p1",
+          "label": "Free UK delivery",
+          "text": "On every print subscription"
+        },
+        {
+          "id": "p2",
+          "label": "Early access",
+          "text": "Before it reaches the shops"
+        },
+        {
+          "id": "p3",
+          "label": "Cancel anytime",
+          "text": "Manage it all in My Account"
+        },
+        {
+          "id": "p4",
+          "label": "One checkout",
+          "text": "Mix titles, pay once"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Label for screen readers",
+      "type": "string",
+      "default": "Why subscribe with us"
+    }
+  ]
+}
