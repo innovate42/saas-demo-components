@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-shop-hero",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The DC Shop hero: eyebrow, heading, text, buttons and facts are props; the title count, From price and cover fan come from the offers.",
   "main": "./index.js",
   "dependencies": {},
