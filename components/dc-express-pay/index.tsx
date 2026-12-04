@@ -1,7 +1,6 @@
 import * as React from "react"
 import { useComponentProps, getPropsFromPackageJson } from "@limio/sdk"
 import packageData from "./package.json"
-import "./index.css"
 
 // A row of wallet buttons at the top of the checkout's payment step. The demo
 // tenant has no Apple Pay, Google Pay or PayPal Commerce gateway, so the
@@ -19,6 +18,36 @@ type Props = {
   payPalNote: string
   dividerText: string
 }
+
+// Styles ship inline (the subcomponent build drops CSS imports), scoped under
+// body.lmb .lmo with !important so the platform's !important layer does not win.
+const CSS = `
+body.lmb .lmo .dc-xp { margin: 4px 0 18px !important; font-family: Poppins, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif !important; }
+body.lmb .lmo .dc-xp__heading { margin: 0 0 10px !important; font-size: 14px !important; font-weight: 600 !important; color: #1f2937 !important; }
+body.lmb .lmo .dc-xp__row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+body.lmb .lmo .dc-xp__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.lmb .lmo .dc-xp__row--1 { grid-template-columns: minmax(0, 1fr) !important; }
+@media (max-width: 480px) {
+  body.lmb .lmo .dc-xp__row { grid-template-columns: minmax(0, 1fr) !important; }
+}
+body.lmb .lmo .dc-xp__btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px !important; height: 46px !important; padding: 0 14px !important; border-radius: 8px !important; border: 1px solid transparent !important; cursor: pointer !important; font-family: -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif !important; font-size: 19px !important; font-weight: 500 !important; line-height: 1 !important; transition: box-shadow 0.15s ease, transform 0.05s ease !important; }
+body.lmb .lmo .dc-xp__btn:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important; }
+body.lmb .lmo .dc-xp__btn:active { transform: translateY(1px) !important; }
+body.lmb .lmo .dc-xp__btn:focus-visible { outline: 3px solid rgba(40, 51, 114, 0.35) !important; outline-offset: 2px !important; }
+body.lmb .lmo .dc-xp__btn--apple { background: #000 !important; color: #fff !important; }
+body.lmb .lmo .dc-xp__btn--google { background: #000 !important; color: #fff !important; }
+body.lmb .lmo .dc-xp__btn--google .dc-xp__pay { margin-left: 3px !important; }
+body.lmb .lmo .dc-xp__btn--paypal { background: #ffc439 !important; color: #003087 !important; }
+body.lmb .lmo .dc-xp__btn.is-open { box-shadow: 0 0 0 3px rgba(40, 51, 114, 0.3) !important; }
+body.lmb .lmo .dc-xp__pay { letter-spacing: -0.2px !important; }
+body.lmb .lmo .dc-xp__paypal-word { font-family: Verdana, "Helvetica Neue", Arial, sans-serif !important; font-style: italic !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: -0.5px !important; }
+body.lmb .lmo .dc-xp__paypal-pay { color: #003087 !important; }
+body.lmb .lmo .dc-xp__paypal-pal { color: #009cde !important; }
+body.lmb .lmo .dc-xp__note { margin-top: 10px !important; padding: 10px 12px !important; border-radius: 8px !important; background: #eef0f8 !important; color: #283372 !important; font-size: 13px !important; line-height: 1.45 !important; }
+body.lmb .lmo .dc-xp__note[hidden] { display: none !important; }
+body.lmb .lmo .dc-xp__divider { display: flex !important; align-items: center !important; gap: 12px !important; margin-top: 16px !important; color: #6b7280 !important; font-size: 13px !important; }
+body.lmb .lmo .dc-xp__divider::before, body.lmb .lmo .dc-xp__divider::after { content: "" !important; flex: 1 !important; height: 1px !important; background: #e5e7eb !important; }
+`
 
 type Wallet = "apple" | "google" | "paypal"
 
@@ -64,6 +93,7 @@ function DcExpressPay(reactProps: Partial<Props>): React.JSX.Element | null {
 
   return (
     <div className="dc-xp">
+      <style>{CSS}</style>
       {props.heading ? <p className="dc-xp__heading">{props.heading}</p> : null}
       <div className={`dc-xp__row dc-xp__row--${wallets.length}`}>
         {wallets.map((w) => (
