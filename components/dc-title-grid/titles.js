@@ -4,9 +4,11 @@ import "./skel.css"
 // Shared by the DC catalog components (copied into each one, because components build independently).
 // Title-level data lives on every offer of a title as custom catalog attributes:
 //   dc_title__limio (slug), dc_title_name__limio, dc_title_tagline__limio, dc_title_image__limio,
-//   dc_title_hero__limio, dc_title_description__limio, dc_title_reasons__limio, dc_title_order__limio
+//   dc_title_hero__limio, dc_title_description__limio, dc_title_reasons__limio
 // Offer-level: dc_package__limio (print | digital | bundle; blank = print), dc_renewal__limio
-// ("then £14.50 every 5 issues"), dc_offer_order__limio, allowed_countries__limio.
+// ("then £14.50 every 5 issues"), allowed_countries__limio.
+// Order comes from the page: titles and offers keep the order of the page's offers
+// (drag them in Page Settings). There are no sort-order fields on the offers.
 export const attrs = (o) => o?.data?.attributes || {}
 
 export const titleSlug = (o) => {
@@ -16,7 +18,8 @@ export const titleSlug = (o) => {
   return product.replace(/^DC (The )?/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
 }
 
-/** [{ slug, name, tagline, image, hero, description, reasons, order, offers[] }] in catalog order. */
+/** [{ slug, name, tagline, image, hero, description, reasons, order, offers[] }] in page order: a title's
+ * position is where its first offer sits in the page's offer list; order is that position (0, 1, 2…). */
 export const groupTitles = (offers) => {
   const map = new Map()
   ;(Array.isArray(offers) ? offers : []).forEach((o) => {
@@ -33,11 +36,11 @@ export const groupTitles = (offers) => {
     t.reasonsHeading = t.reasonsHeading || a.dc_title_reasons_heading__limio || ""
     t.rating = t.rating || a.dc_title_rating__limio || ""
     t.cutoff = t.cutoff || a.dc_title_cutoff__limio || ""
-    t.order = t.order ?? (a.dc_title_order__limio !== undefined ? Number(a.dc_title_order__limio) : undefined)
+    t.order = t.order ?? map.size
     t.offers.push(o)
     map.set(slug, t)
   })
-  return [...map.values()].sort((x, y) => (x.order ?? 99) - (y.order ?? 99))
+  return [...map.values()]
 }
 
 /** True once the page has hydrated. Anything read from the URL, cookies or storage waits for this. */
@@ -136,12 +139,8 @@ export const packageOf = (o) => attrs(o).dc_package__limio || "print"
 export const priceValue = (o) => Number(attrs(o).price__limio?.[0]?.value || 0)
 export const gbp = (n) => `£${Number(n).toFixed(2)}`
 export const isAutoRenew = (o) => attrs(o).autoRenew__limio !== false
-export const offerOrder = (o) => {
-  const n = Number(attrs(o).dc_offer_order__limio)
-  return Number.isFinite(n) ? n : 50
-}
-/** Recommended first, then the catalog's dc_offer_order__limio. */
-export const byCatalogOrder = (a, b) => Number(!!attrs(b).recommended__limio) - Number(!!attrs(a).recommended__limio) || offerOrder(a) - offerOrder(b)
+/** Recommended first; otherwise the page's offer order is kept (Array.sort is stable). */
+export const byCatalogOrder = (a, b) => Number(!!attrs(b).recommended__limio) - Number(!!attrs(a).recommended__limio)
 /** What it costs afterwards, from the offer: "then £14.50 every 5 issues" / "Renews at £73.50 every 25 issues". */
 export const renewalLine = (o) => (isAutoRenew(o) ? attrs(o).dc_renewal__limio || "" : "")
 /** "Save 94%" from the RRP line, if any. */
