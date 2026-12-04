@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-offer-strip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A compact strip of offers for the selected title, one row each. Choose digital, print or every offer, and whether it follows the tab chosen on the offer cards. Rows follow the page's offer order.",
   "main": "./index.js",
   "dependencies": {},
