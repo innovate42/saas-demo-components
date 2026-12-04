@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-offer-tabs",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Offer cards for the selected title: Subscribe / Pay once / Gift tabs, limited to the visitor's country. Choose which offers it shows (print, digital or all) and which tabs; cards follow the page's offer order. Prices, features, badges and renewal copy come from the offers.",
   "main": "./index.js",
   "dependencies": {},
@@ -107,6 +107,12 @@
       "label": "Show the Give as a gift tab",
       "type": "boolean",
       "default": true
+    },
+    {
+      "id": "cardWidth",
+      "label": "Card width in px (blank = cards share the row)",
+      "type": "string",
+      "default": ""
     }
   ]
 }
