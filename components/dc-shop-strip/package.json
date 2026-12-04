@@ -1,0 +1,53 @@
+{
+  "name": "@limio/dc-shop-strip",
+  "version": "1.0.0",
+  "description": "The thin trust bar at the top of the DC Shop: one message per row, stars before the first.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "messages",
+      "label": "Messages",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Message",
+          "type": "string"
+        }
+      },
+      "default": [
+        {
+          "id": "m1",
+          "label": "Excellent · 4.8 out of 5 on Trustpilot"
+        },
+        {
+          "id": "m2",
+          "label": "Free UK delivery"
+        },
+        {
+          "id": "m3",
+          "label": "Cancel anytime"
+        },
+        {
+          "id": "m4",
+          "label": "Christmas gift? Order by 14 December"
+        }
+      ]
+    },
+    {
+      "id": "showStars",
+      "label": "Show stars before the first message",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
