@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-shop-gifts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "The gift band: words are props; every title with a gift offer is listed, linking to its gift mode.",
   "main": "./index.js",
   "dependencies": {},
