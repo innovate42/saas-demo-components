@@ -7,8 +7,8 @@ import "./shop.css"
 import "./index.css"
 
 /*
- * "Most popular": a numbered rail of title cards, in the titles' catalog order
- * (dc_title_order__limio). Titles in the "Annuals & gifts" category are left out.
+ * "Most popular": a numbered rail of title cards, in page order
+ * (the order of the page's offers). Titles in the "Annuals & gifts" category are left out.
  * It hides while the visitor is searching or filtering, so the grid gets the room.
  * Heading, number of cards and the card link are props.
  */
