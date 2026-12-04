@@ -1,0 +1,58 @@
+/* Shared by the DC Shop components (copied into each, because components build independently).
+   Doubled classes (.dch.dch) win over the page's blanket !important rules for select, h1-h3 and links.
+   Tokens from references/DC-DESIGN-LANGUAGE.md. */
+.dch {
+  --ink: #111827; --slate: #1f2937; --navy: #283372; --navy-2: #1b2456; --yellow: #fee330;
+  --green: #8dc044; --magenta: #d6075c; --line: #e5e7eb; --mist: #f5f5f7; --muted: #5b6270;
+  font-family: Poppins, system-ui, sans-serif; color: var(--ink); background: var(--mist);
+}
+.dch.dch *, .dch.dch *::before, .dch.dch *::after { box-sizing: border-box; }
+.dch.dch h1, .dch.dch h2, .dch.dch h3 { font-family: Poppins, system-ui, sans-serif !important; color: var(--ink) !important; text-transform: none !important; letter-spacing: -0.02em !important; margin: 0; }
+.dch.dch a { color: inherit; text-decoration: none; }
+.dch.dch button { font-family: inherit; cursor: pointer; text-transform: none !important; }
+.dch .dch-icon { flex: none; display: block; }
+/* ---------- Pills ---------- */
+.dch.dch .dch-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px !important; padding: 0 26px !important;
+  border-radius: 40px !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: 0 !important; border: 1.5px solid transparent !important; box-shadow: none !important; width: auto !important;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.dch.dch .dch-pill:hover { transform: translateY(-1px); }
+.dch.dch .dch-pill--yellow { background: var(--yellow) !important; color: var(--ink) !important; }
+.dch.dch .dch-pill--ghost { background: transparent !important; color: #fff !important; border-color: rgba(255, 255, 255, .5) !important; }
+.dch.dch .dch-pill--navy { background: var(--navy) !important; color: #fff !important; }
+.dch.dch .dch-pill:focus-visible, .dch.dch .dch-card:focus-visible, .dch.dch .dch-cat:focus-visible { outline: 3px solid var(--yellow) !important; outline-offset: 3px; }
+
+/* ---------- Sections ---------- */
+.dch .dch-section { max-width: 1240px; margin: 0 auto; padding: 48px 24px 0; }
+.dch .dch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.dch.dch .dch-head h2 { font-size: clamp(22px, 2.4vw, 30px) !important; font-weight: 700 !important; }
+.dch.dch .dch-link { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important; color: var(--navy) !important; font-weight: 600 !important; font-size: 14px !important; text-decoration: underline; text-underline-offset: 3px; width: auto !important; }
+.dch .dch-count { margin: 0; color: var(--muted); font-size: 14px; }
+/* Cards */
+.dch .dch-card { height: 100%; display: flex; flex-direction: column; border-radius: 14px; background: #fff; overflow: hidden; border: 1px solid var(--line); transition: transform .18s ease, box-shadow .18s ease; }
+.dch .dch-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(17, 24, 39, .12); }
+.dch .dch-cover { position: relative; aspect-ratio: 4 / 4.3; display: grid; place-items: center; padding: 22px 22px 14px; background: linear-gradient(180deg, #f3f4f8, #e9ebf2); }
+.dch .dch-cover img { max-height: 100%; max-width: 78%; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 22px rgba(17, 24, 39, .22), 0 1px 3px rgba(17, 24, 39, .2); transition: transform .25s ease; }
+.dch .dch-card:hover .dch-cover img { transform: scale(1.04) rotate(-1.5deg); }
+.dch .dch-cover__ph { font-weight: 700; color: var(--muted); }
+.dch .dch-save { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--magenta); color: #fff; font-weight: 700; font-size: 12px; border-radius: 999px; padding: 4px 10px; }
+.dch .dch-rank { position: absolute; top: 10px; right: 12px; z-index: 1; font-size: 34px; font-weight: 700; line-height: 1; color: rgba(40, 51, 114, .18); }
+.dch .dch-card__body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+.dch .dch-card__cat { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.dch.dch .dch-card h3 { font-size: 17px !important; font-weight: 700 !important; line-height: 1.25 !important; }
+.dch .dch-card__tag { margin: 4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted); flex: 1; }
+.dch .dch-card__price { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.dch .dch-card__price b { font-size: 20px; color: var(--ink); }
+.dch .dch-card__cta { align-self: flex-start; background: var(--navy); color: #fff; border-radius: 40px; padding: 8px 16px; font-weight: 700; font-size: 13px; transition: background .15s; }
+.dch .dch-card:hover .dch-card__cta { background: var(--navy-2); }
+@media (max-width: 600px) {
+  .dch .dch-section { padding: 36px 16px 0; }
+  .dch .dch-card__tag { display: none; }
+  .dch .dch-card__body { padding: 10px 12px 12px; }
+  .dch.dch .dch-card h3 { font-size: 15px !important; }
+  .dch .dch-card__price b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dch *, .dch *::before, .dch *::after { transition: none !important; animation: none !important; }
+}
