@@ -15,7 +15,7 @@ import "./index.css"
  *
  * Configure it in the page builder:
  * - "Offers to show": digital (digital and print + digital, from
- *   dc_package__limio), print, or every offer.
+ *   the offer's Group, group__limio), print, or every offer.
  * - "Buy mode": follow the tab chosen on the offer cards (dc-offer-tabs
  *   announces it with the "dc-buy-mode" window event), or always show
  *   subscriptions, or always one-off purchases.
