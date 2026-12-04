@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-gift-picker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "'For me / As a gift' switch: shows the title's native gift offers (is_gift__limio) instead of its subscriptions. Recipient details are collected by the gift checkout.",
   "main": "./index.js",
   "dependencies": {},
