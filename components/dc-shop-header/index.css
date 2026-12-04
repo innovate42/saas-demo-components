@@ -1,0 +1,45 @@
+.dch .dch-top { position: sticky; top: 0; z-index: 30; background: #fff; box-shadow: 0 1px 0 var(--line); }
+.dch .dch-bar { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.dch .dch-logo img { height: 40px; width: auto; display: block; }
+.dch .dch-search { position: relative; display: flex; align-items: center; max-width: 620px; width: 100%; justify-self: center; }
+.dch.dch .dch-search .dch-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); margin: 0 !important; color: var(--muted); pointer-events: none; z-index: 1; }
+.dch.dch .dch-search input {
+  width: 100% !important; height: 48px !important; padding: 0 18px 0 46px !important; border-radius: 999px !important;
+  border: 1.5px solid transparent !important; background: #f1f2f5 !important; font-size: 15px !important; color: var(--ink);
+  box-shadow: none !important; -webkit-appearance: none; appearance: none;
+}
+.dch.dch .dch-search input:focus { background: #fff !important; border-color: var(--navy) !important; box-shadow: 0 0 0 4px rgba(40, 51, 114, .12) !important; outline: none !important; }
+.dch .dch-actions { display: flex; align-items: center; gap: 22px; }
+.dch .dch-action { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--slate); white-space: nowrap; }
+.dch .dch-action:hover { color: var(--navy); }
+.dch .dch-basket { position: relative; display: flex; }
+.dch .dch-basket__n { position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--magenta); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.dch .dch-country { display: flex; flex-direction: column; line-height: 1.1; }
+.dch .dch-country__label { font-size: 11px; color: var(--muted); }
+.dch .dch-country__row { display: flex; align-items: center; gap: 4px; }
+.dch.dch .dch-country select, .dch.dch .dch-sort select {
+  width: auto !important; min-width: 0 !important; height: auto !important; padding: 2px 18px 2px 2px !important; border: 0 !important;
+  border-radius: 0 !important; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231f2937' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right center !important;
+  font-size: 14px !important; font-weight: 600; color: var(--slate); box-shadow: none !important; -webkit-appearance: none; appearance: none;
+}
+.dch.dch .dch-country select:focus-visible, .dch.dch .dch-sort select:focus-visible { outline: 2px solid var(--navy) !important; outline-offset: 2px; }
+.dch .dch-nav { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.dch .dch-nav::-webkit-scrollbar { display: none; }
+.dch.dch .dch-nav button, .dch.dch .dch-nav a {
+  background: none !important; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important;
+  min-height: 0 !important; padding: 10px 12px 11px !important; font-size: 14px !important; font-weight: 500 !important; color: var(--slate) !important; white-space: nowrap; letter-spacing: 0 !important;
+}
+.dch.dch .dch-nav button:hover, .dch.dch .dch-nav a:hover { color: var(--navy) !important; }
+.dch.dch .dch-nav button.on { border-bottom-color: var(--yellow) !important; color: var(--ink) !important; font-weight: 700 !important; }
+.dch.dch .dch-nav a { margin-left: auto; color: var(--magenta) !important; font-weight: 600 !important; }
+@media (max-width: 960px) {
+  .dch .dch-bar { grid-template-columns: auto 1fr; gap: 12px 16px; }
+  .dch .dch-search { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .dch .dch-actions { justify-self: end; gap: 14px; }
+  .dch .dch-action span:not(.dch-basket):not(.dch-basket__n) { display: none; }
+}
+@media (max-width: 600px) {
+  .dch .dch-bar, .dch .dch-nav { padding-left: 16px; padding-right: 16px; }
+  .dch .dch-logo img { height: 32px; }
+  .dch .dch-country__label { display: none; }
+}
