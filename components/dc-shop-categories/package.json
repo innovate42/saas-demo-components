@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-shop-categories",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Browse by category tiles. Clicking a tile filters the titles grid and scrolls to it.",
   "main": "./index.js",
   "dependencies": {},
