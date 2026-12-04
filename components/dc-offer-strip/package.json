@@ -1,0 +1,60 @@
+{
+  "name": "@limio/dc-offer-strip",
+  "version": "1.0.0",
+  "description": "A compact strip of offers for the selected title, one row each. Choose digital, print or every offer, and whether it follows the tab chosen on the offer cards. Rows follow the page's offer order.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "string",
+      "default": "Prefer digital?"
+    },
+    {
+      "id": "packages",
+      "label": "Offers to show",
+      "type": "picklist",
+      "options": [
+        { "id": "digital", "label": "Digital only (digital and print + digital)", "value": "digital" },
+        { "id": "print", "label": "Print only", "value": "print" },
+        { "id": "all", "label": "Every offer", "value": "all" }
+      ],
+      "default": "digital"
+    },
+    {
+      "id": "buyMode",
+      "label": "Buy mode",
+      "type": "picklist",
+      "options": [
+        { "id": "follow", "label": "Follow the tab chosen on the offer cards", "value": "follow" },
+        { "id": "auto", "label": "Subscriptions only", "value": "auto" },
+        { "id": "oneoff", "label": "One-off purchases only", "value": "oneoff" }
+      ],
+      "default": "follow"
+    },
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        { "id": "beano", "label": "Beano", "value": "beano" },
+        { "id": "dct", "label": "DC Thomson Shop", "value": "dct" }
+      ],
+      "default": "dct"
+    },
+    {
+      "id": "action",
+      "label": "Button action",
+      "type": "picklist",
+      "options": [
+        { "id": "checkout", "label": "Go straight to checkout", "value": "checkout" },
+        { "id": "basket", "label": "Add to basket", "value": "basket" }
+      ],
+      "default": "checkout"
+    }
+  ]
+}
