@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-title-cross-sell",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "\"Pairs well with\" row for a title page. Suggests the offers picked in the title's Cross-sell offers (cross_sell_offers__limio), then fills from the same category. Cards add straight to the basket.",
   "main": "./index.js",
   "dependencies": {},
