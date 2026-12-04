@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-account",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "DC Thomson cross-brand My Account: every subscription grouped by title, renewal reminder and one-click actions (address, payment, change, cancel).",
   "main": "./index.js",
   "dependencies": {},

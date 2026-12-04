@@ -48,7 +48,7 @@ const currentOffer = (sub) => {
  * The subscription's schedule often only holds the current term, so when it has
  * fewer than `count` payments, the rest are projected from the offer: its billing
  * period (price__limio repeat_interval / _type) and its renewal price (the amount
- * in dc_renewal__limio, "then £14.50 every 5 issues"). Projected rows are marked
+ * in display_description__limio, "then £14.50 every 5 issues"). Projected rows are marked
  * estimated: they assume today's renewal price.
  */
 const STEP = {
@@ -68,7 +68,7 @@ const upcomingPayments = (sub, offer, count = 6) => {
   const type = String(price.repeat_interval_type || "").toLowerCase()
   const unit = type.endsWith("s") ? type : `${type}s`
   if (a.autoRenew__limio === false || !known.length || !every || !STEP[unit] || sub?.status === "cancelled") return known.slice(0, count)
-  const renewal = Number((String(a.dc_renewal__limio || "").match(/[£$€]\s?([\d.,]+)/) || [])[1]?.replace(",", ""))
+  const renewal = Number((String(a.display_description__limio || a.dc_renewal__limio || "").match(/[£$€]\s?([\d.,]+)/) || [])[1]?.replace(",", ""))
   const out = [...known]
   let last = out[out.length - 1]
   while (out.length < count) {
@@ -82,7 +82,7 @@ const upcomingPayments = (sub, offer, count = 6) => {
 
 /** Last issue sent and next issue due, from the title's next issue date and frequency (print only). */
 const issueDates = (a) => {
-  if (!a.dc_title_next_issue__limio || a.dc_package__limio === "digital") return null
+  if (!a.dc_title_next_issue__limio || (a.group__limio || a.dc_package__limio) === "digital") return null
   let next = new Date(a.dc_title_next_issue__limio)
   if (isNaN(next)) return null
   const monthly = a.dc_title_frequency__limio === "monthly"
