@@ -1,0 +1,18 @@
+{
+  "name": "@limio/dc-shop-categories",
+  "version": "1.0.0",
+  "description": "Browse by category tiles. Clicking a tile filters the titles grid and scrolls to it.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading (blank = none)",
+      "type": "string",
+      "default": "Browse by category"
+    }
+  ]
+}
