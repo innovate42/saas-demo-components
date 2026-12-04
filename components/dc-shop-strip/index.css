@@ -1,0 +1,8 @@
+.dch .dch-strip { background: var(--navy); color: #fff; font-size: 12.5px; }
+.dch .dch-strip ul { list-style: none; margin: 0 auto; padding: 7px 24px; max-width: 1240px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.dch .dch-strip li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.dch .dch-strip li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--yellow); margin-right: 20px; }
+.dch .dch-stars { color: #00b67a; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  .dch .dch-strip li:not(:first-child) { display: none; }
+}
