@@ -9,12 +9,15 @@ import "./index.css"
  * renewal price, how often and from when, before the customer commits).
  * A link opens a panel with one block per auto-renewing item in the basket:
  * - Due today: the item's first charge (price__limio, times quantity).
- * - Then: the renewal price, from the amount in the offer's dc_renewal__limio
+ * - Then: the renewal price, from the amount in the offer's display_description__limio
  *   ("then £14.50 every 5 issues …"); falls back to the first charge.
  * - How often: the offer's term__limio ("every 5 weeks").
  * - First renewal: today plus the offer's initial_term__limio (else term__limio).
  * One-off and gift items don't renew, so they're left out. With no auto-renewing
  * items, nothing shows. All wording is set on the page.
+ * Cooling-off: the line uses the offer's standard cooling-off window
+ * (subscription_cooling_off_acquisition__limio, e.g. 14 days); {{period}} in the
+ * text fills in "14 days". With no window on any item, the line is hidden.
  */
 const A = (item) => item?.offer?.data?.attributes || {}
 const DAYS = { day: 1, week: 7, month: 0, year: 0 }
@@ -58,7 +61,7 @@ const blockFor = (item, today) => {
   const charge = (a.price__limio || [])[0] || {}
   const currency = charge.currencyCode || "GBP"
   const first = Number(charge.value) * qty
-  const parsed = Number((String(a.dc_renewal__limio || "").match(/[£$€]\s?([\d.,]+)/) || [])[1]?.replace(",", ""))
+  const parsed = Number((String(a.display_description__limio || a.dc_renewal__limio || "").match(/[£$€]\s?([\d.,]+)/) || [])[1]?.replace(",", ""))
   const renewal = (isFinite(parsed) && parsed > 0 ? parsed : Number(charge.value)) * qty
   const term = a.term__limio || null
   const firstTerm = a.initial_term__limio || term
@@ -85,8 +88,14 @@ const DcRenewalDetails = () => {
     (Array.isArray(fromCheckout) && fromCheckout.length && fromCheckout) ||
     (Array.isArray(basket.orderItems) && basket.orderItems) ||
     []
-  const blocks = items.filter((i) => !i.parentId && renews(i)).map((i) => blockFor(i, new Date()))
+  const renewing = items.filter((i) => !i.parentId && renews(i))
+  const blocks = renewing.map((i) => blockFor(i, new Date()))
   if (!blocks.length) return null
+  // Shortest cooling-off window across the items, e.g. { period: 14, type: "days" } → "14 days".
+  const windows = renewing.map((i) => A(i).subscription_cooling_off_acquisition__limio).filter((w) => w && Number(w.period) > 0)
+  const shortest = windows.sort((x, y) => Number(x.period) - Number(y.period))[0]
+  const unit = shortest ? String(shortest.type || "days").replace(/s$/, "") : ""
+  const coolingOff = shortest && p.coolingOffText ? p.coolingOffText.split("{{period}}").join(`${shortest.period} ${unit}${Number(shortest.period) === 1 ? "" : "s"}`) : ""
 
   return (
     <div className="dcrd">
@@ -105,7 +114,7 @@ const DcRenewalDetails = () => {
             </dl>
           ))}
           {p.termsText && <p className="dcrd-note">{p.termsText}</p>}
-          {p.coolingOffText && <p className="dcrd-note">{p.coolingOffText}</p>}
+          {coolingOff && <p className="dcrd-note">{coolingOff}</p>}
         </div>
       )}
     </div>
