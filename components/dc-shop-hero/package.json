@@ -1,0 +1,60 @@
+{
+  "name": "@limio/dc-shop-hero",
+  "version": "1.0.0",
+  "description": "The DC Shop hero: eyebrow, heading, text, buttons and facts are props; the title count, From price and cover fan come from the offers.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "type": "string",
+      "default": "Christmas gifting is open"
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "string",
+      "default": "Britain's best-loved magazines, delivered to your door"
+    },
+    {
+      "id": "text",
+      "label": "Text",
+      "type": "string",
+      "default": "Fiction, puzzles, comics, golf and Scotland. Mix any titles in one basket and pay once. Free UK delivery on every subscription."
+    },
+    {
+      "id": "primaryCta",
+      "label": "Main button ({n} = number of titles; blank = hide)",
+      "type": "string",
+      "default": "Browse all {n} titles"
+    },
+    {
+      "id": "giftCta",
+      "label": "Gift button (blank = hide)",
+      "type": "string",
+      "default": "Give a gift"
+    },
+    {
+      "id": "showFacts",
+      "label": "Show the facts row (titles, From price, last fact)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "lastFact",
+      "label": "Last fact",
+      "type": "string",
+      "default": "One basket, one checkout"
+    },
+    {
+      "id": "coverCount",
+      "label": "Covers in the fan",
+      "type": "string",
+      "default": "5"
+    }
+  ]
+}
