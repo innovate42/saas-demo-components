@@ -1,0 +1,22 @@
+.dcxs { font-family: Poppins, system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 16px 16px 28px;
+  --dcxs-cta: #283372; --dcxs-cta-ink: #fff; --dcxs-cta-border: 0; }
+.dcxs--beano { --dcxs-cta: #fee330; --dcxs-cta-ink: #1f2937; --dcxs-cta-border: 1px solid #000; }
+.dcxs-heading { margin: 0 0 14px; font-size: 22px; font-weight: 700; }
+.dcxs-error { background: #fdecef; color: #ac1d35; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.dcxs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.dcxs-cards--n1, .dcxs-cards--n2 { grid-template-columns: repeat(auto-fit, minmax(260px, 360px)); }
+.dcxs-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; }
+.dcxs-cover img, .dcxs-cover-ph { display: block; width: 84px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: #f3f4f6; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.dcxs-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; height: 100%; }
+.dcxs-name { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
+.dcxs-name a { color: inherit; text-decoration: none; }
+.dcxs-name a:hover { text-decoration: underline; }
+.dcxs-blurb { margin: 0; font-size: 13px; color: #555; line-height: 1.4; }
+.dcxs-price { margin: 0; font-size: 14px; color: #1f2937; }
+.dcxs-price span { color: #555; font-size: 13px; }
+.dcxs-cta { margin-top: auto; align-self: flex-start; background: var(--dcxs-cta); color: var(--dcxs-cta-ink); border: var(--dcxs-cta-border); border-radius: 40px; padding: 7px 18px; min-height: 38px; font: 700 14px Poppins, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.dcxs-cta--ghost { background: transparent; color: #283372; border: 1px solid #283372; }
+.dcxs-cta:disabled { opacity: .65; cursor: default; }
+.dcxs-cta:focus-visible, .dcxs-name a:focus-visible { outline: 3px solid #fee330; outline-offset: 2px; }
+.dcxs-spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dcxs-spin .7s linear infinite; }
+@keyframes dcxs-spin { to { transform: rotate(360deg); } }

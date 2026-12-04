@@ -1,0 +1,72 @@
+{
+  "name": "@limio/dc-title-cross-sell",
+  "version": "1.0.0",
+  "description": "\"Pairs well with\" row for a title page. Suggests the offers picked in the title's Cross-sell offers (cross_sell_offers__limio), then fills from the same category. Cards add straight to the basket.",
+  "main": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "heading",
+      "label": "Heading ({title} = the title's name)",
+      "type": "string",
+      "default": "Pairs well with {title}"
+    },
+    {
+      "id": "count",
+      "label": "Number of cards",
+      "type": "number",
+      "default": 3
+    },
+    {
+      "id": "fallback",
+      "label": "When the title has fewer cross-sell offers than cards",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "category",
+          "label": "Fill with titles from the same category",
+          "value": "category"
+        },
+        {
+          "id": "none",
+          "label": "Show only the cross-sell offers",
+          "value": "none"
+        }
+      ],
+      "default": "category"
+    },
+    {
+      "id": "quickAdd",
+      "label": "Add to basket button on each card (off = link to the title)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "detailUrl",
+      "label": "Title page URL for card links (Blank = this page)",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "skin",
+      "label": "Brand skin",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "beano",
+          "label": "Beano",
+          "value": "beano"
+        },
+        {
+          "id": "dct",
+          "label": "DC Thomson Shop",
+          "value": "dct"
+        }
+      ],
+      "default": "dct"
+    }
+  ]
+}
