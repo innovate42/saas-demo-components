@@ -1,0 +1,6 @@
+/* Popular rail */
+.dch .dch-rail { list-style: none; padding: 4px 2px 14px; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.dch .dch-rail > li { scroll-snap-align: start; }
+@media (max-width: 600px) {
+  .dch .dch-rail { grid-auto-columns: 46%; }
+}
