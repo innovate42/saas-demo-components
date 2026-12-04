@@ -100,7 +100,7 @@ const DcOrderComplete = () => {
                 <div className="dcoc-item-body">
                   <p className="dcoc-item-title">{a.dc_title_name__limio || i.offer.data?.name}</p>
                   <p className="dcoc-item-plan">{a.display_name__limio}</p>
-                  {a.dc_renewal__limio && <p className="dcoc-item-then">{a.dc_renewal__limio}</p>}
+                  {(a.display_description__limio || a.dc_renewal__limio) && <p className="dcoc-item-then">{a.display_description__limio || a.dc_renewal__limio}</p>}
                 </div>
                 <p className="dcoc-item-price">{a.display_price__limio || gbp(priceOf(i))}</p>
               </li>
