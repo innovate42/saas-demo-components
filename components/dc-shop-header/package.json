@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-shop-header",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The DC Shop header: logo, search, deliver-to country, My Account, basket count and category tabs. Search and tabs drive the titles grid.",
   "main": "./index.js",
   "dependencies": {},
