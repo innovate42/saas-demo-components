@@ -16,6 +16,12 @@
   },
   "limioProps": [
     {
+      "id": "fieldClassName",
+      "label": "Step class (hides the row with its checkout step)",
+      "type": "string",
+      "default": "ot-section-3"
+    },
+    {
       "id": "heading",
       "label": "Heading",
       "type": "string",
