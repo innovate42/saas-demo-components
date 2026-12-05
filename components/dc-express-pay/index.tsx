@@ -6,8 +6,11 @@ import packageData from "./package.json"
 // tenant has no Apple Pay, Google Pay or PayPal Commerce gateway, so the
 // buttons don't take a payment and a click does nothing. Card, Direct Debit and invoice stay in the stock payment
 // selector below. Every button is type="button", so it never submits the form.
+// fieldClassName (e.g. ot-section-3) goes on the root so the row hides with
+// its checkout step, like the stock fields that carry the same class.
 
 type Props = {
+  fieldClassName: string
   heading: string
   showApplePay: boolean
   showGooglePay: boolean
@@ -83,7 +86,7 @@ function DcExpressPay(reactProps: Partial<Props>): React.JSX.Element | null {
   if (!wallets.length) return null
 
   return (
-    <div className="dc-xp">
+    <div className={["dc-xp", props.fieldClassName].filter(Boolean).join(" ")}>
       <style>{CSS}</style>
       {props.heading ? <p className="dc-xp__heading">{props.heading}</p> : null}
       <div className={`dc-xp__row dc-xp__row--${wallets.length}`}>
