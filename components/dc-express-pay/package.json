@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-express-pay",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Custom subcomponent for the stock checkout form: a row of Apple Pay, Google Pay and PayPal buttons above the payment methods. Demo-only: the buttons don't take a payment and do nothing when clicked.",
   "main": "./index.tsx",
   "isCustomSubcomponent": true,
