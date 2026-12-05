@@ -60,8 +60,20 @@ const DcOrderComplete = () => {
   const order = useCheckoutSelector?.((s) => s?.order) || {}
   // claimSubscriptionOwnership() takes the billing system's subscription number.
   const { subscriptions = [] } = useSubscriptions?.() || {}
-  const refs = Array.from(new Set((subscriptions || []).map((x) => x?.name).filter(validRef)))
   const items = (order?.orderItems || []).filter((i) => i?.offer)
+  // Only this order's subscriptions. A guest login is reused by the same browser, so it can
+  // own subscriptions from earlier orders: keep those created around this order whose offer
+  // is one of its items. Without order details, fall back to every subscription.
+  const orderPaths = new Set(items.map((i) => i.offer.path).filter(Boolean))
+  const since = order?.orderDate ? new Date(order.orderDate).getTime() - 10 * 60 * 1000 : 0
+  const fromThisOrder = (subscriptions || []).filter((x) => {
+    const created = new Date(x?.created || 0).getTime()
+    const paths = (x?.offers || []).map((e) => e?.data?.offer?.path).filter(Boolean)
+    return (!since || created >= since) && (!orderPaths.size || paths.some((pth) => orderPaths.has(pth)))
+  })
+  const recent = (subscriptions || []).filter((x) => !since || new Date(x?.created || 0).getTime() >= since)
+  const mine = fromThisOrder.length ? fromThisOrder : recent.length ? recent : subscriptions || []
+  const refs = Array.from(new Set(mine.map((x) => x?.name).filter(validRef)))
   if (order?.isGift || items.some((i) => attrs(i).is_gift__limio)) return null
 
   const first = items[0] ? attrs(items[0]) : {}
