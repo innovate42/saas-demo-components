@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-offer-tabs",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Offer cards for the selected title: Subscribe / Pay once / Gift tabs, limited to the visitor's country. Choose which offers it shows (print, digital or all) and which tabs; cards follow the page's offer order. Prices, features, badges and renewal copy come from the offers.",
   "main": "./index.js",
   "dependencies": {},
