@@ -1,7 +1,7 @@
 {
   "name": "@limio/dc-express-pay",
-  "version": "1.0.0",
-  "description": "Custom subcomponent for the stock checkout form: a row of Apple Pay, Google Pay and PayPal buttons above the payment methods. Demo-only: the buttons don't take a payment and do nothing when clicked.",
+  "version": "1.1.0",
+  "description": "Custom subcomponent for the stock checkout form, placed at the top of the form (Spurs pattern): an Express checkout row of Apple Pay, Google Pay and PayPal buttons, the terms the shopper accepts by paying that way, and a divider into the normal checkout. Demo-only: the buttons don't take a payment and do nothing when clicked.",
   "main": "./index.tsx",
   "isCustomSubcomponent": true,
   "scripts": {
@@ -17,9 +17,9 @@
   "limioProps": [
     {
       "id": "fieldClassName",
-      "label": "Step class (hides the row with its checkout step)",
+      "label": "Step class (leave empty at the top of the form; ot-section-N hides the row with that step)",
       "type": "string",
-      "default": "ot-section-3"
+      "default": ""
     },
     {
       "id": "heading",
@@ -46,10 +46,16 @@
       "default": true
     },
     {
+      "id": "termsText",
+      "label": "Terms under the buttons (accepted by paying with a wallet)",
+      "type": "richtext",
+      "default": "<p>By paying with Apple Pay, Google Pay or PayPal, you agree to the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.dcthomson.co.uk/subscription-terms-conditions/\">subscription terms and conditions</a> and have read the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.dcthomson.co.uk/privacy-policy/\">privacy notice</a>. Auto-renewing subscriptions renew until you cancel.</p>"
+    },
+    {
       "id": "dividerText",
-      "label": "Divider text",
+      "label": "Divider text into the normal checkout",
       "type": "string",
-      "default": "or pay another way"
+      "default": "or pay by card, Direct Debit or invoice"
     }
   ]
 }

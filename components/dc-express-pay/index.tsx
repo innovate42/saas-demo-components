@@ -1,8 +1,10 @@
 import * as React from "react"
-import { useComponentProps, getPropsFromPackageJson } from "@limio/sdk"
+import { useComponentProps, getPropsFromPackageJson, sanitiseHTML } from "@limio/sdk"
 import packageData from "./package.json"
 
-// A row of wallet buttons at the top of the checkout's payment step. The demo
+// An Express checkout block at the top of the checkout form (as on Spurs):
+// wallet buttons, the terms the shopper accepts by paying that way, then a
+// divider into the normal checkout. The demo
 // tenant has no Apple Pay, Google Pay or PayPal Commerce gateway, so the
 // buttons don't take a payment and a click does nothing. Card, Direct Debit and invoice stay in the stock payment
 // selector below. Every button is type="button", so it never submits the form.
@@ -15,13 +17,14 @@ type Props = {
   showApplePay: boolean
   showGooglePay: boolean
   showPayPal: boolean
+  termsText: string
   dividerText: string
 }
 
 // Styles ship inline (the subcomponent build drops CSS imports), scoped under
 // body.lmb .lmo with !important so the platform's !important layer does not win.
 const CSS = `
-body.lmb .lmo .dc-xp { margin: 4px 0 18px !important; font-family: Poppins, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif !important; }
+body.lmb .lmo .dc-xp { display: block !important; width: 100% !important; margin: 0 0 24px !important; font-family: Poppins, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif !important; }
 body.lmb .lmo .dc-xp__heading { margin: 0 0 10px !important; font-size: 14px !important; font-weight: 600 !important; color: #1f2937 !important; }
 body.lmb .lmo .dc-xp__row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
 body.lmb .lmo .dc-xp__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -41,7 +44,10 @@ body.lmb .lmo .dc-xp__pay { letter-spacing: -0.2px !important; }
 body.lmb .lmo .dc-xp__paypal-word { font-family: Verdana, "Helvetica Neue", Arial, sans-serif !important; font-style: italic !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: -0.5px !important; }
 body.lmb .lmo .dc-xp__paypal-pay { color: #003087 !important; }
 body.lmb .lmo .dc-xp__paypal-pal { color: #009cde !important; }
-body.lmb .lmo .dc-xp__divider { display: flex !important; align-items: center !important; gap: 12px !important; margin-top: 16px !important; color: #6b7280 !important; font-size: 13px !important; }
+body.lmb .lmo .dc-xp__terms { margin-top: 10px !important; font-size: 13px !important; line-height: 18px !important; color: #4b5563 !important; }
+body.lmb .lmo .dc-xp__terms p { margin: 0 !important; }
+body.lmb .lmo .dc-xp__terms a { color: inherit !important; text-decoration: underline !important; }
+body.lmb .lmo .dc-xp__divider { display: flex !important; align-items: center !important; gap: 12px !important; margin-top: 20px !important; margin-bottom: 8px !important; color: #6b7280 !important; font-size: 13px !important; }
 body.lmb .lmo .dc-xp__divider::before, body.lmb .lmo .dc-xp__divider::after { content: "" !important; flex: 1 !important; height: 1px !important; background: #e5e7eb !important; }
 `
 
@@ -113,6 +119,9 @@ function DcExpressPay(reactProps: Partial<Props>): React.JSX.Element | null {
           </button>
         ))}
       </div>
+      {props.termsText ? (
+        <div className="dc-xp__terms" dangerouslySetInnerHTML={{ __html: sanitiseHTML(props.termsText) }} />
+      ) : null}
       {props.dividerText ? (
         <div className="dc-xp__divider">
           <span>{props.dividerText}</span>
