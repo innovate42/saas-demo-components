@@ -73,8 +73,18 @@ const DcOfferStrip = () => {
     try {
       // Never add a paid subscription to a gift basket: start a new one.
       const hasBasket = !!(orderItems?.length || getCurrentBasketId?.())
-      if (hasBasket && !basketHasGift && addOfferToBasket) await addOfferToBasket({ offer, quantity: 1 })
-      else await initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
+      // "Go straight to checkout" buys just this offer: always a fresh basket, so a basket left
+      // from an earlier, already-placed order can't block it. "Add to basket" adds to the
+      // current basket, and falls back to a fresh one if that basket can no longer be changed.
+      const fresh = () => initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
+      if (action !== "checkout" && hasBasket && !basketHasGift && addOfferToBasket) {
+        try {
+          await addOfferToBasket({ offer, quantity: 1 })
+        } catch (err) {
+          console.warn("could not add to the current basket, starting a new one", err)
+          await fresh()
+        }
+      } else await fresh()
       if (action === "checkout" && navigateToCheckout) await navigateToCheckout()
     } catch (e) {
       console.error("dc-offer-strip: could not add the offer", e)
