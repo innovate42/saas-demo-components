@@ -87,6 +87,9 @@ const DcOrderComplete = () => {
   const saved = amountOf(order?.total?.totalDiscount)
   const promo = order?.orderDiscount?.name || order?.promoCode || ""
   const when = order?.created ? new Date(order.created) : new Date()
+  // A redeemed gift: someone else paid, and it doesn't renew.
+  const redeemed = !!order?.isRedeem || items.some((i) => attrs(i).is_redeem_gift__limio)
+  const giftLabel = p.redeemPaidLabel || "Gift, already paid"
 
   return (
     <section className={`dcoc dcoc--${skin}`}>
@@ -101,7 +104,7 @@ const DcOrderComplete = () => {
         <dl className="dcoc-meta">
           {order?.order_reference && <div><dt>Order</dt><dd>{order.order_reference}</dd></div>}
           <div><dt>Date</dt><dd>{when.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</dd></div>
-          {total > 0 && <div><dt>Paid today</dt><dd>{gbp(total)}</dd></div>}
+          {redeemed ? <div><dt>Paid</dt><dd>{giftLabel}</dd></div> : total > 0 && <div><dt>Paid today</dt><dd>{gbp(total)}</dd></div>}
         </dl>
         <ul className="dcoc-items">
           {items.map((i, n) => {
@@ -112,9 +115,9 @@ const DcOrderComplete = () => {
                 <div className="dcoc-item-body">
                   <p className="dcoc-item-title">{a.dc_title_name__limio || i.offer.data?.name}</p>
                   <p className="dcoc-item-plan">{a.display_name__limio}</p>
-                  {(a.display_description__limio || a.dc_renewal__limio) && <p className="dcoc-item-then">{a.display_description__limio || a.dc_renewal__limio}</p>}
+                  {!redeemed && (a.display_description__limio || a.dc_renewal__limio) && <p className="dcoc-item-then">{a.display_description__limio || a.dc_renewal__limio}</p>}
                 </div>
-                <p className="dcoc-item-price">{a.display_price__limio || gbp(priceOf(i))}</p>
+                <p className="dcoc-item-price">{redeemed ? "Gift" : a.display_price__limio || gbp(priceOf(i))}</p>
               </li>
             )
           })}
