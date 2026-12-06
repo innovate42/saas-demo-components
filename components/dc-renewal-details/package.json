@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-renewal-details",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Checkout sidebar: a 'See renewal details' link that opens, for each auto-renewing item in the basket, what's due today, the auto-renewal price, how often and the first auto-renewal date. One-off and gift items are left out. All wording is set on the page.",
   "main": "./index.js",
   "dependencies": {},

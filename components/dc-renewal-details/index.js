@@ -8,7 +8,8 @@ import "./index.css"
  * "Renewal details" for the checkout sidebar, under Total to pay (DMCCA: show the
  * renewal price, how often and from when, before the customer commits).
  * A link opens a panel with one block per auto-renewing item in the basket:
- * - Due today: the item's first charge (price__limio, times quantity).
+ * - Due today: the checkout's line total for the item (orderLineItem.lineItemTotal,
+ *   so a promo code is taken off); falls back to price__limio times quantity.
  * - Then: the renewal price, from the amount in the offer's display_description__limio
  *   ("then £14.50 every 5 issues …"); falls back to the first charge.
  * - How often: the offer's term__limio ("every 5 weeks").
@@ -55,12 +56,13 @@ const renews = (item) => {
   return !!item?.offer && a.autoRenew__limio !== false && !a.is_gift__limio
 }
 
-const blockFor = (item, today) => {
+const blockFor = (item, today, line) => {
   const a = A(item)
   const qty = Number(item.quantity) || 1
   const charge = (a.price__limio || [])[0] || {}
-  const currency = charge.currencyCode || "GBP"
-  const first = Number(charge.value) * qty
+  const currency = line?.currency || charge.currencyCode || "GBP"
+  const lineTotal = Number(line?.lineItemTotal)
+  const first = line && line.lineItemTotal != null && isFinite(lineTotal) ? lineTotal : Number(charge.value) * qty
   const parsed = Number((String(a.display_description__limio || a.dc_renewal__limio || "").match(/[£$€]\s?([\d.,]+)/) || [])[1]?.replace(",", ""))
   const renewal = (isFinite(parsed) && parsed > 0 ? parsed : Number(charge.value)) * qty
   const term = a.term__limio || null
@@ -89,7 +91,9 @@ const DcRenewalDetails = () => {
     (Array.isArray(basket.orderItems) && basket.orderItems) ||
     []
   const renewing = items.filter((i) => !i.parentId && renews(i))
-  const blocks = renewing.map((i) => blockFor(i, new Date()))
+  // The checkout's priced lines (with any promo code applied), matched by item id.
+  const lineOf = (i) => (i.orderLineItem || (Array.isArray(fromCheckout) && fromCheckout.find((c) => c.id === i.id)?.orderLineItem)) || null
+  const blocks = renewing.map((i) => blockFor(i, new Date(), lineOf(i)))
   if (!blocks.length) return null
   // Shortest cooling-off window across the items, e.g. { period: 14, type: "days" } → "14 days".
   const windows = renewing.map((i) => A(i).subscription_cooling_off_acquisition__limio).filter((w) => w && Number(w.period) > 0)
