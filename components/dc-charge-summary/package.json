@@ -1,6 +1,6 @@
 {
   "name": "@limio/dc-charge-summary",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Custom subcomponent for the stock checkout form, placed right above the order button: 'You acknowledge that you will be charged £1.00 for 5 issues and then £14.50 every 5 issues. Your subscription will continue, and you will continue to be charged, until cancelled.' One line per auto-renewing item (a bullet list when there are several), built from the checkout's line totals (promo codes included) and each offer's renewal text, with a 'See renewal details' link at the end that opens the renewal breakdown. One-off and gift items don't renew and are left out; with none renewing, nothing shows.",
   "main": "./index.tsx",
   "isCustomSubcomponent": true,

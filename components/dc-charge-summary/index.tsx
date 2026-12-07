@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useComponentProps, getPropsFromPackageJson, useBasket } from "@limio/sdk"
+import { useComponentProps, getPropsFromPackageJson, useBasket, useLimioContext } from "@limio/sdk"
 import { useCheckout } from "@limio/internal-checkout-sdk"
 import packageData from "./package.json"
 
@@ -15,6 +15,7 @@ import packageData from "./package.json"
 // "See renewal details" at the end of the closing sentence opens a breakdown per item:
 // due today, auto-renewal price, how often, first auto-renewal date, cooling-off.
 // One-off (autoRenew__limio false) and gift items are left out; none renewing = nothing shown.
+// In the page builder (no basket) it shows a sample line, so editors can see the DMCCA wording.
 
 type Props = Record<string, any>
 
@@ -107,6 +108,18 @@ const lineFor = (item: any, line: any, p: Props, today: Date) => {
   }
 }
 
+// Page-builder preview only: a typical subscription line.
+const SAMPLE = (p: Props, today: Date) => ({
+  key: "sample",
+  name: String(p.itemName || "{title} subscription").split("{title}").join("Beano"),
+  sentence: "£1.00 for 5 issues and then £14.50 every 5 issues",
+  today: "£1.00",
+  renewal: "£14.50",
+  often: "every 5 weeks",
+  from: day(addTerm(today, { length: 5, type: "weeks" })),
+  cooling: { period: 14, type: "days" }
+})
+
 function DcChargeSummary(reactProps: Partial<Props>): React.JSX.Element | null {
   const defaults = getPropsFromPackageJson(packageData) as Props
   const hookProps = useComponentProps<Props>(defaults)
@@ -123,7 +136,9 @@ function DcChargeSummary(reactProps: Partial<Props>): React.JSX.Element | null {
     []
   const lineOf = (i: any) => i.orderLineItem || (Array.isArray(fromCheckout) && fromCheckout.find((c: any) => c.id === i.id)?.orderLineItem) || null
   const today = new Date()
-  const lines = items.filter((i) => !i.parentId && renews(i)).map((i) => lineFor(i, lineOf(i), p, today))
+  const ctx: any = useLimioContext() || {}
+  let lines = items.filter((i) => !i.parentId && renews(i)).map((i) => lineFor(i, lineOf(i), p, today))
+  if (!lines.length && ctx.isInPageBuilder) lines = [SAMPLE(p, today)]
   if (!lines.length) return null
 
   const windows = lines.map((l) => l.cooling).filter((w) => w && Number(w.period) > 0).sort((x, y) => Number(x.period) - Number(y.period))
