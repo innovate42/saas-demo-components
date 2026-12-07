@@ -1,0 +1,32 @@
+{
+  "name": "@limio/dc-charge-summary",
+  "version": "1.0.0",
+  "description": "Custom subcomponent for the stock checkout form, placed right above the order button: 'You acknowledge that you will be charged £1.00 for 5 issues and then £14.50 every 5 issues. Your subscription will continue, and you will continue to be charged, until cancelled.' One line per auto-renewing item (a bullet list when there are several), built from the checkout's line totals (promo codes included) and each offer's renewal text, with a 'See renewal details' link at the end that opens the renewal breakdown. One-off and gift items don't renew and are left out; with none renewing, nothing shows.",
+  "main": "./index.tsx",
+  "isCustomSubcomponent": true,
+  "scripts": {
+    "build": "yarn component:webpack"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "fieldClassName", "label": "Step class (e.g. ot-section-3 to show it with the payment step)", "type": "string", "default": "" },
+    { "id": "intro", "label": "Opening words", "type": "string", "default": "You acknowledge that you will be charged" },
+    { "id": "closingOne", "label": "Closing sentence (one subscription)", "type": "string", "default": "Your subscription will continue, and you will continue to be charged, until cancelled." },
+    { "id": "closingMany", "label": "Closing sentence (several subscriptions)", "type": "string", "default": "Your subscriptions will continue, and you will continue to be charged, until cancelled." },
+    { "id": "itemName", "label": "Bullet name ({title} = the title's name)", "type": "string", "default": "{title} subscription" },
+    { "id": "showLabel", "label": "Link text (closed)", "type": "string", "default": "See renewal details" },
+    { "id": "hideLabel", "label": "Link text (open)", "type": "string", "default": "Hide renewal details" },
+    { "id": "todayLabel", "label": "Due today label", "type": "string", "default": "Due today" },
+    { "id": "renewalLabel", "label": "Renewal price label", "type": "string", "default": "Auto-renewal price" },
+    { "id": "oftenLabel", "label": "How often label", "type": "string", "default": "Charged" },
+    { "id": "fromLabel", "label": "First renewal date label", "type": "string", "default": "First auto-renewal date" },
+    { "id": "termsText", "label": "Terms line in the details (blank = none)", "type": "string", "default": "No minimum term. Cancel anytime in My Account; no further payments are taken after you cancel." },
+    { "id": "coolingOffText", "label": "Cooling-off line ({{period}} = the offer's cooling-off window; hidden when the offer has none)", "type": "string", "default": "You have {{period}} from today to change your mind and cancel for a full refund." }
+  ]
+}
