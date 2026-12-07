@@ -80,7 +80,12 @@ const DcOrderComplete = () => {
   const titleName = first.dc_title_name__limio || items[0]?.offer?.data?.name?.replace(/^DC\s+/, "") || "your subscription"
   const issue = items.map((i) => firstIssue(attrs(i))).filter(Boolean).sort((a, b) => a - b)[0]
   const firstName = order?.customerDetails?.firstName || ""
-  const vars = { title: titleName, firstName, firstIssue: issue ? longDate(issue) : "Your first issue", firstIssueOn: issue ? `on ${longDate(issue)}` : "soon" }
+  // The issue the customer picked at checkout (form field customerDetails.firstIssue,
+  // e.g. "Issue 4368, Christmas gift, dispatched 29 December") wins over the catalog date.
+  const chosen = String(order?.customerDetails?.firstIssue || "").trim()
+  const vars = chosen
+    ? { title: titleName, firstName, firstIssue: chosen, firstIssueOn: `with ${chosen.charAt(0).toLowerCase()}${chosen.slice(1)}` }
+    : { title: titleName, firstName, firstIssue: issue ? longDate(issue) : "Your first issue", firstIssueOn: issue ? `on ${longDate(issue)}` : "soon" }
   const addr = order?.deliveryDetails || order?.billingDetails || {}
   const addrLine = [addr.address1 || addr.line1, addr.city, addr.postalCode || addr.postcode].filter(Boolean).join(", ")
   const total = amountOf(order?.total) || items.reduce((s, i) => s + (priceOf(i) || 0), 0)
