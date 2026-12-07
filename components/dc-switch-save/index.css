@@ -1,0 +1,73 @@
+.dcss {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 8px 28px 8px;
+  font-family: Poppins, system-ui, sans-serif;
+  color: #161616;
+}
+.dcss-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 12px;
+  padding: 26px 28px 22px;
+  margin: 0 0 16px;
+  max-width: 560px;
+}
+.dcss-badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--dcss-highlight);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.dcss-name {
+  margin: 0 0 6px !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+.dcss-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+.dcss-price strong { font-size: 30px; font-weight: 800; }
+.dcss-price span { font-size: 14px; color: rgba(0, 0, 0, 0.6); }
+.dcss-features ul { margin: 0 0 18px; padding: 0; list-style: none; }
+.dcss-features li {
+  position: relative;
+  padding: 0 0 6px 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dcss-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+}
+.dcss .dcss-cta {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--dcss-accent) !important;
+  color: var(--dcss-accent-ink) !important;
+  font: 700 16px/1 Poppins, system-ui, sans-serif !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+.dcss .dcss-cta:disabled { opacity: 0.6; cursor: default; }
+.dcss-note { margin: 10px 0 0; font-size: 13px; color: rgba(0, 0, 0, 0.6); text-align: center; }
+.dcss-error { margin: 8px 0 0; font-size: 14px; color: #b42318; }
+@media (max-width: 600px) {
+  .dcss { padding: 8px 16px; }
+  .dcss-card { padding: 22px 18px 18px; }
+}
