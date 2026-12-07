@@ -1,0 +1,25 @@
+{
+  "name": "@limio/dc-switch-save",
+  "version": "1.0.0",
+  "description": "Cancel-flow save card that offers one specific plan as an in-place switch (e.g. print → the Beano eComic). Shows the page's offers (its label) stacked vertically, skipping the plan the subscriber is already on. The CTA puts the offer on the subscription-update basket and opens the update checkout, exactly like the stock change-plan picker, but without needing the offer in the current plan's upgrade/downgrade lists.",
+  "main": "./index.js",
+  "scripts": {
+    "build": "yarn component:webpack"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "badge", "label": "Badge above the plan name (blank = none)", "type": "string", "default": "Our suggestion" },
+    { "id": "ctaLabel", "label": "Button text (blank = the offer's Switch/downgrade CTA)", "type": "string", "default": "" },
+    { "id": "note", "label": "Small print under the button", "type": "string", "default": "You'll see exactly what changes, and what you'll pay, before you confirm." },
+    { "id": "checkoutUrl", "label": "Update checkout page (used when the offer has no update configuration)", "type": "string", "default": "/dc-direct-update" },
+    { "id": "accentColor__limio_color", "label": "Button colour", "type": "color", "default": "#161616" },
+    { "id": "accentInkColor__limio_color", "label": "Button text colour", "type": "color", "default": "#FFFFFF" },
+    { "id": "highlightColor__limio_color", "label": "Badge colour", "type": "color", "default": "#FFE500" }
+  ]
+}
