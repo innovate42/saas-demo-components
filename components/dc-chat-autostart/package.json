@@ -1,0 +1,21 @@
+{
+  "name": "@limio/dc-chat-autostart",
+  "version": "1.0.0",
+  "description": "Headless helper for a page that has the stock in-page Chat panel (chat-panel): as soon as the panel is ready, it sends the first message for the customer, with the signed-in customer's email filled in (e.g. \"I've been having issues with my subscription. My email is {email}\"), so the agent starts straight away. Sends once per page visit. Renders nothing.",
+  "main": "./index.js",
+  "scripts": {
+    "build": "yarn component:webpack"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "messageTemplate", "label": "First message ({email} = the signed-in customer's email)", "type": "string", "default": "I've been having issues with my subscription. My email is {email}" },
+    { "id": "noEmailMessage", "label": "First message when no email is known (blank = send nothing)", "type": "string", "default": "I've been having issues with my subscription." },
+    { "id": "delayMs", "label": "Wait before sending (ms)", "type": "string", "default": "600" }
+  ]
+}
