@@ -74,7 +74,11 @@ const DcOrderComplete = () => {
   const recent = (subscriptions || []).filter((x) => !since || new Date(x?.created || 0).getTime() >= since)
   const mine = fromThisOrder.length ? fromThisOrder : recent.length ? recent : subscriptions || []
   const refs = Array.from(new Set(mine.map((x) => x?.name).filter(validRef)))
-  if (order?.isGift || items.some((i) => attrs(i).is_gift__limio)) return null
+  // A redeemed gift: someone else paid, and it doesn't renew. The redeem order can still carry
+  // the gift flag and the gift offer, so the page can force this mode (redeemMode prop).
+  const redeemed = p.redeemMode === true || !!order?.isRedeem || items.some((i) => attrs(i).is_redeem_gift__limio)
+  // The buyer's gift confirmation has its own page; skip gift purchases, never a redeem.
+  if (!redeemed && (order?.isGift || items.some((i) => attrs(i).is_gift__limio))) return null
 
   const first = items[0] ? attrs(items[0]) : {}
   const titleName = first.dc_title_name__limio || items[0]?.offer?.data?.name?.replace(/^DC\s+/, "") || "your subscription"
@@ -92,8 +96,6 @@ const DcOrderComplete = () => {
   const saved = amountOf(order?.total?.totalDiscount)
   const promo = order?.orderDiscount?.name || order?.promoCode || ""
   const when = order?.created ? new Date(order.created) : new Date()
-  // A redeemed gift: someone else paid, and it doesn't renew.
-  const redeemed = !!order?.isRedeem || items.some((i) => attrs(i).is_redeem_gift__limio)
   const giftLabel = p.redeemPaidLabel || "Gift, already paid"
 
   return (
