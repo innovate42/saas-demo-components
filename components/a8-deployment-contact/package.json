@@ -1,6 +1,6 @@
 {
   "name": "@limio/a8-deployment-contact",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Authentic8 order complete: shows the Deployment Contact (customerDetails.deployment* + deliveryDetails) captured at checkout, and optionally hides the OOTB 'Shipping address' block it replaces.",
   "main": "./index.js",
   "peerDependencies": {
