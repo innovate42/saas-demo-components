@@ -1,0 +1,21 @@
+{
+  "name": "@limio/a8-deployment-contact",
+  "version": "1.0.0",
+  "description": "Authentic8 order complete: shows the Deployment Contact (customerDetails.deployment* + deliveryDetails) captured at checkout, and optionally hides the OOTB 'Shipping address' block it replaces.",
+  "main": "./index.js",
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "heading", "label": "Heading", "type": "string", "default": "Deployment contact" },
+    { "id": "subheading", "label": "Subheading", "type": "string", "default": "Our onboarding team will reach out to this person to get Silo set up." },
+    { "id": "nameLabel", "label": "Label: name", "type": "string", "default": "Name" },
+    { "id": "emailLabel", "label": "Label: email", "type": "string", "default": "Email" },
+    { "id": "phoneLabel", "label": "Label: phone", "type": "string", "default": "Phone" },
+    { "id": "addressLabel", "label": "Label: address", "type": "string", "default": "Deployment address" },
+    { "id": "poLabel", "label": "Label: PO reference", "type": "string", "default": "PO reference" },
+    { "id": "showPo", "label": "Show PO reference when provided", "type": "boolean", "default": true },
+    { "id": "hideShippingAddress", "label": "Hide the order details 'Shipping address' (it duplicates the deployment address)", "type": "boolean", "default": true },
+    { "id": "componentId", "label": "Component Id", "type": "string", "default": "a8-deployment-contact" }
+  ]
+}
