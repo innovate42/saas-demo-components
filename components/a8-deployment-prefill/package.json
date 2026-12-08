@@ -1,0 +1,16 @@
+{
+  "name": "@limio/a8-deployment-prefill",
+  "version": "1.0.0",
+  "description": "Authentic8 checkout subcomponent for the Deployment Contact section. Two boxes, ticked by default: copy the buyer's name and email into the deployment contact, and copy the (prefilled) billing address into the deployment address. While ticked, the copied fields stay in sync and are hidden (page CSS keys off form[data-a8-same-contact] / form[data-a8-same-address]). Unticking reveals them, still filled, to edit.",
+  "main": "./index.tsx",
+  "isCustomSubcomponent": true,
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "sameContactLabel", "label": "Label: same contact", "type": "string", "default": "I'm the deployment contact" },
+    { "id": "sameAddressLabel", "label": "Label: same address", "type": "string", "default": "Deployment address is the same as billing" },
+    { "id": "defaultSameContact", "label": "Tick 'same contact' by default", "type": "boolean", "default": true },
+    { "id": "defaultSameAddress", "label": "Tick 'same address' by default", "type": "boolean", "default": true }
+  ]
+}
