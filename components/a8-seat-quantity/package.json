@@ -1,0 +1,38 @@
+{
+  "name": "@limio/a8-seat-quantity",
+  "version": "1.0.0",
+  "description": "Authentic8 /a8-update: update-basket cart lines with an editable seat quantity (copied from the saas-dev update-cart-items-quantity component, whose built bundle is gone).",
+  "main": "./CartItems.tsx",
+  "scripts": {
+    "build": "yarn component:webpack",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "@sentry/browser": "*",
+    "ramda": "*",
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "offerInformation",
+      "label": "Offer Additional Information",
+      "type": "richtext",
+      "default": "{{data.attributes.display_description__limio}}"
+    },
+    {
+      "id": "addOnInformation",
+      "label": "AddOn Additional Information",
+      "type": "richtext",
+      "default": "{{data.attributes.display_description__limio}}"
+    }
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "*.scss",
+    "*.sass",
+    "*.less"
+  ]
+}
