@@ -8,6 +8,8 @@ import packageData from "./package.json"
 // form's own state and its submit both see the values. While a box is ticked the
 // copy re-runs on an interval, so later edits (or a prefill that lands late, e.g.
 // from Salesforce) still flow through; the target fields are hidden by page CSS.
+// The boxes MUST carry a name: the checkout's form reader collects unnamed inputs
+// under an empty key ("": false), and an order body with that key 500s.
 
 type Props = {
   sameContactLabel: string
@@ -93,11 +95,11 @@ function A8DeploymentPrefill(reactProps: Partial<Props>): React.JSX.Element {
   return (
     <div ref={ref} className="a8dp col-12">
       <label className="a8dp__opt">
-        <input type="checkbox" checked={sameContact} onChange={(e) => setSameContact(e.target.checked)} />
+        <input type="checkbox" name="customerDetails.deploymentSameAsBuyer" value="yes" checked={sameContact} onChange={(e) => setSameContact(e.target.checked)} />
         <span>{props.sameContactLabel}</span>
       </label>
       <label className="a8dp__opt">
-        <input type="checkbox" checked={sameAddress} onChange={(e) => setSameAddress(e.target.checked)} />
+        <input type="checkbox" name="customerDetails.deploymentSameAddress" value="yes" checked={sameAddress} onChange={(e) => setSameAddress(e.target.checked)} />
         <span>{props.sameAddressLabel}</span>
       </label>
     </div>
