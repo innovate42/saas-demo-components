@@ -1,6 +1,6 @@
 {
   "name": "@limio/a8-seat-quantity",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Authentic8 /a8-update: shows the plan(s) in an update_subscription basket with an editable seat count (stepper), the line total, and the seats the subscription had when the page opened. Self-contained (only @limio/sdk + @limio/internal-checkout-sdk) because the original update-cart-items-quantity depended on @limio/cart/QuantityControl, which no longer resolves.",
   "main": "./index.js",
   "peerDependencies": {

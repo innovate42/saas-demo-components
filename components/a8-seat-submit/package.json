@@ -1,6 +1,6 @@
 {
   "name": "@limio/a8-seat-submit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Authentic8 /a8-update: sends the update order and redirects (copied from the saas-dev submit-button component, whose built bundle is gone).",
   "main": "./SubmitButton.tsx",
   "scripts": {
