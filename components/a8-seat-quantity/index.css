@@ -1,0 +1,24 @@
+.a8sq {
+  --a8sq-ink: #151831; --a8sq-body: #3d4160; --a8sq-muted: #6b6f8c; --a8sq-purple: #6966ff;
+  --a8sq-soft: #f0f0ff; --a8sq-border: #e1e3ee;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif; display: flex; flex-direction: column; gap: 14px; margin: 4px 0 8px;
+}
+.a8sq--empty { padding: 18px; border: 1px dashed var(--a8sq-border); border-radius: 12px; color: var(--a8sq-muted); font-size: 14px; }
+.a8sq__row { display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--a8sq-border); border-radius: 12px; background: #fff; }
+.a8sq__name { font-size: 17px; line-height: 24px; font-weight: 700; color: var(--a8sq-ink); }
+.a8sq__desc { margin-top: 4px; font-size: 14px; line-height: 21px; color: var(--a8sq-muted); }
+.a8sq__unit { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--a8sq-body); }
+.a8sq__controls { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--a8sq-border); }
+.a8sq__seats { display: flex; flex-direction: column; gap: 6px; }
+.a8sq__label { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--a8sq-muted); }
+.a8sq__stepper { display: inline-flex; align-items: stretch; height: 44px; border: 1px solid #cfd3e3; border-radius: 10px; overflow: hidden; background: #fff; }
+.a8sq__stepper:focus-within { border-color: var(--a8sq-purple); box-shadow: 0 0 0 4px rgba(105,102,255,.16); }
+.a8sq__stepper button { width: 44px; border: 0; background: var(--a8sq-soft); color: var(--a8sq-purple); font-size: 20px; font-weight: 700; cursor: pointer; }
+.a8sq__stepper button:hover:not(:disabled) { background: #e3e2ff; }
+.a8sq__stepper button:disabled { color: #b9bbd0; background: #f6f7fb; cursor: not-allowed; }
+.a8sq__stepper input { width: 64px; border: 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--a8sq-ink); background: transparent; outline: 0; }
+.a8sq__stepper.is-busy { opacity: .6; }
+.a8sq__hint { font-size: 13px; color: var(--a8sq-muted); }
+.a8sq__hint.is-changed { color: var(--a8sq-purple); font-weight: 600; }
+.a8sq__total { font-size: 20px; line-height: 26px; font-weight: 800; color: var(--a8sq-ink); white-space: nowrap; }
+@media (max-width: 480px) { .a8sq__controls { flex-direction: column; align-items: flex-start; } }

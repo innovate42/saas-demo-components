@@ -1,38 +1,15 @@
 {
   "name": "@limio/a8-seat-quantity",
-  "version": "1.0.0",
-  "description": "Authentic8 /a8-update: update-basket cart lines with an editable seat quantity (copied from the saas-dev update-cart-items-quantity component, whose built bundle is gone).",
-  "main": "./CartItems.tsx",
-  "scripts": {
-    "build": "yarn component:webpack",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "UNLICENSED",
+  "version": "1.1.0",
+  "description": "Authentic8 /a8-update: shows the plan(s) in an update_subscription basket with an editable seat count (stepper), the line total, and the seats the subscription had when the page opened. Self-contained (only @limio/sdk + @limio/internal-checkout-sdk) because the original update-cart-items-quantity depended on @limio/cart/QuantityControl, which no longer resolves.",
+  "main": "./index.js",
   "peerDependencies": {
-    "@sentry/browser": "*",
-    "ramda": "*",
     "react": "*"
   },
   "limioProps": [
-    {
-      "id": "offerInformation",
-      "label": "Offer Additional Information",
-      "type": "richtext",
-      "default": "{{data.attributes.display_description__limio}}"
-    },
-    {
-      "id": "addOnInformation",
-      "label": "AddOn Additional Information",
-      "type": "richtext",
-      "default": "{{data.attributes.display_description__limio}}"
-    }
-  ],
-  "type": "module",
-  "sideEffects": [
-    "*.css",
-    "*.scss",
-    "*.sass",
-    "*.less"
+    { "id": "seatsLabel", "label": "Label above the stepper", "type": "string", "default": "Seats" },
+    { "id": "currentLabel", "label": "Hint for the starting seat count ({n} = seats)", "type": "string", "default": "Currently {n} seats" },
+    { "id": "perSeatLabel", "label": "Per-seat text after the unit price", "type": "string", "default": "per seat / year" },
+    { "id": "emptyText", "label": "Shown when the basket has no plan", "type": "string", "default": "We couldn't load your plan. Go back to your account and try again." }
   ]
 }
