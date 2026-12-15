@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-consent-record",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Custom subcomponent for the stock checkout form. Shoppers do not see it. When the shopper submits the form, it records the renewal price shown, the text of each required checkbox, whether it was ticked, the time and the browser. The short values go to custom fields on the Zuora subscription (RenewalTermsAccepted__c, RenewalTermsAcceptedAt__c, RenewalTermsSummary__c, RenewalTermsVersion__c, CheckoutBrowser__c). The full text stays on the Limio order at customFields.acceptedTermsText.",
   "main": "./index.js",
   "isCustomSubcomponent": true,
