@@ -160,6 +160,9 @@ const TfChangePlan = () => {
       <header className="tfcp__head">
         <h1 className="tfcp__title">{downgrade ? downgradeHeading : heading}</h1>
         {(downgrade ? downgradeSubheading : subheading) ? <p className="tfcp__sub">{downgrade ? downgradeSubheading : subheading}</p> : null}
+      </header>
+
+      <div className="tfcp__body">
         {downgrade ? null : <div className="tfcp__toggle" role="tablist">
           {[["tier", tierLabel], ["frequency", frequencyLabel]].map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={active === id}
@@ -168,9 +171,6 @@ const TfChangePlan = () => {
             </button>
           ))}
         </div>}
-      </header>
-
-      <div className="tfcp__body">
         <aside className="tfcp__current">
           <div className="tfcp__current-label">{currentLabel}</div>
           {current ? (
@@ -213,9 +213,9 @@ const TfChangePlan = () => {
           ) : (
             <p className="tfcp__empty">{downgrade ? emptyDowngrade : active === "tier" ? emptyTier : emptyFrequency}</p>
           )}
-          {error ? <p className="tfcp__error" role="alert">{error}</p> : null}
         </div>
       </div>
+      {error ? <p className="tfcp__error" role="alert">{error}</p> : null}
     </section>
   )
 }

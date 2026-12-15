@@ -84,3 +84,29 @@
   .tfcp .tfcp__body { grid-template-columns: minmax(0, 340px); }
   .tfcp .tfcp__empty { grid-column: auto; }
 }
+
+/* 1.5: the current plan is pinned in a left column and looks the same on both tabs. The
+   toggle and the options share the right column, with the toggle centred over however many
+   options there are (all in one row). Rows still line up across every card via subgrid:
+   row 1 is the toggle, rows 2-7 are label, image, price, billing line, button, features. */
+.tfcp .tfcp__body { display: grid; grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: auto repeat(6, auto);
+  column-gap: 40px; row-gap: 0; justify-content: stretch; align-items: stretch; max-width: 1280px; margin: 0 auto; }
+.tfcp .tfcp__body > .tfcp__toggle { grid-column: 2; grid-row: 1; justify-self: center; align-self: end; margin: 0 0 32px; }
+.tfcp .tfcp__current { grid-column: 1; grid-row: 2 / span 6; }
+.tfcp .tfcp__options { display: grid; grid-column: 2; grid-row: 2 / span 6; grid-template-rows: subgrid;
+  grid-template-columns: repeat(var(--tfcp-n, 3), minmax(0, 290px)); justify-content: center; column-gap: 24px; row-gap: 0; }
+.tfcp .tfcp__options:has(.tfcp__grid) { --tfcp-n: 3; }
+.tfcp .tfcp__options:has(.tfcp__grid > :nth-child(2):last-child) { --tfcp-n: 2; }
+.tfcp .tfcp__options:has(.tfcp__grid > :only-child) { --tfcp-n: 1; }
+.tfcp .tfcp__options:has(.tfcp__grid > :nth-child(4)) { --tfcp-n: 4; }
+.tfcp .tfcp__grid { display: contents; }
+.tfcp .tfcp__card { grid-row: 1 / span 6; }
+.tfcp .tfcp__empty { grid-column: 1 / -1; grid-row: 1 / span 6; align-self: start; }
+.tfcp > .tfcp__error { max-width: 1280px; margin: 8px auto 0; }
+@media (max-width: 1100px) {
+  .tfcp .tfcp__body { grid-template-columns: 1fr; grid-template-rows: none; max-width: 640px; }
+  .tfcp .tfcp__body > .tfcp__toggle { grid-column: 1; grid-row: auto; order: -1; }
+  .tfcp .tfcp__current { grid-column: 1; grid-row: auto; display: block; }
+  .tfcp .tfcp__options { grid-column: 1; grid-row: auto; display: grid; grid-template-rows: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .tfcp .tfcp__card { grid-row: auto; display: block; }
+}
