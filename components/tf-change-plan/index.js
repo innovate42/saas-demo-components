@@ -67,9 +67,13 @@ const TfChangePlan = () => {
 
   const { tierOptions, freqOptions } = useMemo(() => {
     if (isInPageBuilder && !current) return { tierOptions: [PREVIEW], freqOptions: [] }
-    const refs = [...(attrs(current).upgrade_offers__limio || []), ...(attrs(current).downgrade_offers__limio || [])]
     const byPath = new Map(offers.map((o) => [norm(o?.data?.path || o?.path), o]))
     const byId = new Map(offers.map((o) => [o.id, o]))
+    // Switch lists come from the offer as published on this page (so catalog edits apply to
+    // existing subscribers); the copy saved on the subscription at purchase is the fallback.
+    const switchRefs = (o) => [...(attrs(o).upgrade_offers__limio || []), ...(attrs(o).downgrade_offers__limio || [])]
+    const live = byPath.get(norm(current?.data?.path || current?.path)) || byId.get(current?.id)
+    const refs = switchRefs(live).length ? switchRefs(live) : switchRefs(current)
     const seen = new Set()
     const list = refs
       .map((r) => byPath.get(norm(r?.path)) || byId.get(r?.id))
