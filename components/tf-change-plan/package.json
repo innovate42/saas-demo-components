@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-change-plan",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Tom Ferry change plan: upgrade/downgrade offers split by an 'Upgrade tier / Change billing frequency' toggle",
   "main": "./index.js",
   "peerDependencies": {
@@ -108,6 +108,12 @@
       "label": "No lower tier text",
       "type": "string",
       "default": "You're already on Core, our entry coaching plan. You can still change how often you're billed."
+    },
+    {
+      "id": "offerSourcePages",
+      "label": "Load offer details from these pages (comma-separated routes)",
+      "type": "string",
+      "default": "tomferry-plans,tomferry-plans-annual,tomferry-event"
     }
   ]
 }

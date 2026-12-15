@@ -33,6 +33,27 @@ const imageOf = (o) =>
 const Html = ({ html, className }) =>
   html ? <div className={className} dangerouslySetInnerHTML={{ __html: sanitiseHTML(html) }} /> : null
 
+// Signed-in pages on this tenant are built without their offers, so offer details are
+// loaded from public pages that carry them (the published page data, same origin).
+const loadOffersFrom = async (routes) => {
+  const out = []
+  for (const route of routes) {
+    try {
+      const path = "/" + route.replace(/^\/+|\/+$/g, "") + "/"
+      const html = await (await fetch(path, { credentials: "same-origin" })).text()
+      const m = html.match(/\/__v\/[^"'\s]+?\/(?=static\/|page-data\/)/)
+      const prefix = m ? m[0] : "/"
+      const res = await fetch(prefix + "page-data" + path + "page-data.json", { credentials: "same-origin" })
+      if (!res.ok) continue
+      const json = await res.json()
+      out.push(...(json?.result?.pageContext?.offers || []))
+    } catch (e) {
+      console.warn("tf-change-plan: could not load offers from", route, e)
+    }
+  }
+  return out
+}
+
 const PREVIEW = {
   id: "preview",
   data: { attributes: { display_name__limio: "Elite", display_price__limio: "<p>Monthly $1,299 /mo</p>", offer_features__limio: "<p>48 Annual Coaching Sessions</p>" } },
@@ -41,7 +62,7 @@ const PREVIEW = {
 const TfChangePlan = () => {
   const {
     heading, subheading, tierLabel, frequencyLabel, currentLabel, ctaLabel, emptyTier, emptyFrequency, checkoutUrl, accountUrl,
-    mode, tierOrder, downgradeHeading, downgradeSubheading, emptyDowngrade,
+    mode, tierOrder, downgradeHeading, downgradeSubheading, emptyDowngrade, offerSourcePages,
   } = useStaticProps()
   // "downgrade" (prop or ?view=downgrade): only lower tiers, no toggle. Used from the cancel survey.
   const downgrade = mode === "downgrade" || (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("view") === "downgrade")
@@ -52,7 +73,20 @@ const TfChangePlan = () => {
     return i < 0 ? 99 : i
   }
   const { isInPageBuilder } = useLimioContext() || {}
-  const { offers = [] } = useCampaign() || {}
+  const { offers: pageOffers = [] } = useCampaign() || {}
+  const [extraOffers, setExtraOffers] = useState([])
+  useEffect(() => {
+    if (isInPageBuilder || typeof window === "undefined") return
+    const routes = String(offerSourcePages || "").split(",").map((r) => r.trim()).filter(Boolean)
+    if (!routes.length) return
+    let cancelled = false
+    loadOffersFrom(routes).then((xs) => { if (!cancelled) setExtraOffers(xs) })
+    return () => { cancelled = true }
+  }, [offerSourcePages, isInPageBuilder])
+  const offers = useMemo(() => {
+    const seen = new Set()
+    return [...pageOffers, ...extraOffers].filter((o) => o?.id && !seen.has(o.id) && seen.add(o.id))
+  }, [pageOffers, extraOffers])
   const { subscriptions = [] } = useSubscriptions() || {}
   const { selectOfferForSubscriptionUpdate, navigateToCheckout, initiateCheckout } = useBasket() || {}
   const { useCheckoutSelector } = useCheckout?.() || {}
