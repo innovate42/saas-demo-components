@@ -1,0 +1,481 @@
+{
+  "name": "@limio/tf-portal-home",
+  "version": "1.0.0",
+  "description": "Tom Ferry account home: plan card, add-ons and manage actions (port of stripe-demo portal-home, no CRN)",
+  "main": "./index.js",
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    {
+      "id": "brand",
+      "label": "Brand",
+      "type": "picklist",
+      "options": [
+        {
+          "id": "tomferry",
+          "label": "Tom Ferry",
+          "value": "tomferry"
+        },
+        {
+          "id": "nimbus",
+          "label": "Nimbus (SaaS)",
+          "value": "nimbus"
+        },
+        {
+          "id": "kiln",
+          "label": "The Kiln (media)",
+          "value": "kiln"
+        },
+        {
+          "id": "hearth",
+          "label": "Hearth & Harvest (DTC)",
+          "value": "hearth"
+        },
+        {
+          "id": "allwyn",
+          "label": "Allwyn (lottery)",
+          "value": "allwyn"
+        },
+        {
+          "id": "limiomedia",
+          "label": "Limio Media (news & magazines)",
+          "value": "limiomedia"
+        }
+      ],
+      "default": "tomferry"
+    },
+    {
+      "id": "greetingPrefix",
+      "label": "Greeting prefix",
+      "type": "string",
+      "default": "Welcome back,"
+    },
+    {
+      "id": "signedOutCta",
+      "label": "Signed-out CTA label",
+      "type": "string",
+      "default": "View coaching plans"
+    },
+    {
+      "id": "signedOutHref",
+      "label": "Signed-out CTA link",
+      "type": "string",
+      "default": "/tomferry-plans/"
+    },
+    {
+      "id": "showAllSubscriptions",
+      "label": "Show every subscription the customer owns (off = first one only)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "paymentTextByOfferType",
+      "label": "Replace the 'Next payment of\u2026' line for an offer type (matches the offer's offer_type__limio). {amount}, {date} and {plan} are filled in. Offer types not listed keep the default line. Use offer type \"free\" for free memberships.",
+      "type": "list",
+      "fields": {
+        "offerType": {
+          "id": "offerType",
+          "label": "Offer type (e.g. standard)",
+          "type": "string"
+        },
+        "text": {
+          "id": "text",
+          "label": "Text to show",
+          "type": "string"
+        }
+      },
+      "default": []
+    },
+    {
+      "id": "showOfferImage",
+      "label": "Show the offer's image in the right-hand box (falls back to the plan card if the offer has no image)",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "compactOfferTypes",
+      "label": "Offer types shown as a compact card with no image (comma separated, e.g. donation)",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "showAddOns",
+      "label": "Show add-ons (e.g. a home shirt) under the subscription card",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "addOnsHeading",
+      "label": "Heading above the add-ons. {plan} = plan name",
+      "type": "string",
+      "default": "Added to your {plan} plan"
+    },
+    {
+      "id": "addOnTag",
+      "label": "Label on each add-on",
+      "type": "string",
+      "default": "Add-on"
+    },
+    {
+      "id": "showAddOnDetails",
+      "label": "Show size and delivery address under sized add-ons (e.g. a shirt)",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "addOnSizeLabel",
+      "label": "Add-on size label",
+      "type": "string",
+      "default": "Size"
+    },
+    {
+      "id": "addOnSizeAttribute",
+      "label": "Add-on attribute that holds the size",
+      "type": "string",
+      "default": "size"
+    },
+    {
+      "id": "addOnDeliveryLabel",
+      "label": "Add-on delivery address label (empty = don't show the address)",
+      "type": "string",
+      "default": "Delivery address"
+    },
+    {
+      "id": "showAutoRenew",
+      "label": "Show the auto-renew status and switch on each subscription",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "autoRenewLabel",
+      "label": "Auto-renew: label next to the switch",
+      "type": "string",
+      "default": "Auto-renew"
+    },
+    {
+      "id": "autoRenewOnText",
+      "label": "Auto-renew: text when on. {date} is replaced",
+      "type": "string",
+      "default": "Renews automatically on {date}"
+    },
+    {
+      "id": "autoRenewOffText",
+      "label": "Auto-renew: text when off. {date} is replaced",
+      "type": "string",
+      "default": "Ends on {date}. Switch auto-renew back on any time before then."
+    },
+    {
+      "id": "autoRenewErrorText",
+      "label": "Auto-renew: message if the change fails",
+      "type": "string",
+      "default": "We couldn't update auto-renew. Please try again."
+    },
+    {
+      "id": "autoRenewLockOn",
+      "label": "Auto-renew: lock the switch once it's on (fans turn it back on here, but turn it off through its own flow)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "autoRenewOffUrl",
+      "label": "Auto-renew: link to the turn-off flow, shown under a locked switch (subId is added). Leave empty for no link",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "autoRenewOffLabel",
+      "label": "Auto-renew: text for that link",
+      "type": "string",
+      "default": "Turn off auto-renew"
+    },
+    {
+      "id": "actionsPlacement",
+      "label": "Where the manage actions go",
+      "type": "picklist",
+      "default": "below",
+      "options": [
+        {
+          "id": "below",
+          "label": "Below the card, under a Manage heading",
+          "value": "below"
+        },
+        {
+          "id": "inside",
+          "label": "Inside the card, as compact buttons",
+          "value": "inside"
+        }
+      ]
+    },
+    {
+      "id": "manageHeading",
+      "label": "Actions heading (one subscription)",
+      "type": "string",
+      "default": "Manage your coaching"
+    },
+    {
+      "id": "manageHeadingMulti",
+      "label": "Actions heading per subscription when there are several ({plan} = plan name)",
+      "type": "string",
+      "default": "Manage {plan}"
+    },
+    {
+      "id": "dateLocale",
+      "label": "Date format locale (en-US: October 14, 2026 / en-GB: 14 October 2026)",
+      "type": "string",
+      "default": "en-US"
+    },
+    {
+      "id": "actionsStandard",
+      "label": "Quick actions on membership cards (offer type: standard)",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Label",
+          "type": "string"
+        },
+        "description": {
+          "id": "description",
+          "label": "Description",
+          "type": "string"
+        },
+        "href": {
+          "id": "href",
+          "label": "Link",
+          "type": "string"
+        },
+        "icon": {
+          "id": "icon",
+          "label": "Icon (card|plan|pause|cancel|receipt|address)",
+          "type": "string"
+        },
+        "hideIfOwned": {
+          "id": "hideIfOwned",
+          "label": "Hide if the customer already has a subscription of this offer type (e.g. donation). Leave blank to always show",
+          "type": "string"
+        },
+        "createBasket__limio_boolean": {
+          "id": "createBasket__limio_boolean",
+          "label": "Start a plan change (for a switch / upgrade page)",
+          "type": "boolean"
+        }
+      },
+      "default": [
+        {
+          "id": "frequency",
+          "label": "Change billing frequency",
+          "description": "Switch between monthly, quarterly, semi-annual and annual billing.",
+          "href": "/tomferry-change-plan",
+          "icon": "plan",
+          "hideIfOwned": "",
+          "createBasket__limio_boolean": true
+        },
+        {
+          "id": "payment",
+          "label": "Manage payments",
+          "description": "Update your card or bank account and see your invoices.",
+          "href": "/tomferry-billing",
+          "icon": "card",
+          "hideIfOwned": "",
+          "createBasket__limio_boolean": false
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel coaching",
+          "description": "End your plan at the close of the current term.",
+          "href": "/tomferry-cancel",
+          "icon": "cancel",
+          "hideIfOwned": "",
+          "createBasket__limio_boolean": false
+        }
+      ]
+    },
+    {
+      "id": "actionsDonation",
+      "label": "Quick actions on donation cards (offer type: donation)",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Label",
+          "type": "string"
+        },
+        "description": {
+          "id": "description",
+          "label": "Description",
+          "type": "string"
+        },
+        "href": {
+          "id": "href",
+          "label": "Link",
+          "type": "string"
+        },
+        "icon": {
+          "id": "icon",
+          "label": "Icon (card|plan|pause|cancel|receipt|address)",
+          "type": "string"
+        },
+        "hideIfOwned": {
+          "id": "hideIfOwned",
+          "label": "Hide if the customer already has a subscription of this offer type (e.g. donation). Leave blank to always show",
+          "type": "string"
+        },
+        "createBasket__limio_boolean": {
+          "id": "createBasket__limio_boolean",
+          "label": "Start a plan change (for a switch / upgrade page)",
+          "type": "boolean"
+        }
+      },
+      "default": []
+    },
+    {
+      "id": "actionsFree",
+      "label": "Quick actions on free memberships (offer type standard, price 0). Leave empty to use the membership list",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Label",
+          "type": "string"
+        },
+        "description": {
+          "id": "description",
+          "label": "Description",
+          "type": "string"
+        },
+        "href": {
+          "id": "href",
+          "label": "Link",
+          "type": "string"
+        },
+        "icon": {
+          "id": "icon",
+          "label": "Icon (card|plan|pause|cancel|receipt|address)",
+          "type": "string"
+        },
+        "hideIfOwned": {
+          "id": "hideIfOwned",
+          "label": "Hide if the customer already has a subscription of this offer type (e.g. donation). Leave blank to always show",
+          "type": "string"
+        },
+        "createBasket__limio_boolean": {
+          "id": "createBasket__limio_boolean",
+          "label": "Start a plan change (for a switch / upgrade page)",
+          "type": "boolean"
+        }
+      },
+      "default": []
+    },
+    {
+      "id": "actions",
+      "label": "Quick actions for any other offer type (fallback)",
+      "type": "list",
+      "fields": {
+        "id": {
+          "id": "id",
+          "label": "ID",
+          "type": "string"
+        },
+        "label": {
+          "id": "label",
+          "label": "Label",
+          "type": "string"
+        },
+        "description": {
+          "id": "description",
+          "label": "Description",
+          "type": "string"
+        },
+        "href": {
+          "id": "href",
+          "label": "Link",
+          "type": "string"
+        },
+        "icon": {
+          "id": "icon",
+          "label": "Icon (card|plan|pause|cancel|receipt|address)",
+          "type": "string"
+        },
+        "hideIfOwned": {
+          "id": "hideIfOwned",
+          "label": "Hide if the customer already has a subscription of this offer type (e.g. donation). Leave blank to always show",
+          "type": "string"
+        },
+        "createBasket__limio_boolean": {
+          "id": "createBasket__limio_boolean",
+          "label": "Start a plan change (for a switch / upgrade page)",
+          "type": "boolean"
+        }
+      },
+      "default": [
+        {
+          "id": "frequency",
+          "label": "Change billing frequency",
+          "description": "Switch between monthly, quarterly, semi-annual and annual billing.",
+          "href": "/tomferry-change-plan",
+          "icon": "plan",
+          "hideIfOwned": "",
+          "createBasket__limio_boolean": true
+        },
+        {
+          "id": "payment",
+          "label": "Manage payments",
+          "description": "Update your card or bank account and see your invoices.",
+          "href": "/tomferry-billing",
+          "icon": "card",
+          "hideIfOwned": "",
+          "createBasket__limio_boolean": false
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel coaching",
+          "description": "End your plan at the close of the current term.",
+          "href": "/tomferry-cancel",
+          "icon": "cancel",
+          "hideIfOwned": "",
+          "createBasket__limio_boolean": false
+        }
+      ]
+    },
+    {
+      "id": "launchPriceNote",
+      "label": "Launch offer note on the plan card ({price}, {full}, {date}); empty = off",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "id": "chatSignedInIntro",
+      "label": "Chat: the first time the member opens the site chat, send an intro with their account email so a member agent can look them up (no need to ask)",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "chatSignedInMessage",
+      "label": "Chat: the intro sent for the member ({email} is replaced)",
+      "type": "string",
+      "default": "Hi, I'm signed in as {email}."
+    },
+    {
+      "id": "singleColumn",
+      "label": "One column layout (adds sdph--single for the page CSS)",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}
