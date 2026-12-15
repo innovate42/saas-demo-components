@@ -1,7 +1,7 @@
 {
   "name": "@limio/tf-cancel-reason",
-  "version": "1.0.1",
-  "description": "tf-cancel-reason - Tom Ferry cancel page: one free-text 'why are you cancelling' field. Saves the answer in sessionStorage (tf-cancel-reason) for a later Salesforce case.",
+  "version": "1.1.0",
+  "description": "tf-cancel-reason - Tom Ferry cancel page: one free-text 'why are you cancelling' field. On 'Yes, cancel' it creates a Salesforce Case via Web-to-Case (reason = Description).",
   "main": "./index.js",
   "sideEffects": [
     "*.css"
@@ -34,6 +34,42 @@
       "label": "Placeholder",
       "type": "string",
       "default": "What could we have done differently?"
+    },
+    {
+      "id": "webToCaseUrl",
+      "label": "Salesforce Web-to-Case URL",
+      "type": "string",
+      "default": "https://saasdemo3-dev-ed.develop.my.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8"
+    },
+    {
+      "id": "salesforceOrgId",
+      "label": "Salesforce org ID (15 chars)",
+      "type": "string",
+      "default": "00DQH000002gPQf"
+    },
+    {
+      "id": "confirmButtonText",
+      "label": "Confirm button text that sends the case",
+      "type": "string",
+      "default": "Yes, cancel"
+    },
+    {
+      "id": "caseSubject",
+      "label": "Case subject",
+      "type": "string",
+      "default": "Coaching cancellation"
+    },
+    {
+      "id": "caseOrigin",
+      "label": "Case origin",
+      "type": "string",
+      "default": "Web"
+    },
+    {
+      "id": "caseReason",
+      "label": "Case reason (optional picklist value)",
+      "type": "string",
+      "default": ""
     }
   ]
 }
