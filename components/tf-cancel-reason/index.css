@@ -1,0 +1,12 @@
+.tfcr { font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; color: #212121; background: #fff; border: 1px solid #E3E6EB;
+  border-top: 4px solid #F36F21; border-radius: 12px; padding: 28px; box-sizing: border-box; margin: 0 0 24px; }
+.tfcr .tfcr__heading { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-weight: 800; font-size: 30px;
+  line-height: 1.05; color: #141C29; margin: 0 0 8px; }
+.tfcr .tfcr__intro { font-size: 16px; color: #5B6372; margin: 0 0 20px; }
+.tfcr .tfcr__label { display: block; font-size: 15px; font-weight: 600; color: #141C29; margin: 0 0 8px; }
+.tfcr .tfcr__input { display: block; width: 100%; box-sizing: border-box; min-height: 150px; resize: vertical; padding: 12px 14px;
+  font: 400 16px/1.5 "Barlow", "Helvetica Neue", Arial, sans-serif; color: #141C29; background: #fff;
+  border: 1px solid #C9CDD4; border-radius: 6px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.tfcr .tfcr__input::placeholder { color: #8A919C; }
+.tfcr .tfcr__input:focus { border-color: #F36F21; box-shadow: 0 0 0 3px rgba(243, 111, 33, .18); }
+.tfcr .tfcr__count { margin-top: 6px; font-size: 12px; color: #8A919C; text-align: right; }
