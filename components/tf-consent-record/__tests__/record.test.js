@@ -48,6 +48,25 @@ describe("readConsentRecord", () => {
     })
   })
 
+  it("keeps the price heading apart from the details of a closed section outside the form", () => {
+    const form = renderCheckout()
+    form.querySelector('[data-testid="tf-charge-summary"]').remove()
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<details data-testid="tf-charge-summary"><summary><span>Auto-renewal Information</span><span>$374.50 every month</span></summary><style>.x{}</style><dl><dt>Due today</dt><dd>$374.50</dd></dl></details>'
+    )
+
+    const closed = readConsentRecord(form, options)
+    expect(closed.RenewalTermsSummary__c).toBe("Auto-renewal Information $374.50 every month. Due today $374.50")
+    expect(closed.acceptedTermsText.split("\n").slice(0, 2)).toEqual([
+      "SHOWN: Auto-renewal Information $374.50 every month",
+      "IN A SECTION THAT WAS CLOSED WHEN THE SHOPPER PAID: Due today $374.50"
+    ])
+
+    document.querySelector("details").open = true
+    expect(readConsentRecord(form, options).acceptedTermsText).toContain("IN A SECTION THAT WAS OPEN WHEN")
+  })
+
   it("does not claim consent when the box is not ticked or is missing", () => {
     const form = renderCheckout()
     const record = readConsentRecord(form, options)
