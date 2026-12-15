@@ -110,3 +110,10 @@
   .tfcp .tfcp__options { grid-column: 1; grid-row: auto; display: grid; grid-template-rows: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .tfcp .tfcp__card { grid-row: auto; display: block; }
 }
+
+/* 1.6: the current plan sizes itself from its own content, so it is identical on both tabs.
+   Only the option cards share rows (with each other). */
+.tfcp .tfcp__body { grid-template-rows: auto auto; align-items: start; }
+.tfcp .tfcp__current { grid-row: 2; grid-template-rows: repeat(6, auto); align-self: start; }
+.tfcp .tfcp__options { grid-row: 2; grid-template-rows: repeat(6, auto); align-self: start; }
+.tfcp .tfcp__empty { grid-row: 1 / span 6; }
