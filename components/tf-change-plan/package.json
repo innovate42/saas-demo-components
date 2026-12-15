@@ -1,0 +1,19 @@
+{
+  "name": "@limio/tf-change-plan",
+  "version": "1.0.0",
+  "description": "Tom Ferry change plan: upgrade/downgrade offers split by an 'Upgrade tier / Change billing frequency' toggle",
+  "main": "./index.js",
+  "peerDependencies": { "react": "*" },
+  "limioProps": [
+    { "id": "heading", "label": "Heading", "type": "string", "default": "Change your plan" },
+    { "id": "subheading", "label": "Subheading", "type": "string", "default": "Move up a tier, or change how often you're billed." },
+    { "id": "tierLabel", "label": "Tier tab label", "type": "string", "default": "Upgrade tier" },
+    { "id": "frequencyLabel", "label": "Frequency tab label", "type": "string", "default": "Change billing frequency" },
+    { "id": "currentLabel", "label": "Current plan label", "type": "string", "default": "Your current plan" },
+    { "id": "ctaLabel", "label": "Button label", "type": "string", "default": "Switch" },
+    { "id": "emptyTier", "label": "No tier options text", "type": "string", "default": "There are no other tiers available for your plan." },
+    { "id": "emptyFrequency", "label": "No frequency options text", "type": "string", "default": "There are no other billing frequencies for your plan." },
+    { "id": "checkoutUrl", "label": "Review page URL", "type": "string", "default": "/tomferry-update-details" },
+    { "id": "accountUrl", "label": "Account URL", "type": "string", "default": "/tomferry-account" }
+  ]
+}
