@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-portal-home",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Tom Ferry account home: plan card, add-ons and manage actions (port of stripe-demo portal-home, no CRN)",
   "main": "./index.js",
   "peerDependencies": {
@@ -71,7 +71,7 @@
     },
     {
       "id": "paymentTextByOfferType",
-      "label": "Replace the 'Next payment of\u2026' line for an offer type (matches the offer's offer_type__limio). {amount}, {date} and {plan} are filled in. Offer types not listed keep the default line. Use offer type \"free\" for free memberships.",
+      "label": "Replace the 'Next payment of…' line for an offer type (matches the offer's offer_type__limio). {amount}, {date} and {plan} are filled in. Offer types not listed keep the default line. Use offer type \"free\" for free memberships.",
       "type": "list",
       "fields": {
         "offerType": {

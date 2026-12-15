@@ -434,6 +434,10 @@ const SubscriptionBlock = ({ sub, actionLists, ownedTypes, headingText, showOffe
           {subReference && (
             <div className="sdph__sub-ref">Subscription ID: <code>{subReference}</code></div>
           )}
+          {/* Tom Ferry: the plan's benefits from the offer, under the subscription ID */}
+          {offerAttrs.offer_features__limio && (
+            <div className="sdph__sub-features" dangerouslySetInnerHTML={{ __html: sanitiseHTML(offerAttrs.offer_features__limio) }} />
+          )}
           {actionsInside && actions.length > 0 && (
             <div className="sdph__actions sdph__actions--inside" aria-label={headingText.replace("{plan}", planName)}>
               <div className="sdph__actions-grid">{actions.map(renderAction)}</div>
@@ -542,7 +546,11 @@ const TfPortalHome = () => {
   const actionLists = { standard: actionsStandard, donation: actionsDonation, free: actionsFree, other: actions }
   const multi = shown.length > 1
 
-  const firstName = attrs.given_name || attrs.firstName || (attrs.email?.split("@")[0]) || ""
+  // The first name given at checkout lives on the customer record; the login token
+  // usually only has an email, so its local part is the last resort
+  const claimFirstName = attrs.given_name || attrs.firstName || ""
+  const emailName = attrs.email?.split("@")[0] || ""
+  const firstName = claimFirstName
 
   // Anonymous Auth sessions carry no name or email claims: fall back to the customer record
   const [customerFirstName, setCustomerFirstName] = useState("")
@@ -555,7 +563,8 @@ const TfPortalHome = () => {
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (cancelled) return
-        setCustomerFirstName(json?.data?.firstName || "")
+        const c = json?.data || {}
+        setCustomerFirstName(c.firstName || c.first_name || c.data?.firstName || c.data?.first_name || c.billing_details?.first_name || "")
         setCustomerEmail(json?.data?.email || "")
       })
       .catch(() => {})
@@ -572,7 +581,7 @@ const TfPortalHome = () => {
         {loggedIn ? (
           <>
             <div className="sdph__eyebrow">{greetingPrefix}</div>
-            <h1 className="sdph__heading">{firstName || customerFirstName || "there"}.</h1>
+            <h1 className="sdph__heading">{firstName || customerFirstName || emailName || "there"}.</h1>
           </>
         ) : (
           <>

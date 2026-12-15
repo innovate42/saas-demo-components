@@ -561,3 +561,10 @@
 .sdph--tomferry .sdph__action-icon--cancel { background: rgba(20, 28, 41, 0.06); color: #141C29; }
 .sdph--tomferry .sdph__sub-ref code { background: #F4F5F7; color: #141C29; }
 .sdph--tomferry .sdph__plan-card-img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 6px; margin: 10px 0 12px; }
+
+/* Tom Ferry: plan benefits under the subscription ID */
+.sdph__sub-features { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e6e8ec; font-size: 15px; line-height: 1.5; color: #3f4757; }
+.sdph__sub-features p { margin: 0 0 6px; }
+.sdph__sub-features p:first-child, .sdph__sub-features strong { color: #141c29; font-weight: 600; }
+.sdph__sub-features ul { margin: 0; padding-left: 18px; }
+.sdph__sub-features li { margin: 0 0 4px; }
