@@ -1,11 +1,15 @@
 {
   "name": "@limio/tf-home",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TF-HOME - static replica of the tomferry.com homepage with a configurable Member Login link",
   "main": "./index.js",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "dependencies": {},
-  "peerDependencies": { "react": "*" },
+  "peerDependencies": {
+    "react": "*"
+  },
   "limioProps": [
     {
       "id": "loginUrl",
