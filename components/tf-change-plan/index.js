@@ -41,7 +41,16 @@ const PREVIEW = {
 const TfChangePlan = () => {
   const {
     heading, subheading, tierLabel, frequencyLabel, currentLabel, ctaLabel, emptyTier, emptyFrequency, checkoutUrl, accountUrl,
+    mode, tierOrder, downgradeHeading, downgradeSubheading, emptyDowngrade,
   } = useStaticProps()
+  // "downgrade" (prop or ?view=downgrade): only lower tiers, no toggle. Used from the cancel survey.
+  const downgrade = mode === "downgrade" || (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("view") === "downgrade")
+  const ranks = String(tierOrder || "Core,Elite,Team").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean)
+  const rankOf = (o) => {
+    const n = tierOf(o).toLowerCase()
+    const i = ranks.findIndex((t) => n === t || n.startsWith(t + " ") || n.startsWith(t))
+    return i < 0 ? 99 : i
+  }
   const { isInPageBuilder } = useLimioContext() || {}
   const { offers = [] } = useCampaign() || {}
   const { subscriptions = [] } = useSubscriptions() || {}
@@ -66,11 +75,18 @@ const TfChangePlan = () => {
       .map((r) => byPath.get(norm(r?.path)) || byId.get(r?.id))
       .filter((o) => o && !seen.has(o.id) && seen.add(o.id))
     const mine = tierOf(current).toLowerCase()
+    if (downgrade) {
+      // Lower tiers on the subscription's switch lists, else every lower-tier plan on the page
+      const lower = (xs) => xs.filter((o) => rankOf(o) < rankOf(current))
+      const listed = lower(list)
+      const fallback = lower(offers).filter((o) => !/event/i.test(o?.data?.name || o?.name || ""))
+      return { tierOptions: listed.length ? listed : fallback, freqOptions: [] }
+    }
     return {
       tierOptions: list.filter((o) => tierOf(o).toLowerCase() !== mine),
       freqOptions: list.filter((o) => tierOf(o).toLowerCase() === mine),
     }
-  }, [current, offers, isInPageBuilder])
+  }, [current, offers, isInPageBuilder, downgrade])
 
   const [tab, setTab] = useState("")
   useEffect(() => {
@@ -104,16 +120,16 @@ const TfChangePlan = () => {
   return (
     <section className="tfcp">
       <header className="tfcp__head">
-        <h1 className="tfcp__title">{heading}</h1>
-        {subheading ? <p className="tfcp__sub">{subheading}</p> : null}
-        <div className="tfcp__toggle" role="tablist">
+        <h1 className="tfcp__title">{downgrade ? downgradeHeading : heading}</h1>
+        {(downgrade ? downgradeSubheading : subheading) ? <p className="tfcp__sub">{downgrade ? downgradeSubheading : subheading}</p> : null}
+        {downgrade ? null : <div className="tfcp__toggle" role="tablist">
           {[["tier", tierLabel, tierOptions.length], ["frequency", frequencyLabel, freqOptions.length]].map(([id, label, n]) => (
             <button key={id} type="button" role="tab" aria-selected={active === id}
               className={`tfcp__tab${active === id ? " is-active" : ""}`} onClick={() => setTab(id)}>
               {label}{n ? <span className="tfcp__count">{n}</span> : null}
             </button>
           ))}
-        </div>
+        </div>}
       </header>
 
       <div className="tfcp__body">
@@ -149,7 +165,7 @@ const TfChangePlan = () => {
               })}
             </div>
           ) : (
-            <p className="tfcp__empty">{active === "tier" ? emptyTier : emptyFrequency}</p>
+            <p className="tfcp__empty">{downgrade ? emptyDowngrade : active === "tier" ? emptyTier : emptyFrequency}</p>
           )}
           {error ? <p className="tfcp__error" role="alert">{error}</p> : null}
         </div>
