@@ -1,0 +1,3 @@
+/* TF-HOME: the site's own CSS ships in data.js (CSS). This only keeps the snapshot inert. */
+.tf-home .tfs-html { min-height: 100%; }
+.tf-home a:not([href]), .tf-home button[disabled] { cursor: default; }
