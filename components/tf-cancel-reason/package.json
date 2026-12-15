@@ -1,7 +1,7 @@
 {
   "name": "@limio/tf-cancel-reason",
-  "version": "1.1.0",
-  "description": "tf-cancel-reason - Tom Ferry cancel page: one free-text 'why are you cancelling' field. On 'Yes, cancel' it creates a Salesforce Case via Web-to-Case (reason = Description).",
+  "version": "1.2.0",
+  "description": "tf-cancel-reason - Tom Ferry cancel request form. Submitting creates a Salesforce Case via Web-to-Case (reason = Description); nothing is cancelled in Limio.",
   "main": "./index.js",
   "sideEffects": [
     "*.css"
@@ -21,7 +21,7 @@
       "id": "intro",
       "label": "Intro",
       "type": "string",
-      "default": "Your answer goes straight to your coaching team."
+      "default": "Tell us why and your coaching team will be in touch to finish your cancellation."
     },
     {
       "id": "label",
@@ -48,16 +48,10 @@
       "default": "00DQH000002gPQf"
     },
     {
-      "id": "confirmButtonText",
-      "label": "Confirm button text that sends the case",
-      "type": "string",
-      "default": "Yes, cancel"
-    },
-    {
       "id": "caseSubject",
       "label": "Case subject",
       "type": "string",
-      "default": "Coaching cancellation"
+      "default": "Coaching cancellation request"
     },
     {
       "id": "caseOrigin",
@@ -70,6 +64,48 @@
       "label": "Case reason (optional picklist value)",
       "type": "string",
       "default": ""
+    },
+    {
+      "id": "submitLabel",
+      "label": "Submit button",
+      "type": "string",
+      "default": "Request cancellation"
+    },
+    {
+      "id": "keepLabel",
+      "label": "Keep button",
+      "type": "string",
+      "default": "Keep my coaching"
+    },
+    {
+      "id": "keepUrl",
+      "label": "Keep button URL",
+      "type": "string",
+      "default": "/tomferry-account"
+    },
+    {
+      "id": "successHeading",
+      "label": "Success heading",
+      "type": "string",
+      "default": "We've got your request"
+    },
+    {
+      "id": "successMessage",
+      "label": "Success message",
+      "type": "string",
+      "default": "Your coaching team will be in touch within one business day to finish your cancellation. Your coaching carries on as normal until then."
+    },
+    {
+      "id": "backLabel",
+      "label": "Success button",
+      "type": "string",
+      "default": "Back to my account"
+    },
+    {
+      "id": "backUrl",
+      "label": "Success button URL",
+      "type": "string",
+      "default": "/tomferry-account"
     }
   ]
 }

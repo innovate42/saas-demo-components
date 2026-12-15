@@ -10,3 +10,19 @@
 .tfcr .tfcr__input::placeholder { color: #8A919C; }
 .tfcr .tfcr__input:focus { border-color: #F36F21; box-shadow: 0 0 0 3px rgba(243, 111, 33, .18); }
 .tfcr .tfcr__count { margin-top: 6px; font-size: 12px; color: #8A919C; text-align: right; }
+
+/* 1.2: own submit, no Limio cancellation */
+.tfcr .tfcr__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.tfcr .tfcr__btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  padding: 13px 24px; border-radius: 6px; border: 2px solid #F36F21; cursor: pointer; text-decoration: none;
+  font: 700 18px/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; transition: background .15s ease, color .15s ease; }
+.tfcr .tfcr__btn--primary { background: #F36F21; color: #fff; }
+.tfcr .tfcr__btn--primary:hover:not(:disabled) { background: #d95c12; border-color: #d95c12; }
+.tfcr .tfcr__btn--primary:disabled { opacity: .5; cursor: default; }
+.tfcr .tfcr__btn--secondary { background: #fff; color: #141C29; border-color: #C9CDD4; }
+.tfcr .tfcr__btn--secondary:hover { border-color: #141C29; }
+.tfcr .tfcr__error { margin: 12px 0 0; padding: 10px 14px; border-radius: 6px; background: #fdecea; color: #a12a1c; font-size: 15px; }
+.tfcr--sent { text-align: center; padding: 40px 28px; }
+.tfcr .tfcr__tick { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: rgba(243, 111, 33, .12);
+  color: #F36F21; font: 700 28px/56px "Barlow", sans-serif; }
+.tfcr--sent .tfcr__intro { max-width: 480px; margin: 0 auto 24px; }
