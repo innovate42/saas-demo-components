@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-claim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tom Ferry: invisible guest-to-account subscription linking. On the order-complete page it remembers the new subscription number(s); on the signed-in account page it claims them (claimSubscriptionOwnership) and reloads.",
   "main": "./index.js",
   "dependencies": {},
