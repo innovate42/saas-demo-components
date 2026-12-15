@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-cancel-reason",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "tf-cancel-reason - Tom Ferry cancel page: one free-text 'why are you cancelling' field. Saves the answer in sessionStorage (tf-cancel-reason) for a later Salesforce case.",
   "main": "./index.js",
   "sideEffects": [
@@ -11,9 +11,29 @@
     "react": "*"
   },
   "limioProps": [
-    { "id": "heading", "label": "Heading", "type": "string", "default": "Help us do better" },
-    { "id": "intro", "label": "Intro", "type": "string", "default": "Your answer goes straight to your coaching team." },
-    { "id": "label", "label": "Field label", "type": "string", "default": "Tell us more about why you're cancelling" },
-    { "id": "placeholder", "label": "Placeholder", "type": "string", "default": "What could we have done differently?" }
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "string",
+      "default": "Help us do better"
+    },
+    {
+      "id": "intro",
+      "label": "Intro",
+      "type": "string",
+      "default": "Your answer goes straight to your coaching team."
+    },
+    {
+      "id": "label",
+      "label": "Field label",
+      "type": "string",
+      "default": "Tell us more about why you're cancelling"
+    },
+    {
+      "id": "placeholder",
+      "label": "Placeholder",
+      "type": "string",
+      "default": "What could we have done differently?"
+    }
   ]
 }
