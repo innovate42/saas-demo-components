@@ -1,23 +1,83 @@
 {
   "name": "@limio/tf-event-plans",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Tom Ferry event plan picker: one card per tier, featured option plus collapsible other payment options",
   "main": "./index.js",
   "peerDependencies": {
     "react": "*"
   },
   "limioProps": [
-    { "id": "brandTop", "label": "Brand line 1", "type": "string", "default": "Tom Ferry" },
-    { "id": "brandBottom", "label": "Brand line 2", "type": "string", "default": "Coaching" },
-    { "id": "navLabel", "label": "Top-right button label", "type": "string", "default": "Training" },
-    { "id": "navUrl", "label": "Top-right button URL", "type": "string", "default": "/tomferry-plans/" },
-    { "id": "tierOrder", "label": "Tier order (display names, comma separated)", "type": "string", "default": "Core,Elite,Team Growth" },
-    { "id": "detailsLabel", "label": "Plan details link label", "type": "string", "default": "View full plan details →" },
-    { "id": "detailsUrl", "label": "Plan details link URL", "type": "string", "default": "/tomferry-plans/" },
-    { "id": "otherOptionsLabel", "label": "Other options toggle ({tier} = tier name)", "type": "string", "default": "Other {tier} Payment Options" },
-    { "id": "ctaLabel", "label": "Button label ({tier} = tier name)", "type": "string", "default": "Continue with {tier}" },
-    { "id": "checkoutUrl", "label": "Checkout page URL", "type": "string", "default": "/tomferry-checkout" },
-    { "id": "accentColor__limio_color", "label": "Accent (offer text, button)", "type": "color", "default": "#F36F21" },
-    { "id": "linkColor__limio_color", "label": "Link and radio colour", "type": "color", "default": "#2563C9" }
+    {
+      "id": "brandTop",
+      "label": "Brand line 1",
+      "type": "string",
+      "default": "Tom Ferry"
+    },
+    {
+      "id": "brandBottom",
+      "label": "Brand line 2",
+      "type": "string",
+      "default": "Coaching"
+    },
+    {
+      "id": "navLabel",
+      "label": "Top-right button label",
+      "type": "string",
+      "default": "Training"
+    },
+    {
+      "id": "navUrl",
+      "label": "Top-right button URL",
+      "type": "string",
+      "default": "/tomferry-plans/"
+    },
+    {
+      "id": "tierOrder",
+      "label": "Tier order (display names, comma separated)",
+      "type": "string",
+      "default": "Core,Elite,Team Growth"
+    },
+    {
+      "id": "detailsLabel",
+      "label": "Plan details link label",
+      "type": "string",
+      "default": "View full plan details \u2192"
+    },
+    {
+      "id": "detailsUrl",
+      "label": "Plan details link URL",
+      "type": "string",
+      "default": "/tomferry-plans/"
+    },
+    {
+      "id": "otherOptionsLabel",
+      "label": "Other options toggle ({tier} = tier name)",
+      "type": "string",
+      "default": "Other {tier} Payment Options"
+    },
+    {
+      "id": "ctaLabel",
+      "label": "Button label ({tier} = tier name)",
+      "type": "string",
+      "default": "Continue with {tier}"
+    },
+    {
+      "id": "checkoutUrl",
+      "label": "Checkout page URL",
+      "type": "string",
+      "default": "/tomferry-checkout"
+    },
+    {
+      "id": "accentColor__limio_color",
+      "label": "Accent (offer text, button)",
+      "type": "color",
+      "default": "#F36F21"
+    },
+    {
+      "id": "linkColor__limio_color",
+      "label": "Link and radio colour",
+      "type": "color",
+      "default": "#2563C9"
+    }
   ]
 }

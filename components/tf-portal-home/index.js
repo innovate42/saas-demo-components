@@ -442,17 +442,18 @@ const SubscriptionBlock = ({ sub, actionLists, ownedTypes, headingText, showOffe
         </div>
         {!compact && (
         <div className="sdph__sub-right">
-          {image ? (
-            <img className="sdph__plan-image" src={image.url} alt={planName} />
-          ) : (
-          <div className="sdph__plan-card">
+          {/* Tom Ferry: the offer's badge image tops the plan card, the price stays underneath */}
+          <div className={`sdph__plan-card${image ? " sdph__plan-card--image" : ""}`}>
             <div className="sdph__plan-card-label">Current plan</div>
-            <div className="sdph__plan-card-value">{planName}</div>
+            {image ? (
+              <img className="sdph__plan-card-img" src={image.url} alt={planName} />
+            ) : (
+              <div className="sdph__plan-card-value">{planName}</div>
+            )}
             {launch ? (
               <LaunchPlanPrice launch={launch} offer={offer} currency={currency} note={launchNote} />
             ) : plainPrice}
           </div>
-          )}
         </div>
         )}
       </article>

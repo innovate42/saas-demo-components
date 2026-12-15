@@ -26,6 +26,10 @@ const termMonths = (offer) => {
 
 const fill = (template = "", tier = "") => template.replace(/\{tier\}/g, tier)
 
+// First image in the offer's attachments (Offer > Attachments), as the built-in offer cards use
+const offerImage = (offer) =>
+  (offer?.data?.attachments || offer?.attachments || []).find((x) => String(x?.type || "").startsWith("image") && x?.url)
+
 function Html({ html, className, style }) {
   if (!html) return null
   return <div className={className} style={style} dangerouslySetInnerHTML={{ __html: sanitiseHTML(html) }} />
@@ -87,15 +91,20 @@ function TierCard({ tier, props, onContinue, busy }) {
   const fa = featured?.data?.attributes || {}
   const selected = tier.offers.find((o) => (o.id || o.path) === selectedId) || featured
   const words = tier.name.toUpperCase().split(" ")
+  const image = tier.offers.map(offerImage).find(Boolean)
 
   return (
     <article className="tfep-card">
       <header className="tfep-card-head">
-        <div className={`tfep-tile${words.length > 1 ? " tfep-tile--stack" : ""}`}>
-          {words.map((w) => (
-            <span key={w}>{w}</span>
-          ))}
-        </div>
+        {image ? (
+          <img className="tfep-tile tfep-tile--image" src={image.url} alt={tier.name} />
+        ) : (
+          <div className={`tfep-tile${words.length > 1 ? " tfep-tile--stack" : ""}`}>
+            {words.map((w) => (
+              <span key={w}>{w}</span>
+            ))}
+          </div>
+        )}
         <div className="tfep-card-title">
           <h2>{tier.name}</h2>
           <Html html={fa.display_description__limio} className="tfep-card-sub" />

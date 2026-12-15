@@ -560,3 +560,4 @@
 .sdph--tomferry .sdph__action-icon { background: rgba(243, 111, 33, 0.1); color: #F36F21; }
 .sdph--tomferry .sdph__action-icon--cancel { background: rgba(20, 28, 41, 0.06); color: #141C29; }
 .sdph--tomferry .sdph__sub-ref code { background: #F4F5F7; color: #141C29; }
+.sdph--tomferry .sdph__plan-card-img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 6px; margin: 10px 0 12px; }
