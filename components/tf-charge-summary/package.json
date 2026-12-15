@@ -1,0 +1,24 @@
+{
+  "name": "@limio/tf-charge-summary",
+  "version": "1.0.0",
+  "description": "Custom subcomponent for the stock checkout form, placed above the order button. It states what the customer pays today, the price after any introductory period, and how often it renews, for the plan and each add-on. The amounts come from the offer's price steps (price__limio). Items that do not renew are left out.",
+  "main": "./index.tsx",
+  "isCustomSubcomponent": true,
+  "scripts": {
+    "build": "yarn component:webpack"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "*"
+  },
+  "limioProps": [
+    { "id": "fieldClassName", "label": "CSS class", "type": "string", "default": "" },
+    { "id": "todayLabel", "label": "Due today label", "type": "string", "default": "Due today" },
+    { "id": "thenLabel", "label": "Later charges label", "type": "string", "default": "Then" },
+    { "id": "nextLabel", "label": "Next charge date label", "type": "string", "default": "Next charge" },
+    { "id": "closing", "label": "Closing sentence", "type": "string", "default": "Prices exclude tax. You will continue to be charged until you cancel." }
+  ]
+}
