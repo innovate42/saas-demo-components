@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import { useCampaign, useBasket, sanitiseHTML, useLimioContext } from "@limio/sdk"
 import { getCurrentBasketId } from "@limio/shop/src/shop/checkout/basket"
 import { useStaticProps } from "./componentStaticProps"
+import qrcode from "qrcode-generator"
 import "./index.css"
 
 // Offers on the page are grouped into one card per tier (display_name__limio).
@@ -25,6 +26,32 @@ const termMonths = (offer) => {
 }
 
 const fill = (template = "", tier = "") => template.replace(/\{tier\}/g, tier)
+
+// Same link as the CTA: the checkout's ?purchase= starts a fresh basket with just this offer
+const purchaseUrl = (checkoutUrl, offer) => {
+  if (!offer?.path || !checkoutUrl) return ""
+  const base = checkoutUrl.replace(/\/$/, "")
+  const origin = typeof window !== "undefined" ? window.location.origin : ""
+  return `${/^https?:/.test(base) ? "" : origin}${base}/?purchase=${encodeURIComponent(offer.path)}`
+}
+
+// QR as an SVG path (error correction M, 4-module quiet zone) so it stays sharp at any size
+const QrCode = ({ value, label }) => {
+  if (!value) return null
+  const qr = qrcode(0, "M")
+  qr.addData(value)
+  qr.make()
+  const n = qr.getModuleCount()
+  const q = 4
+  let d = ""
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`
+  return (
+    <svg className="tfep-qr-svg" viewBox={`0 0 ${n + q * 2} ${n + q * 2}`} role="img" aria-label={label} shapeRendering="crispEdges">
+      <rect width="100%" height="100%" fill="#fff" />
+      <path d={d} fill="#141C29" />
+    </svg>
+  )
+}
 
 // First image in the offer's attachments (Offer > Attachments), as the built-in offer cards use
 const offerImage = (offer) =>
@@ -82,7 +109,7 @@ function OptionRow({ offer, featured, selected, onSelect, accent, link }) {
 }
 
 function TierCard({ tier, props, onContinue, busy }) {
-  const { detailsLabel, detailsUrl, otherOptionsLabel, ctaLabel } = props
+  const { detailsLabel, detailsUrl, otherOptionsLabel, ctaLabel, checkoutUrl, showQr, qrLabel, qrHint } = props
   const accent = props.accentColor__limio_color || "#F36F21"
   const link = props.linkColor__limio_color || "#2563C9"
   const [featured, ...others] = tier.offers
@@ -91,6 +118,8 @@ function TierCard({ tier, props, onContinue, busy }) {
   const fa = featured?.data?.attributes || {}
   const selected = tier.offers.find((o) => (o.id || o.path) === selectedId) || featured
   const words = tier.name.toUpperCase().split(" ")
+  // The QR follows the selected option, so scanning buys exactly what the button would
+  const qrHref = purchaseUrl(checkoutUrl, selected)
   const image = tier.offers.map(offerImage).find(Boolean)
 
   return (
@@ -162,6 +191,16 @@ function TierCard({ tier, props, onContinue, busy }) {
       >
         {busy ? "One moment…" : fill(ctaLabel, tier.name)}
       </button>
+
+      {showQr && qrHref ? (
+        <div className="tfep-qr">
+          <QrCode value={qrHref} label={`${fill(qrLabel, tier.name)}: ${tier.name}`} />
+          <div className="tfep-qr-text">
+            <strong>{fill(qrLabel, tier.name)}</strong>
+            <span>{fill(qrHint, tier.name)}</span>
+          </div>
+        </div>
+      ) : null}
     </article>
   )
 }

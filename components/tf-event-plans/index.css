@@ -92,3 +92,9 @@
 .tfep-cta:hover { filter: brightness(0.92); }
 .tfep-cta:disabled { opacity: 0.7; cursor: wait; }
 .tfep-empty { color: #fff; text-align: center; }
+
+/* QR code: same purchase link as the CTA, for the option selected above */
+.tfep-qr { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 14px; border: 1px dashed #d6dae1; border-radius: 10px; background: #fafbfc; }
+.tfep-qr-svg { flex: 0 0 auto; width: 112px; height: 112px; display: block; border-radius: 6px; }
+.tfep-qr-text { display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.4; color: #5b6372; }
+.tfep-qr-text strong { font-size: 15px; color: #141c29; }

@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-event-plans",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Tom Ferry event plan picker: one card per tier, featured option plus collapsible other payment options",
   "main": "./index.js",
   "peerDependencies": {
@@ -78,6 +78,27 @@
       "label": "Link and radio colour",
       "type": "color",
       "default": "#2563C9"
+    },
+    {
+      "id": "showQr",
+      "label": "Show QR code",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "qrLabel",
+      "label": "QR label",
+      "type": "string",
+      "default": "Scan to join on your phone"
+    },
+    {
+      "id": "qrHint",
+      "label": "QR hint",
+      "type": "string",
+      "default": "Opens checkout for the {tier} option you've selected."
     }
-  ]
+  ],
+  "dependencies": {
+    "qrcode-generator": "^1.4.4"
+  }
 }
