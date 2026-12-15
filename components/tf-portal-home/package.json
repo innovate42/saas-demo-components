@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-portal-home",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tom Ferry account home: plan card, add-ons and manage actions (port of stripe-demo portal-home, no CRN)",
   "main": "./index.js",
   "peerDependencies": {
