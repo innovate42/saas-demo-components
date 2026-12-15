@@ -57,3 +57,30 @@
   .tfcp__current { position: static; }
   .tfcp__toggle { flex-direction: column; border-radius: 16px; }
 }
+
+/* 1.4: one grid for the current plan and the options. Every card is the same width and
+   shares six rows (label, image, price, billing line, button, features) via subgrid, so
+   images, prices and Switch buttons line up across cards. */
+.tfcp .tfcp__body { display: grid; grid-template-columns: repeat(auto-fit, 300px); justify-content: center; column-gap: 24px; row-gap: 0; align-items: stretch; }
+.tfcp .tfcp__options, .tfcp .tfcp__grid { display: contents; }
+.tfcp .tfcp__current, .tfcp .tfcp__card {
+  grid-row: span 6; display: grid; grid-template-rows: subgrid; row-gap: 0;
+  position: static; margin-bottom: 24px; padding: 24px; border-radius: 12px; box-sizing: border-box; min-width: 0; }
+.tfcp .tfcp__current { border-top: 4px solid transparent; box-shadow: 0 8px 24px rgba(20, 28, 41, .18); }
+.tfcp .tfcp__current-label, .tfcp .tfcp__card-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+.tfcp .tfcp__card-label { color: var(--tfcp-orange); }
+.tfcp .tfcp__slot { margin-bottom: 16px; }
+.tfcp .tfcp__current-img, .tfcp .tfcp__card-img { display: block; width: 100%; max-width: none; height: auto; border-radius: 8px; margin: 0; }
+.tfcp .tfcp__current-price, .tfcp .tfcp__current-price p, .tfcp .tfcp__card-price, .tfcp .tfcp__card-price p { font-size: 26px; margin: 0 0 6px; }
+.tfcp .tfcp__current-detail, .tfcp .tfcp__current-detail p { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.75); margin: 0 0 18px; }
+.tfcp .tfcp__card-detail, .tfcp .tfcp__card-detail p { margin: 0 0 18px; }
+.tfcp .tfcp__slot--cta { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: 0; }
+.tfcp .tfcp__back { margin: 0; }
+.tfcp .tfcp__current-features, .tfcp .tfcp__card-features { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tfcp-line); }
+.tfcp .tfcp__current-features { border-top-color: rgba(255,255,255,.18); }
+.tfcp .tfcp__empty { grid-column: span 2; align-self: start; }
+.tfcp .tfcp__error { grid-column: 1 / -1; }
+@media (max-width: 680px) {
+  .tfcp .tfcp__body { grid-template-columns: minmax(0, 340px); }
+  .tfcp .tfcp__empty { grid-column: auto; }
+}

@@ -31,7 +31,7 @@ const tierOf = (o) => String(attrs(o).display_name__limio || "").trim()
 const imageOf = (o) =>
   (o?.data?.attachments || o?.attachments || []).find((x) => String(x?.type || "").startsWith("image") && x?.url)
 const Html = ({ html, className }) =>
-  html ? <div className={className} dangerouslySetInnerHTML={{ __html: sanitiseHTML(html) }} /> : null
+  <div className={className} dangerouslySetInnerHTML={{ __html: html ? sanitiseHTML(html) : "" }} />
 
 // Signed-in pages on this tenant are built without their offers, so offer details are
 // loaded from public pages that carry them (the published page data, same origin).
@@ -161,10 +161,10 @@ const TfChangePlan = () => {
         <h1 className="tfcp__title">{downgrade ? downgradeHeading : heading}</h1>
         {(downgrade ? downgradeSubheading : subheading) ? <p className="tfcp__sub">{downgrade ? downgradeSubheading : subheading}</p> : null}
         {downgrade ? null : <div className="tfcp__toggle" role="tablist">
-          {[["tier", tierLabel, tierOptions.length], ["frequency", frequencyLabel, freqOptions.length]].map(([id, label, n]) => (
+          {[["tier", tierLabel], ["frequency", frequencyLabel]].map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={active === id}
               className={`tfcp__tab${active === id ? " is-active" : ""}`} onClick={() => setTab(id)}>
-              {label}{n ? <span className="tfcp__count">{n}</span> : null}
+              {label}
             </button>
           ))}
         </div>}
@@ -174,14 +174,17 @@ const TfChangePlan = () => {
         <aside className="tfcp__current">
           <div className="tfcp__current-label">{currentLabel}</div>
           {current ? (
-            <>
+            <div className="tfcp__slot">
               {currentImage ? <img className="tfcp__current-img" src={currentImage.url} alt={tierOf(current)} />
                 : <div className="tfcp__current-name">{tierOf(current)}</div>}
-              <Html className="tfcp__current-price" html={attrs(current).display_price__limio} />
-              <Html className="tfcp__current-features" html={attrs(current).offer_features__limio} />
-            </>
+            </div>
           ) : <p className="tfcp__muted">We couldn't find an active coaching plan.</p>}
-          {accountUrl ? <a className="tfcp__back" href={accountUrl}>← Back to my account</a> : null}
+          <Html className="tfcp__current-price" html={attrs(current).display_price__limio} />
+          <Html className="tfcp__current-detail" html={attrs(current).detailed_display_price__limio} />
+          <div className="tfcp__slot tfcp__slot--cta">
+            {accountUrl ? <a className="tfcp__back" href={accountUrl}>← Back to my account</a> : null}
+          </div>
+          <Html className="tfcp__current-features" html={attrs(current).offer_features__limio} />
         </aside>
 
         <div className="tfcp__options">
@@ -191,12 +194,17 @@ const TfChangePlan = () => {
                 const img = imageOf(o)
                 return (
                   <article key={o.id} className="tfcp__card">
-                    {img ? <img className="tfcp__card-img" src={img.url} alt={tierOf(o)} /> : <h3 className="tfcp__card-name">{tierOf(o)}</h3>}
+                    <div className="tfcp__card-label">{downgrade || active !== "tier" ? "Switch to" : "Upgrade to"}</div>
+                    <div className="tfcp__slot">
+                      {img ? <img className="tfcp__card-img" src={img.url} alt={tierOf(o)} /> : <h3 className="tfcp__card-name">{tierOf(o)}</h3>}
+                    </div>
                     <Html className="tfcp__card-price" html={attrs(o).display_price__limio} />
                     <Html className="tfcp__card-detail" html={attrs(o).detailed_display_price__limio} />
-                    <button type="button" className="tfcp__cta" disabled={!!busy} onClick={() => choose(o)}>
-                      {busy === o.id ? "One moment…" : ctaLabel}
-                    </button>
+                    <div className="tfcp__slot tfcp__slot--cta">
+                      <button type="button" className="tfcp__cta" disabled={!!busy} onClick={() => choose(o)}>
+                        {busy === o.id ? "One moment…" : ctaLabel}
+                      </button>
+                    </div>
                     <Html className="tfcp__card-features" html={attrs(o).offer_features__limio} />
                   </article>
                 )
