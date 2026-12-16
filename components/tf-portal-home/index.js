@@ -83,6 +83,19 @@ const offerValue = (sub) => {
   return Number(price?.value) || 0
 }
 
+// Tom Ferry: a cancellation request sent from tf-cancel-reason (saved in this browser).
+// Shown on the matching active subscription for 30 days; gone once the subscription is cancelled.
+const readCancelRequest = (ids) => {
+  try {
+    const r = JSON.parse(localStorage.getItem("tf-cancel-request") || "null")
+    if (!r || !r.at || Date.now() - new Date(r.at).getTime() > 30 * 864e5) return null
+    if (r.subId && !ids.filter(Boolean).includes(r.subId)) return null
+    return r
+  } catch (e) {
+    return null
+  }
+}
+
 const isActiveLike = (sub) => !String(sub?.status || "active").toLowerCase().includes("cancel")
 
 // First image attached to the offer (Offer > Attachments), same as the offer cards use
@@ -313,7 +326,7 @@ const LaunchPlanPrice = ({ launch, offer, currency, note }) => {
   )
 }
 
-const SubscriptionBlock = ({ sub, actionLists, ownedTypes, headingText, showOfferImage, autoRenew, paymentTextByOfferType, addOns, launchNote, actionsInside, compactTypes }) => {
+const SubscriptionBlock = ({ cancelRequestHeading, cancelRequestText, sub, actionLists, ownedTypes, headingText, showOfferImage, autoRenew, paymentTextByOfferType, addOns, launchNote, actionsInside, compactTypes }) => {
   const subId = sub?.id
   const subReference = sub?.reference || sub?.name
 
@@ -337,6 +350,10 @@ const SubscriptionBlock = ({ sub, actionLists, ownedTypes, headingText, showOffe
 
   // Next payment — from the next active schedule.
   const subStatus = statusLabel(sub?.status)
+  const [cancelRequest, setCancelRequest] = useState(null)
+  useEffect(() => {
+    setCancelRequest(isActiveLike(sub) ? readCancelRequest([sub?.id, sub?.name, subId, subReference]) : null)
+  }, [sub?.id, sub?.status])
   const nextSchedule = getNextSchedule(sub)
   const nextPaymentDate = nextSchedule?.data?.date
   const nextPaymentAmount = nextSchedule?.data?.amount
@@ -398,6 +415,15 @@ const SubscriptionBlock = ({ sub, actionLists, ownedTypes, headingText, showOffe
 
   return (
     <div className={`sdph__sub-group${compact ? " sdph__sub-group--compact" : ""}`} data-sub-id={subId} data-offer-type={offerType || undefined}>
+      {cancelRequest && (
+        <div className="sdph__cancel-req" role="status">
+          <span className="sdph__cancel-req-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>{cancelRequestHeading}</strong>
+            {cancelRequestText ? <p>{cancelRequestText.replace("{date}", formatDate(cancelRequest.at))}</p> : null}
+          </div>
+        </div>
+      )}
       <article className={`sdph__sub${compact ? " sdph__sub--compact" : ""}`}>
         <div className="sdph__sub-left">
           <div className="sdph__sub-status">
@@ -515,6 +541,8 @@ const TfPortalHome = () => {
     autoRenewOffUrl = "",
     autoRenewOffLabel = "Turn off auto-renew",
     manageHeading = "Manage your subscription",
+    cancelRequestHeading = "Your cancellation request has been submitted",
+    cancelRequestText = "We received it on {date}. Your coaching team will be in touch within one business day to finish your cancellation. Your coaching carries on as normal until then.",
     manageHeadingMulti = "Manage {plan}",
     dateLocale = "en-US",
     launchPriceNote = "",
@@ -596,6 +624,8 @@ const TfPortalHome = () => {
 
       {loggedIn && shown.map((sub, i) => (
         <SubscriptionBlock
+          cancelRequestHeading={cancelRequestHeading}
+          cancelRequestText={cancelRequestText}
           key={sub?.id || i}
           sub={sub}
           actionLists={actionLists}

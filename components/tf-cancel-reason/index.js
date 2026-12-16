@@ -74,6 +74,8 @@ const TfCancelReason = () => {
     try {
       // Web-to-Case sends no CORS headers, so the response is opaque: reaching it is success
       await fetch(webToCaseUrl, { method: "POST", mode: "no-cors", keepalive: true, body })
+      // Remembered in this browser so the account page (tf-portal-home) can show "request submitted"
+      try { localStorage.setItem("tf-cancel-request", JSON.stringify({ subId, at: new Date().toISOString() })) } catch (e2) {}
       save("")
       setState("sent")
     } catch (err) {

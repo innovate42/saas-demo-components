@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-cancel-reason",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "tf-cancel-reason - Tom Ferry cancel request form. Submitting creates a Salesforce Case via Web-to-Case (reason = Description); nothing is cancelled in Limio.",
   "main": "./index.js",
   "sideEffects": [
