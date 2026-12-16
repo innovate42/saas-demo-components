@@ -25,8 +25,9 @@ const termMonths = (offer) => {
   return n
 }
 
-// Sales rep attribution: a rep link (?rep=Paul%20Ferry, or utm_medium=rep&utm_content=Paul%20Ferry)
-// is remembered on this device for 12 hours and passed to the checkout, which records it on the order.
+// Sales rep attribution: the rep (from ?rep=Paul%20Ferry, utm_medium=rep&utm_content=..., or the
+// page's "Sales rep" setting) is added to the checkout link and handed to the checkout, which
+// records it on the order.
 const RepKey = "tf-sales-rep"
 const repFromUrl = () => {
   if (typeof window === "undefined") return ""
@@ -35,18 +36,16 @@ const repFromUrl = () => {
   if ((q.get("utm_medium") || "").toLowerCase() === "rep") return (q.get("utm_content") || "").trim()
   return ""
 }
-// pageRep: the page's own "Sales rep" setting (a landing page per rep). A rep link still wins.
+// The rep always comes from the page the customer is on: a rep link (?rep=) or the page's own
+// "Sales rep" setting. Each event page overwrites what the checkout will read, and a page with
+// no rep clears it, so an earlier rep page never carries over.
 const salesRep = (pageRep = "") => {
+  const rep = repFromUrl() || String(pageRep || "").trim()
   try {
-    const fromUrl = repFromUrl() || String(pageRep || "").trim()
-    if (fromUrl) {
-      window.localStorage.setItem(RepKey, JSON.stringify({ name: fromUrl, at: Date.now() }))
-      return fromUrl
-    }
-    const saved = JSON.parse(window.localStorage.getItem(RepKey) || "null")
-    if (saved && saved.name && Date.now() - saved.at < 12 * 36e5) return saved.name
+    if (rep) window.localStorage.setItem(RepKey, JSON.stringify({ name: rep, at: Date.now() }))
+    else window.localStorage.removeItem(RepKey)
   } catch (e) {}
-  return ""
+  return rep
 }
 const withRep = (url, rep) => (url && rep ? `${url}${url.includes("?") ? "&" : "?"}rep=${encodeURIComponent(rep)}` : url)
 
