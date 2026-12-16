@@ -35,9 +35,10 @@ const repFromUrl = () => {
   if ((q.get("utm_medium") || "").toLowerCase() === "rep") return (q.get("utm_content") || "").trim()
   return ""
 }
-const salesRep = () => {
+// pageRep: the page's own "Sales rep" setting (a landing page per rep). A rep link still wins.
+const salesRep = (pageRep = "") => {
   try {
-    const fromUrl = repFromUrl()
+    const fromUrl = repFromUrl() || String(pageRep || "").trim()
     if (fromUrl) {
       window.localStorage.setItem(RepKey, JSON.stringify({ name: fromUrl, at: Date.now() }))
       return fromUrl
@@ -52,11 +53,11 @@ const withRep = (url, rep) => (url && rep ? `${url}${url.includes("?") ? "&" : "
 const fill = (template = "", tier = "") => template.replace(/\{tier\}/g, tier)
 
 // Same link as the CTA: the checkout's ?purchase= starts a fresh basket with just this offer
-const purchaseUrl = (checkoutUrl, offer) => {
+const purchaseUrl = (checkoutUrl, offer, pageRep) => {
   if (!offer?.path || !checkoutUrl) return ""
   const base = checkoutUrl.replace(/\/$/, "")
   const origin = typeof window !== "undefined" ? window.location.origin : ""
-  return withRep(`${/^https?:/.test(base) ? "" : origin}${base}/?purchase=${encodeURIComponent(offer.path)}`, salesRep())
+  return withRep(`${/^https?:/.test(base) ? "" : origin}${base}/?purchase=${encodeURIComponent(offer.path)}`, salesRep(pageRep))
 }
 
 // QR as an SVG path (error correction M, 4-module quiet zone) so it stays sharp at any size
@@ -143,7 +144,7 @@ function TierCard({ tier, props, onContinue, busy }) {
   const selected = tier.offers.find((o) => (o.id || o.path) === selectedId) || featured
   const words = tier.name.toUpperCase().split(" ")
   // The QR follows the selected option, so scanning buys exactly what the button would
-  const qrHref = purchaseUrl(checkoutUrl, selected)
+  const qrHref = purchaseUrl(checkoutUrl, selected, props.salesRep)
   const image = tier.offers.map(offerImage).find(Boolean)
 
   return (
@@ -231,14 +232,14 @@ function TierCard({ tier, props, onContinue, busy }) {
 
 export default function TfEventPlans() {
   const props = useStaticProps()
-  const { brandTop, brandBottom, navLabel, navUrl, tierOrder, checkoutUrl } = props
+  const { brandTop, brandBottom, navLabel, navUrl, tierOrder, checkoutUrl, salesRep: salesRepProp } = props
   const { isInPageBuilder } = useLimioContext() || {}
   const { offers = [] } = useCampaign() || {}
   const { initiateCheckout, addOfferToBasket, navigateToCheckout, pageOptions } = useBasket() || {}
   const [busy, setBusy] = useState(null)
   const tiers = groupByTier(offers, tierOrder)
   // Remember a rep link as soon as the page opens.
-  React.useEffect(() => { salesRep() }, [])
+  React.useEffect(() => { if (!isInPageBuilder) salesRep(salesRepProp) }, [salesRepProp, isInPageBuilder])
 
   async function onContinue(offer) {
     if (!offer || isInPageBuilder) return
@@ -247,7 +248,7 @@ export default function TfEventPlans() {
       // A fresh basket per click: the checkout's ?purchase= link starts a new basket with just this offer.
       if (offer.path && checkoutUrl) {
         const base = checkoutUrl.replace(/\/$/, "")
-        window.location.href = withRep(`${base}/?purchase=${encodeURIComponent(offer.path)}`, salesRep())
+        window.location.href = withRep(`${base}/?purchase=${encodeURIComponent(offer.path)}`, salesRep(salesRepProp))
         return
       }
       if (!getCurrentBasketId()) {
