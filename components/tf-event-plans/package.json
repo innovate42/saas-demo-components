@@ -1,6 +1,6 @@
 {
   "name": "@limio/tf-event-plans",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Tom Ferry event plan picker: one card per tier, featured option plus collapsible other payment options",
   "main": "./index.js",
   "peerDependencies": {

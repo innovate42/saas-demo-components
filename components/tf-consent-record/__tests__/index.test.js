@@ -52,3 +52,48 @@ describe("TfConsentRecord", () => {
     expect(container.querySelector('[data-testid="tf-consent-record"]').hidden).toBe(true)
   })
 })
+
+describe("sales rep", () => {
+  beforeEach(() => window.localStorage.clear())
+
+  const submitAt = (url) => {
+    window.history.pushState({}, "", url)
+    const submitted = jest.fn()
+    const container = document.createElement("div")
+    document.body.append(container)
+    const onSubmit = (event) => {
+      event.preventDefault()
+      submitted(Object.fromEntries(new FormData(event.currentTarget)))
+    }
+    React.act(() => {
+      createRoot(container).render(
+        <form name="checkout-form" onSubmit={onSubmit}>
+          <TfConsentRecord />
+        </form>
+      )
+    })
+    React.act(() => {
+      container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
+    })
+    return submitted.mock.calls[0][0]["customFields.salesRep"]
+  }
+
+  it("records the rep from a rep link on the checkout", () => {
+    expect(submitAt("/tomferry-checkout/?purchase=x&rep=Paul%20Ferry")).toBe("Paul Ferry")
+  })
+
+  it("records a UTM rep link", () => {
+    expect(submitAt("/tomferry-checkout/?utm_medium=rep&utm_content=Paul%20Ferry")).toBe("Paul Ferry")
+  })
+
+  it("uses the rep remembered from the event page when the URL has none", () => {
+    window.localStorage.setItem("tf-sales-rep", JSON.stringify({ name: "Paul Ferry", at: Date.now() }))
+    expect(submitAt("/tomferry-checkout/?basket=abc")).toBe("Paul Ferry")
+  })
+
+  it("leaves it empty without a rep link, or after 12 hours", () => {
+    expect(submitAt("/tomferry-checkout/?basket=abc")).toBe("")
+    window.localStorage.setItem("tf-sales-rep", JSON.stringify({ name: "Paul Ferry", at: Date.now() - 13 * 36e5 }))
+    expect(submitAt("/tomferry-checkout/?basket=abc")).toBe("")
+  })
+})

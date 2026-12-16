@@ -25,6 +25,30 @@ const termMonths = (offer) => {
   return n
 }
 
+// Sales rep attribution: a rep link (?rep=Paul%20Ferry, or utm_medium=rep&utm_content=Paul%20Ferry)
+// is remembered on this device for 12 hours and passed to the checkout, which records it on the order.
+const RepKey = "tf-sales-rep"
+const repFromUrl = () => {
+  if (typeof window === "undefined") return ""
+  const q = new URLSearchParams(window.location.search)
+  if (q.get("rep")) return q.get("rep").trim()
+  if ((q.get("utm_medium") || "").toLowerCase() === "rep") return (q.get("utm_content") || "").trim()
+  return ""
+}
+const salesRep = () => {
+  try {
+    const fromUrl = repFromUrl()
+    if (fromUrl) {
+      window.localStorage.setItem(RepKey, JSON.stringify({ name: fromUrl, at: Date.now() }))
+      return fromUrl
+    }
+    const saved = JSON.parse(window.localStorage.getItem(RepKey) || "null")
+    if (saved && saved.name && Date.now() - saved.at < 12 * 36e5) return saved.name
+  } catch (e) {}
+  return ""
+}
+const withRep = (url, rep) => (url && rep ? `${url}${url.includes("?") ? "&" : "?"}rep=${encodeURIComponent(rep)}` : url)
+
 const fill = (template = "", tier = "") => template.replace(/\{tier\}/g, tier)
 
 // Same link as the CTA: the checkout's ?purchase= starts a fresh basket with just this offer
@@ -32,7 +56,7 @@ const purchaseUrl = (checkoutUrl, offer) => {
   if (!offer?.path || !checkoutUrl) return ""
   const base = checkoutUrl.replace(/\/$/, "")
   const origin = typeof window !== "undefined" ? window.location.origin : ""
-  return `${/^https?:/.test(base) ? "" : origin}${base}/?purchase=${encodeURIComponent(offer.path)}`
+  return withRep(`${/^https?:/.test(base) ? "" : origin}${base}/?purchase=${encodeURIComponent(offer.path)}`, salesRep())
 }
 
 // QR as an SVG path (error correction M, 4-module quiet zone) so it stays sharp at any size
@@ -213,6 +237,8 @@ export default function TfEventPlans() {
   const { initiateCheckout, addOfferToBasket, navigateToCheckout, pageOptions } = useBasket() || {}
   const [busy, setBusy] = useState(null)
   const tiers = groupByTier(offers, tierOrder)
+  // Remember a rep link as soon as the page opens.
+  React.useEffect(() => { salesRep() }, [])
 
   async function onContinue(offer) {
     if (!offer || isInPageBuilder) return
@@ -221,7 +247,7 @@ export default function TfEventPlans() {
       // A fresh basket per click: the checkout's ?purchase= link starts a new basket with just this offer.
       if (offer.path && checkoutUrl) {
         const base = checkoutUrl.replace(/\/$/, "")
-        window.location.href = `${base}/?purchase=${encodeURIComponent(offer.path)}`
+        window.location.href = withRep(`${base}/?purchase=${encodeURIComponent(offer.path)}`, salesRep())
         return
       }
       if (!getCurrentBasketId()) {
