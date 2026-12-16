@@ -84,12 +84,13 @@ const offerValue = (sub) => {
 }
 
 // Tom Ferry: a cancellation request sent from tf-cancel-reason (saved in this browser).
-// Shown on the matching active subscription for 30 days; gone once the subscription is cancelled.
+// Shown on active subscriptions for 30 days; gone once the subscription is cancelled.
 const readCancelRequest = (ids) => {
   try {
     const r = JSON.parse(localStorage.getItem("tf-cancel-request") || "null")
     if (!r || !r.at || Date.now() - new Date(r.at).getTime() > 30 * 864e5) return null
-    if (r.subId && !ids.filter(Boolean).includes(r.subId)) return null
+    // Not matched on subscription id: the cancel journey can pass a different id (or none),
+    // and the demo account has one active plan. Shown on every active plan instead.
     return r
   } catch (e) {
     return null
