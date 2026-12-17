@@ -154,11 +154,15 @@ function A8SeatQuantity() {
         setError("")
         const subOfferId = order?.forSubscriptionOffer?.offerId || subOffer?.id
         const attempts = [
+            // offer must be the CATALOG offer (id + version): /api/order rejects a line whose offer is
+            // the subscription_offer record, even though the basket accepts it.
+            catalogOffer?.id && catalogOffer?.version
+                ? { label: "update subscription_offer (catalog offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: catalogOffer, quantity: n } }
+                : null,
             { label: "update subscription_offer (sub offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: subOffer, quantity: n } },
-            { label: "update subscription_offer (catalog offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: catalogOffer, quantity: n } },
             { label: "add same offer", item: { orderItemActionType: "add", offer: catalogOffer, type: catalogOffer?.record_type || "offer", quantity: n } },
         ]
-        for (const a of attempts) {
+        for (const a of attempts.filter(Boolean)) {
             try {
                 await selectOfferForSubscriptionUpdate(a.item)
                 console.info("a8-seat-quantity: seat change accepted as", a.label)
@@ -185,7 +189,7 @@ function A8SeatQuantity() {
         const newQty = Number(line.quantity) || startQty
         const delta = newQty - startQty
         const t = order?.total || {}
-        const amount = t.orderTotal ?? t.amount ?? t.orderSubtotal
+        const amount = [t.orderTotal, t.amount, t.orderSubtotal, t.amountBeforeDiscount].map(Number).find((v) => v && !isNaN(v)) ?? 0
         return (
             <div className="a8sq-sum">
                 <div className="a8sq-sum__main">
