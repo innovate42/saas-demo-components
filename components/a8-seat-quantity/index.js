@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react"
-import { useBasket } from "@limio/sdk"
+import { useBasket, useSubscriptions } from "@limio/sdk"
 import { useCheckout } from "@limio/internal-checkout-sdk"
 import { useStaticProps } from "./componentStaticProps"
 import "./index.css"
@@ -23,7 +23,39 @@ const visibleItems = (orderItems = []) => [
     ...orderItems.filter((i) => i.orderItemActionType !== "remove" && i.type === "offer"),
 ]
 
-function SeatRow({ item, labels, startQuantity }) {
+const norm = (p = "") => decodeURIComponent(String(p)).replace(/\+/g, " ").trim().toLowerCase()
+
+// Active, non-discount subscription offer (same rule as tf-portal-home / tf-change-plan)
+const currentSubOffer = (sub, wantedId) => {
+    const offers = sub?.offers || []
+    const byId = wantedId && offers.find((o) => o?.id === wantedId)
+    if (byId) return byId
+    const now = Date.now()
+    return offers
+        .filter((o) => !o?.data?.end || new Date(o.data.end).getTime() >= now)
+        .filter((o) => !o?.data?.start || new Date(o.data.start).getTime() <= now)
+        .sort((a, b) => new Date(a?.data?.start) - new Date(b?.data?.start))
+        .find((o) => o?.data?.record_subtype !== "discount")
+}
+
+// Signed-in pages on this tenant are built without their offers, so load the full catalog
+// offer objects from a public page that carries them (as tf-change-plan does).
+const loadOffersFrom = async (route) => {
+    try {
+        const path = "/" + String(route || "").replace(/^\/+|\/+$/g, "") + "/"
+        const html = await (await fetch(path, { credentials: "same-origin" })).text()
+        const m = html.match(/\/__v\/[^"'\s]+?\/(?=static\/|page-data\/)/)
+        const res = await fetch((m ? m[0] : "/") + "page-data" + path + "page-data.json", { credentials: "same-origin" })
+        if (!res.ok) return []
+        const json = await res.json()
+        return json?.result?.pageContext?.offers || []
+    } catch (e) {
+        console.warn("a8-seat-quantity: could not load offers from", route, e)
+        return []
+    }
+}
+
+function SeatRow({ item, labels, startQuantity, onSetQuantity }) {
     const { updateItemQuantity, basketLoading } = useBasket() || {}
     const offer = item.offer || {}
     const attrs = offer.data?.attributes || {}
@@ -40,7 +72,9 @@ function SeatRow({ item, labels, startQuantity }) {
     const commit = (n) => {
         const next = Math.min(max, Math.max(min, Math.round(Number(n) || min)))
         setDraft(String(next))
-        if (next !== quantity && updateItemQuantity) updateItemQuantity(item.id, next)
+        if (next === quantity) return
+        if (onSetQuantity) onSetQuantity(next)
+        else if (updateItemQuantity) updateItemQuantity(item.id, next)
     }
     const onType = (v) => {
         setDraft(v.replace(/[^0-9]/g, ""))
@@ -93,19 +127,61 @@ function SeatRow({ item, labels, startQuantity }) {
 function A8SeatQuantity() {
     const labels = useStaticProps()
     const { useCheckoutSelector } = useCheckout()
-    const orderItems = useCheckoutSelector((state) => state?.order?.orderItems) || []
-    const items = visibleItems(orderItems)
+    const order = useCheckoutSelector((state) => state?.order) || {}
+    const items = visibleItems(order.orderItems || [])
+    const { selectOfferForSubscriptionUpdate, basketLoading } = useBasket() || {}
+    const { subscriptions = [] } = useSubscriptions?.() || {}
+    const [catalog, setCatalog] = useState([])
+    const [error, setError] = useState("")
 
-    // remember each line's seat count from when the page opened, to show the change
+    useEffect(() => { loadOffersFrom(labels.offersRoute || "/a8-landing").then(setCatalog) }, [labels.offersRoute])
+
+    // The plan as it is today, from the subscription this update basket is for. A fresh
+    // update basket has no lines (orderItems: []) until a change is added to it.
+    const sub = (subscriptions || []).find((s) => s?.id === order?.forSubscription?.id || s?.name === order?.forSubscription?.name)
+    const subOffer = currentSubOffer(sub, order?.forSubscriptionOffer?.offerId)
+    const currentOffer = subOffer?.data?.offer || sub?.data?.offer
+    const startQty = Number(subOffer?.data?.quantity ?? subOffer?.quantity ?? sub?.data?.quantity ?? 1) || 1
+    const catalogOffer = (catalog || []).find((o) => norm(o?.path) === norm(currentOffer?.path)) || currentOffer
+
+    // starting seats per plan, so the hint survives the swap from "current plan" to the new basket line
     const start = useRef({})
-    items.forEach((i) => { if (start.current[i.id] == null && i.quantity != null) start.current[i.id] = Number(i.quantity) })
+    if (currentOffer?.path && start.current[norm(currentOffer.path)] == null) start.current[norm(currentOffer.path)] = startQty
+    const startFor = (i) => start.current[norm(i?.offer?.path)] ?? (i?.quantity != null ? Number(i.quantity) : null)
 
-    if (!items.length) return <div className="a8sq a8sq--empty">{labels.emptyText}</div>
-    return (
-        <div className="a8sq">
-            {items.map((i) => <SeatRow key={i.id} item={i} labels={labels} startQuantity={start.current[i.id]} />)}
-        </div>
-    )
+    // First change: add the same plan at the new seat count. Limio pairs it with removing the
+    // current plan line, and from then on the basket line is edited directly.
+    const addSeats = async (n) => {
+        if (!selectOfferForSubscriptionUpdate || !catalogOffer) return
+        setError("")
+        try {
+            await selectOfferForSubscriptionUpdate({ orderItemActionType: "add", offer: catalogOffer, type: catalogOffer.record_type || "offer", quantity: n })
+        } catch (e) {
+            console.error("a8-seat-quantity: could not add the seat change", e)
+            setError("Sorry, we couldn't update your seats. Please try again.")
+        }
+    }
+
+    if (items.length) {
+        return (
+            <div className="a8sq">
+                {items.map((i) => <SeatRow key={i.id} item={i} labels={labels} startQuantity={startFor(i)} />)}
+                {error ? <div className="a8sq__error">{error}</div> : null}
+            </div>
+        )
+    }
+
+    if (currentOffer) {
+        const pending = { id: "current", quantity: startQty, offer: catalogOffer, orderLineItem: {} }
+        return (
+            <div className="a8sq">
+                <SeatRow item={pending} labels={labels} startQuantity={startQty} onSetQuantity={addSeats} />
+                {error ? <div className="a8sq__error">{error}</div> : null}
+            </div>
+        )
+    }
+
+    return <div className="a8sq a8sq--empty">{(subscriptions || []).length || order?.forSubscription ? labels.loadingText : labels.emptyText}</div>
 }
 
 export default A8SeatQuantity

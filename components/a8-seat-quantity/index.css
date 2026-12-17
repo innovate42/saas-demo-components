@@ -22,3 +22,4 @@
 .a8sq__hint.is-changed { color: var(--a8sq-purple); font-weight: 600; }
 .a8sq__total { font-size: 20px; line-height: 26px; font-weight: 800; color: var(--a8sq-ink); white-space: nowrap; }
 @media (max-width: 480px) { .a8sq__controls { flex-direction: column; align-items: flex-start; } }
+.a8sq__error { padding: 12px 14px; border-radius: 10px; background: #fdecee; color: #b4233a; font-size: 14px; }
