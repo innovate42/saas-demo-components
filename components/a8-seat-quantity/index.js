@@ -153,14 +153,16 @@ function A8SeatQuantity() {
         if (!selectOfferForSubscriptionUpdate || !currentOffer) return
         setError("")
         const subOfferId = order?.forSubscriptionOffer?.offerId || subOffer?.id
+        // page-data offers carry id + version but no record_type; order handling expects "offer"
+        const catOffer = catalogOffer ? { ...catalogOffer, record_type: catalogOffer.record_type || "offer" } : catalogOffer
         const attempts = [
             // offer must be the CATALOG offer (id + version): /api/order rejects a line whose offer is
             // the subscription_offer record, even though the basket accepts it.
-            catalogOffer?.id && catalogOffer?.version
-                ? { label: "update subscription_offer (catalog offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: catalogOffer, quantity: n } }
+            catOffer?.id && catOffer?.version
+                ? { label: "update subscription_offer (catalog offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: catOffer, quantity: n } }
                 : null,
             { label: "update subscription_offer (sub offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: subOffer, quantity: n } },
-            { label: "add same offer", item: { orderItemActionType: "add", offer: catalogOffer, type: catalogOffer?.record_type || "offer", quantity: n } },
+            { label: "add same offer", item: { orderItemActionType: "add", offer: catOffer, type: "offer", quantity: n } },
         ]
         for (const a of attempts.filter(Boolean)) {
             try {
