@@ -55,10 +55,10 @@ const loadOffersFrom = async (route) => {
     }
 }
 
-function SeatRow({ item, labels, startQuantity, onSetQuantity }) {
+function SeatRow({ item, labels, startQuantity, onSetQuantity, display = {} }) {
     const { updateItemQuantity, basketLoading } = useBasket() || {}
     const offer = item.offer || {}
-    const attrs = offer.data?.attributes || {}
+    const attrs = offer.data?.attributes || display.attributes || {}
     const opts = attrs.default_quantity_options__limio || {}
     const min = Number(opts.minimum_quantity) || 1
     const max = Number(opts.maximum_quantity) || 100
@@ -82,12 +82,8 @@ function SeatRow({ item, labels, startQuantity, onSetQuantity }) {
         timer.current = setTimeout(() => commit(v), 700)
     }
 
-    const name = stripHtml(attrs.cross_sell_display_name__limio) || offer.name || stripHtml(attrs.display_name__limio)
-    const description = stripHtml(attrs.checkout_description__limio || attrs.display_description__limio)
-    const li = item.orderLineItem || {}
-    const unit = li.unitPriceTotal ?? item.price?.unit_amount
-    const total = li.lineItemTotal ?? item.price?.amount
-    const currency = li.currency || item.price?.currency
+    const name = display.name || stripHtml(attrs.cross_sell_display_name__limio) || offer.name || stripHtml(attrs.display_name__limio)
+    const description = display.description || stripHtml(attrs.checkout_description__limio || attrs.display_description__limio)
     const changed = startQuantity != null && quantity !== startQuantity
     const delta = changed ? quantity - startQuantity : 0
 
@@ -96,7 +92,6 @@ function SeatRow({ item, labels, startQuantity, onSetQuantity }) {
             <div className="a8sq__info">
                 <div className="a8sq__name">{name}</div>
                 {description ? <div className="a8sq__desc">{description}</div> : null}
-                {unit != null ? <div className="a8sq__unit">{money(unit, currency)} {labels.perSeatLabel}</div> : null}
             </div>
             <div className="a8sq__controls">
                 <div className="a8sq__seats">
@@ -118,7 +113,6 @@ function SeatRow({ item, labels, startQuantity, onSetQuantity }) {
                         </span>
                     ) : null}
                 </div>
-                <div className="a8sq__total">{money(total, currency)}</div>
             </div>
         </div>
     )
@@ -126,6 +120,7 @@ function SeatRow({ item, labels, startQuantity, onSetQuantity }) {
 
 function A8SeatQuantity() {
     const labels = useStaticProps()
+    const summaryMode = labels.mode === "summary"
     const { useCheckoutSelector } = useCheckout()
     const order = useCheckoutSelector((state) => state?.order) || {}
     const items = visibleItems(order.orderItems || [])
@@ -175,20 +170,51 @@ function A8SeatQuantity() {
         setError("Sorry, we couldn't update your seats. Please try again.")
     }
 
+    const catAttrs = catalogOffer?.data?.attributes || currentOffer?.data?.attributes || {}
+    const display = {
+        attributes: catAttrs,
+        name: stripHtml(catAttrs.cross_sell_display_name__limio) || catalogOffer?.name || currentOffer?.name,
+        description: stripHtml(catAttrs.checkout_description__limio || catAttrs.display_description__limio),
+    }
+    // the subscription_offer "update" line is the existing plan: its starting seats are the subscription's
+    const startOf = (i) => (i?.type === "subscription_offer" ? startQty : startFor(i))
+
+    if (summaryMode) {
+        const line = items[0]
+        if (!line || !currentOffer) return null
+        const newQty = Number(line.quantity) || startQty
+        const delta = newQty - startQty
+        const t = order?.total || {}
+        const amount = t.orderTotal ?? t.amount ?? t.orderSubtotal
+        return (
+            <div className="a8sq-sum">
+                <div className="a8sq-sum__main">
+                    <div className="a8sq-sum__name">{display.name}</div>
+                    <div className="a8sq-sum__detail">
+                        {startQty} → {newQty} seats{delta ? ` (${delta > 0 ? "+" : "−"}${Math.abs(delta)})` : ""} · {labels.proratedLabel}
+                    </div>
+                </div>
+                <div className="a8sq-sum__amount">{money(amount, t.currency)}</div>
+            </div>
+        )
+    }
+
     if (items.length) {
         return (
             <div className="a8sq">
-                {items.map((i) => <SeatRow key={i.id} item={i} labels={labels} startQuantity={startFor(i)} />)}
+                {items.map((i) => <SeatRow key={i.id} item={i} labels={labels} startQuantity={startOf(i)} display={display} />)}
                 {error ? <div className="a8sq__error">{error}</div> : null}
             </div>
         )
     }
 
+    if (summaryMode) return null
+
     if (currentOffer) {
         const pending = { id: "current", quantity: startQty, offer: catalogOffer, orderLineItem: {} }
         return (
             <div className="a8sq">
-                <SeatRow item={pending} labels={labels} startQuantity={startQty} onSetQuantity={addSeats} />
+                <SeatRow item={pending} labels={labels} startQuantity={startQty} onSetQuantity={addSeats} display={display} />
                 {error ? <div className="a8sq__error">{error}</div> : null}
             </div>
         )
