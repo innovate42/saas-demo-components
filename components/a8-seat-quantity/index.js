@@ -151,15 +151,28 @@ function A8SeatQuantity() {
 
     // First change: add the same plan at the new seat count. Limio pairs it with removing the
     // current plan line, and from then on the basket line is edited directly.
+    // First change: put the seat change in the (empty) update basket. Limio's own update cart
+    // shows lines of type "subscription_offer" with action "update", so try that shape first,
+    // then the catalog offer, then "add the same plan". Later changes edit the line directly.
     const addSeats = async (n) => {
-        if (!selectOfferForSubscriptionUpdate || !catalogOffer) return
+        if (!selectOfferForSubscriptionUpdate || !currentOffer) return
         setError("")
-        try {
-            await selectOfferForSubscriptionUpdate({ orderItemActionType: "add", offer: catalogOffer, type: catalogOffer.record_type || "offer", quantity: n })
-        } catch (e) {
-            console.error("a8-seat-quantity: could not add the seat change", e)
-            setError("Sorry, we couldn't update your seats. Please try again.")
+        const subOfferId = order?.forSubscriptionOffer?.offerId || subOffer?.id
+        const attempts = [
+            { label: "update subscription_offer (sub offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: subOffer, quantity: n } },
+            { label: "update subscription_offer (catalog offer)", item: { id: subOfferId, type: "subscription_offer", orderItemActionType: "update", offer: catalogOffer, quantity: n } },
+            { label: "add same offer", item: { orderItemActionType: "add", offer: catalogOffer, type: catalogOffer?.record_type || "offer", quantity: n } },
+        ]
+        for (const a of attempts) {
+            try {
+                await selectOfferForSubscriptionUpdate(a.item)
+                console.info("a8-seat-quantity: seat change accepted as", a.label)
+                return
+            } catch (e) {
+                console.warn("a8-seat-quantity: refused as", a.label, e?.message || e)
+            }
         }
+        setError("Sorry, we couldn't update your seats. Please try again.")
     }
 
     if (items.length) {
