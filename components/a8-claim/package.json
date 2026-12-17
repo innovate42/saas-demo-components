@@ -1,6 +1,6 @@
 {
   "name": "@limio/a8-claim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Authentic8: invisible guest-to-account subscription linking (copy of tf-claim, kept separate so the demos can't affect each other). mode remember on the anonymous order-complete page saves the new subscription number(s) and adds ?claim= to the account link; mode claim on the signed-in /a8-billing page claims them (claimSubscriptionOwnership) and reloads.",
   "main": "./index.js",
   "dependencies": {},
