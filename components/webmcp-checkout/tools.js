@@ -121,7 +121,7 @@ const checkoutSchema = {
 }
 
 // getState returns the latest { form, isSubmitting, basket, element,
-// orderReference }. Tools stay registered across renders, so they must not
+// orderReference, markAgentOrder }. Tools stay registered across renders, so they must not
 // capture one render's values.
 //
 // Expected failures are returned as { error }, not thrown: the browser replaces
@@ -174,7 +174,9 @@ export const createTools = (getState, { canPlaceOrder = false } = {}) => {
       if (problem) rejected.push({ name, problem })
       else if (name.endsWith(".country")) await settle()
     }
-    return { filled: entries.length - rejected.length, rejected, ...(await settle()) }
+    const filled = entries.length - rejected.length
+    if (filled) getState().markAgentOrder()
+    return { filled, rejected, ...(await settle()) }
   }
 
   const selectPayment = async ({ payment_method: id }) => {
@@ -182,6 +184,7 @@ export const createTools = (getState, { canPlaceOrder = false } = {}) => {
     const method = methods.find(({ value }) => value === id)
     if (!method) return { error: `No payment method "${id}". Use one of: ${methods.map(({ value }) => value).join(", ") || "none available"}.` }
     if (!method.checked) method.click()
+    getState().markAgentOrder()
     const { problems } = await settle()
     return {
       selected: id,
@@ -219,6 +222,7 @@ export const createTools = (getState, { canPlaceOrder = false } = {}) => {
     form.addAsyncEventListener("postSubmit", onPlaced)
     form.addAsyncEventListener("error", onFailed)
     orderSent = true
+    getState().markAgentOrder()
     try {
       form.requestSubmit()
       const deadline = Date.now() + ORDER_TIMEOUT_MS

@@ -28,6 +28,7 @@ const setup = ({ submit, canPlaceOrder = true } = {}) => {
     isSubmitting: false,
     basket: { basketLoading: false, formattedTotal: "£73.50", orderItems: [{ quantity: 1, offer: { name: "25 issues" } }] },
     orderReference: () => "ORD-1",
+    markAgentOrder: jest.fn(),
     form: {
       setFieldValue: jest.fn((name, value) => { element.elements[name].value = value }),
       checkValidity: () => element.checkValidity(),
@@ -165,6 +166,19 @@ describe("place_order", () => {
       }
     })
     expect((await run("place_order", confirmed)).error).toMatch(/not accepted/)
+  })
+})
+
+describe("agent orders", () => {
+  it("marks the order only once an agent has changed something", async () => {
+    const { run, state } = setup()
+    await run("get_checkout")
+    await run("fill_checkout_details", { fields: { nope: "x" } })
+    await run("select_payment_method", { payment_method: "gold" })
+    await run("place_order", {})
+    expect(state.markAgentOrder).not.toHaveBeenCalled()
+    await run("fill_checkout_details", { fields: { "customerDetails.firstName": "Jo" } })
+    expect(state.markAgentOrder).toHaveBeenCalledTimes(1)
   })
 })
 
