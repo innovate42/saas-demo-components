@@ -5,13 +5,13 @@ import { setBasketAction } from "@limio/shop-redux/src/shop/redux"
 import { getCurrentBasketId } from "@limio/shop/src/shop/checkout/basket"
 import { getFrontendBasketStateRequest } from "@limio/shop/src/shop/helpers/postRequests.ts"
 import { useStaticProps } from "./componentStaticProps"
-import { createTools, registerTools } from "./tools"
+import { createTools, getModelContext, registerTools } from "./tools"
 
 const WebMcpTools = () => {
   const { offers } = useCampaign() || {}
   const basket = useBasket() || {}
   const { isInPageBuilder } = useLimioContext() || {}
-  const { enabled } = useStaticProps()
+  const { enabled, originTrialToken } = useStaticProps()
   const store = useStore()
 
   // Only checkout pages load the saved basket. Elsewhere the page knows its id
@@ -28,10 +28,10 @@ const WebMcpTools = () => {
 
   const active = enabled !== false && !isInPageBuilder
   useEffect(() => {
-    // Only browsers with WebMCP have document.modelContext.
-    if (!active || !document.modelContext?.registerTool) return undefined
-    return registerTools(document.modelContext, createTools(() => state.current))
-  }, [active])
+    const modelContext = active && getModelContext(originTrialToken)
+    if (!modelContext) return undefined
+    return registerTools(modelContext, createTools(() => state.current))
+  }, [active, originTrialToken])
 
   // Visitors see nothing. Page Builder needs something to click on.
   return isInPageBuilder ? <p>AI agent tools (WebMCP): not visible on the live page</p> : null

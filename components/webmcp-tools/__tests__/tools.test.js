@@ -6,7 +6,7 @@ jest.mock(
   { virtual: true }
 )
 
-import { createTools, describeBasket, describeOffer, registerTools, toText } from "../tools"
+import { createTools, describeBasket, describeOffer, getModelContext, registerTools, toText } from "../tools"
 
 const offer = (id, name) => ({
   id,
@@ -232,6 +232,28 @@ describe("go_to_checkout", () => {
   it("stays put with an empty basket", async () => {
     const { run } = setup()
     expect((await run("go_to_checkout")).error).toMatch(/basket is empty/)
+  })
+})
+
+describe("getModelContext", () => {
+  const tokens = () => [...document.head.querySelectorAll('meta[http-equiv="origin-trial"]')].map(({ content }) => content)
+  afterEach(() => {
+    delete document.modelContext
+    document.head.innerHTML = ""
+  })
+
+  it("adds the trial token once, and nothing without one", () => {
+    expect(getModelContext("")).toBeUndefined()
+    expect(tokens()).toEqual([])
+    getModelContext(" abc ")
+    getModelContext("abc")
+    expect(tokens()).toEqual(["abc"])
+  })
+
+  it("leaves a browser that already has WebMCP alone", () => {
+    document.modelContext = { registerTool: () => {} }
+    expect(getModelContext("abc")).toBe(document.modelContext)
+    expect(tokens()).toEqual([])
   })
 })
 

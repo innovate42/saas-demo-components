@@ -1,4 +1,4 @@
-import { createTools, registerTools } from "../tools"
+import { createTools, getModelContext, registerTools } from "../tools"
 
 const HTML = `<form name="checkout-form">
   <label for="fn">First name</label><input id="fn" name="customerDetails.firstName" required />
@@ -181,6 +181,28 @@ describe("agent orders", () => {
     expect(state.markAgentOrder).not.toHaveBeenCalled()
     await run("fill_checkout_details", { fields: { "customerDetails.firstName": "Jo" } })
     expect(state.markAgentOrder).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("getModelContext", () => {
+  const tokens = () => [...document.head.querySelectorAll('meta[http-equiv="origin-trial"]')].map(({ content }) => content)
+  afterEach(() => {
+    delete document.modelContext
+    document.head.innerHTML = ""
+  })
+
+  it("adds the trial token once, and nothing without one", () => {
+    expect(getModelContext("")).toBeUndefined()
+    expect(tokens()).toEqual([])
+    getModelContext(" abc ")
+    getModelContext("abc")
+    expect(tokens()).toEqual(["abc"])
+  })
+
+  it("leaves a browser that already has WebMCP alone", () => {
+    document.modelContext = { registerTool: () => {} }
+    expect(getModelContext("abc")).toBe(document.modelContext)
+    expect(tokens()).toEqual([])
   })
 })
 

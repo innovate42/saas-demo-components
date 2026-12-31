@@ -4,12 +4,12 @@ import { FormContext } from "@limio/form-context"
 import { useStore } from "@limio/shop"
 import { setOrderPathStateAction, updateTrackingAction } from "@limio/shop-redux/src/shop/redux"
 import packageData from "./package.json"
-import { createTools, registerTools } from "./tools"
+import { createTools, getModelContext, registerTools } from "./tools"
 
 const defaults = getPropsFromPackageJson(packageData)
 
 const WebMcpCheckout = (subcomponentProps) => {
-  const { enabled, allowPlaceOrder } = { ...defaults, ...useComponentProps(defaults), ...subcomponentProps }
+  const { enabled, allowPlaceOrder, originTrialToken } = { ...defaults, ...useComponentProps(defaults), ...subcomponentProps }
   const { isInPageBuilder } = useLimioContext() || {}
   const basket = useBasket() || {}
   const store = useStore()
@@ -49,10 +49,10 @@ const WebMcpCheckout = (subcomponentProps) => {
   const active = enabled !== false && !isInPageBuilder && Boolean(form)
   const canPlaceOrder = allowPlaceOrder === true
   useEffect(() => {
-    // Only browsers with WebMCP have document.modelContext.
-    if (!active || !document.modelContext?.registerTool) return undefined
-    return registerTools(document.modelContext, createTools(() => state.current, { canPlaceOrder }))
-  }, [active, canPlaceOrder])
+    const modelContext = active && getModelContext(originTrialToken)
+    if (!modelContext) return undefined
+    return registerTools(modelContext, createTools(() => state.current, { canPlaceOrder }))
+  }, [active, canPlaceOrder, originTrialToken])
 
   // Visitors see nothing. Page Builder needs something to click on.
   return isInPageBuilder ? <p>AI agent checkout tools (WebMCP): not visible on the live page</p> : <span ref={marker} hidden />

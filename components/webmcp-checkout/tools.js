@@ -325,6 +325,21 @@ export const createTools = (getState, { canPlaceOrder = false } = {}) => {
   return tools
 }
 
+// WebMCP is a Chrome origin trial: without the visitor's own flag, Chrome only
+// offers it on sites with a trial token. Chrome reads the token as soon as it
+// is in the head (it ignores one in the body).
+export const getModelContext = (originTrialToken) => {
+  const token = (originTrialToken || "").trim()
+  if (!document.modelContext && token && !document.head.querySelector('meta[data-webmcp="token"]')) {
+    const meta = document.createElement("meta")
+    meta.httpEquiv = "origin-trial"
+    meta.content = token
+    meta.dataset.webmcp = "token"
+    document.head.append(meta)
+  }
+  return document.modelContext?.registerTool ? document.modelContext : undefined
+}
+
 // All or nothing, so an agent never sees half a checkout. Returns a function
 // that removes the tools again.
 export const registerTools = (modelContext, tools) => {
