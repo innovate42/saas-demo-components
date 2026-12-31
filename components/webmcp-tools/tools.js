@@ -2,6 +2,7 @@ import { formatDisplayPrice } from "@limio/sdk"
 
 const IDLE_TIMEOUT_MS = 10000
 const POLL_MS = 50
+const LEAVE_DELAY_MS = 300
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -125,8 +126,8 @@ const basketSchema = {
   }
 }
 
-// getState returns the latest { offers, basket, getCurrentBasketId }. Tools stay
-// registered across renders, so they must not capture one render's values.
+// getState returns the latest { offers, basket, getCurrentBasketId, loadBasket }.
+// Tools stay registered across renders, so they must not capture one render's values.
 //
 // Expected failures are returned as { error }, not thrown: the browser replaces
 // a thrown message with "Tool execution failed", which an agent cannot act on.
@@ -143,6 +144,29 @@ export const createTools = (getState) => {
     return true
   }
 
+  // Fills in the basket saved from an earlier page or visit.
+  const loadSavedBasket = async () => {
+    const { basket, getCurrentBasketId, loadBasket } = getState()
+    if (basket.orderItems?.length || !getCurrentBasketId()) return
+    await loadBasket()
+    await sleep(POLL_MS)
+  }
+
+  const goToCheckout = async (signal) => {
+    if (!(await waitUntilIdle())) return { error: "The basket is still busy. Try again." }
+    await loadSavedBasket()
+    // The browser delivers a cancel just after the call starts.
+    await sleep(POLL_MS)
+    if (signal?.aborted) return { error: "Cancelled. Still on this page." }
+    const { basket } = getState()
+    if (!basket.orderItems?.length) return { error: "The basket is empty. Add an offer first." }
+    // Leaves after the answer has gone out: the page cannot reply once it is gone.
+    setTimeout(() => {
+      Promise.resolve(basket.navigateToCheckout()).catch((error) => console.error("WebMCP tools: could not open checkout", error))
+    }, LEAVE_DELAY_MS)
+    return { opening: "checkout", next: "Wait for the checkout page to load, then list its tools again. If it has none, the customer completes it themselves." }
+  }
+
   const addOffer = async (offerId, signal) => {
     const offer = getState().offers.find(({ id }) => id === offerId)
     if (!offer) {
@@ -151,6 +175,15 @@ export const createTools = (getState) => {
     if (!(await waitUntilIdle())) {
       return { error: "The basket is still busy. Call get_basket, then try again." }
     }
+
+    try {
+      await loadSavedBasket()
+    } catch (error) {
+      // The basket may be gone. The SDK handles that when the add is refused.
+      console.warn("WebMCP tools: could not load the saved basket", error)
+    }
+    // The browser delivers a cancel just after the call starts.
+    await sleep(POLL_MS)
 
     const { basket, getCurrentBasketId } = getState()
     const items = basket.orderItems || []
@@ -174,7 +207,7 @@ export const createTools = (getState) => {
     await waitUntilIdle()
     return {
       added: { offer_id: offer.id, name: offerName(offer), quantity: 1 },
-      next: "Call get_basket for the updated basket. The customer completes the checkout themselves."
+      next: "Call get_basket for the updated basket, or go_to_checkout when the customer is ready."
     }
   }
 
@@ -198,6 +231,12 @@ export const createTools = (getState) => {
       annotations: { readOnlyHint: true },
       execute: async () => {
         if (!(await waitUntilIdle())) return { error: "The basket is still loading. Try again." }
+        try {
+          await loadSavedBasket()
+        } catch (error) {
+          console.error("WebMCP tools: could not load the saved basket", error)
+          return { error: "The customer has a saved basket, but it could not be read. Try again." }
+        }
         return describeBasket(getState().basket)
       }
     },
@@ -217,6 +256,20 @@ export const createTools = (getState) => {
       execute: (input, { signal } = {}) => {
         const result = queue.then(() => addOffer(input?.offer_id, signal))
         queue = result.catch(() => {})
+        return result
+      }
+    },
+    {
+      name: "go_to_checkout",
+      title: "Go to checkout",
+      description: "Leave this page and open the checkout with the current basket. Ask the customer first. This does not place an order.",
+      inputSchema: { type: "object", properties: {} },
+      annotations: { readOnlyHint: false },
+      execute: (input, { signal } = {}) => {
+        const result = queue.then(() =>
+          goToCheckout(signal).catch((error) => ({ error: `Checkout could not be opened: ${error?.message || "unknown error"}` }))
+        )
+        queue = result
         return result
       }
     }

@@ -145,6 +145,8 @@ export const createTools = (getState, { canPlaceOrder = false } = {}) => {
   const change = (action) => (input, { signal } = {}) => {
     const result = queue.then(async () => {
       if (!(await waitUntilIdle())) return { error: "The checkout is still busy. Call get_checkout, then try again." }
+      // The browser delivers a cancel just after the call starts.
+      await sleep(POLL_MS)
       if (signal?.aborted) return { error: "Cancelled. Nothing was changed." }
       return action(input || {})
     })

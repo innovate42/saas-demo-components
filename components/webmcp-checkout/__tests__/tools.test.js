@@ -102,7 +102,7 @@ describe("fill_checkout_details", () => {
   it("changes nothing when cancelled", async () => {
     const { run, state } = setup()
     const controller = new AbortController()
-    controller.abort()
+    setTimeout(() => controller.abort(), 1)
     expect(await run("fill_checkout_details", { fields: DETAILS }, { signal: controller.signal })).toEqual({ error: "Cancelled. Nothing was changed." })
     expect(state.form.setFieldValue).not.toHaveBeenCalled()
   })

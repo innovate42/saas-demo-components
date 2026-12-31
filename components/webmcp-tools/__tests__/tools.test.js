@@ -30,9 +30,11 @@ const setup = (overrides = {}) => {
       basketLoading: false,
       initiateCheckout: jest.fn(async () => ({})),
       addOfferToBasket: jest.fn(async () => {}),
+      navigateToCheckout: jest.fn(async () => {}),
       ...overrides
     },
-    getCurrentBasketId: jest.fn(() => null)
+    getCurrentBasketId: jest.fn(() => null),
+    loadBasket: jest.fn(async () => {})
   }
   const tools = createTools(() => state)
   const run = (name, input = {}, options) => tools.find((tool) => tool.name === name).execute(input, options)
@@ -167,6 +169,15 @@ describe("add_offer_to_basket", () => {
     expect(await run("add_offer_to_basket", { offer_id: "a" })).toHaveProperty("added")
   })
 
+  it("adds nothing when the cancel arrives just after the call", async () => {
+    const { state, run } = setup()
+    const controller = new AbortController()
+    const result = run("add_offer_to_basket", { offer_id: "a" }, { signal: controller.signal })
+    setTimeout(() => controller.abort(), 1)
+    expect(await result).toEqual({ error: "Cancelled. Nothing was added." })
+    expect(state.basket.initiateCheckout).not.toHaveBeenCalled()
+  })
+
   it("returns the SDK's error, and the next add still works", async () => {
     const logged = jest.spyOn(console, "error").mockImplementation(() => {})
     const { state, run } = setup()
@@ -177,6 +188,53 @@ describe("add_offer_to_basket", () => {
   })
 })
 
+describe("a basket saved from an earlier page", () => {
+  const withSaved = (saved) => {
+    const checkout = setup()
+    checkout.state.getCurrentBasketId.mockReturnValue("basket-1")
+    checkout.state.loadBasket.mockImplementation(async () => { checkout.state.basket.orderItems = [{ id: "i1", offer: saved }] })
+    return checkout
+  }
+
+  it("is loaded by get_basket, once", async () => {
+    const { state, run } = withSaved(offer("a", "Digital"))
+    expect((await run("get_basket")).items).toHaveLength(1)
+    await run("get_basket")
+    expect(state.loadBasket).toHaveBeenCalledTimes(1)
+  })
+
+  it("counts for the gift rule", async () => {
+    const gift = offer("gift", "Gift")
+    gift.data.attributes.is_gift__limio = true
+    const { state, run } = withSaved(offer("a", "Digital"))
+    state.offers.push(gift)
+    expect((await run("add_offer_to_basket", { offer_id: "gift" })).error).toMatch(/gift needs an order of its own/)
+  })
+
+  it("is not reported as empty when it cannot be read", async () => {
+    const logged = jest.spyOn(console, "error").mockImplementation(() => {})
+    const { state, run } = withSaved()
+    state.loadBasket.mockRejectedValue(new Error("500"))
+    expect((await run("get_basket")).error).toMatch(/could not be read/)
+    logged.mockRestore()
+  })
+})
+
+describe("go_to_checkout", () => {
+  it("answers first, then opens checkout", async () => {
+    const { state, run } = setup({ orderItems: [{ id: "i1", offer: offer("a", "Digital") }] })
+    expect(await run("go_to_checkout")).toMatchObject({ opening: "checkout" })
+    expect(state.basket.navigateToCheckout).not.toHaveBeenCalled()
+    await new Promise((resolve) => setTimeout(resolve, 350))
+    expect(state.basket.navigateToCheckout).toHaveBeenCalledTimes(1)
+  })
+
+  it("stays put with an empty basket", async () => {
+    const { run } = setup()
+    expect((await run("go_to_checkout")).error).toMatch(/basket is empty/)
+  })
+})
+
 describe("registerTools", () => {
   it("registers every tool and removes them on cleanup", () => {
     const modelContext = { registerTool: jest.fn(async () => {}) }
@@ -184,7 +242,8 @@ describe("registerTools", () => {
     expect(modelContext.registerTool.mock.calls.map(([tool]) => tool.name)).toEqual([
       "list_offers",
       "get_basket",
-      "add_offer_to_basket"
+      "add_offer_to_basket",
+      "go_to_checkout"
     ])
     const { signal } = modelContext.registerTool.mock.calls[0][1]
     expect(signal.aborted).toBe(false)
