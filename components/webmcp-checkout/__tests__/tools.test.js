@@ -152,8 +152,10 @@ describe("place_order", () => {
   })
 
   it("reports a refused order and allows another try", async () => {
-    const { run, state } = await ready({ submit: (_, listeners) => listeners.error.forEach((listener) => listener()) })
-    expect((await run("place_order", confirmed)).error).toMatch(/not accepted/)
+    const { run, state, element } = await ready({ submit: (_, listeners) => listeners.error.forEach((listener) => listener()) })
+    element.insertAdjacentHTML("afterbegin", '<p role="alert">You will pay by invoice.</p>')
+    element.insertAdjacentHTML("afterend", '<p role="alert">Please try again later.</p>')
+    expect((await run("place_order", confirmed)).error).toBe("The order was not accepted. Please try again later.")
     await run("place_order", confirmed)
     expect(state.form.requestSubmit).toHaveBeenCalledTimes(2)
   })

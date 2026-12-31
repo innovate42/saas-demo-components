@@ -242,7 +242,11 @@ export const createTools = (getState, { canPlaceOrder = false } = {}) => {
       if (outcome?.placed) return outcome
       if (outcome?.failed || !getState().isSubmitting) {
         orderSent = false
-        const message = tidy(getState().element?.parentElement?.querySelector("[role=alert]")?.textContent)
+        // Let the page show its error. Alerts inside the form are payment notes, not the error.
+        await sleep(POLL_MS * 2)
+        const { element: current } = getState()
+        const alerts = [...(current?.parentElement?.querySelectorAll("[role=alert]") || [])]
+        const message = tidy(alerts.find((alert) => !current.contains(alert))?.textContent)
         return { error: `The order was not accepted. ${message || "Ask the customer to look at the message on the page."}` }
       }
       return { error: "No answer yet, and the order may have been placed. Do not try again: ask the customer to check the page." }

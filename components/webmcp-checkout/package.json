@@ -1,6 +1,6 @@
 {
   "name": "@limio/webmcp-checkout",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Invisible subcomponent for the checkout form that lets AI agents in the browser read the checkout, fill in the customer's details, choose a payment method and, if switched on, place the order, through WebMCP (document.modelContext). Place once, inside the form.",
   "main": "./index.js",
   "isCustomSubcomponent": true,
