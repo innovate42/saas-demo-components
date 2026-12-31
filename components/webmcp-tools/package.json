@@ -1,6 +1,6 @@
 {
   "name": "@limio/webmcp-tools",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Invisible component that lets AI agents in the browser list the page's offers, read the basket and add an offer to it, through WebMCP (document.modelContext). Place once per page.",
   "main": "./index.js",
   "dependencies": {},

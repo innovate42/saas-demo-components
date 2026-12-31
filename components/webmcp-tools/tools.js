@@ -1,3 +1,5 @@
+import { formatDisplayPrice } from "@limio/sdk"
+
 const IDLE_TIMEOUT_MS = 10000
 const POLL_MS = 50
 
@@ -14,8 +16,11 @@ export const toText = (html) => {
   return doc.body.textContent.replace(/\s+/g, " ").trim()
 }
 
+// Output schemas promise a number, and NaN would reach the agent as null.
+const toAmount = (value) => (value == null || value === "" || Number.isNaN(Number(value)) ? undefined : Number(value))
+
 const describeCharge = (charge) => ({
-  amount: Number(charge.value),
+  amount: toAmount(charge.value),
   currency: charge.currencyCode,
   type: charge.type,
   ...(charge.repeat_interval && {
@@ -25,18 +30,26 @@ const describeCharge = (charge) => ({
 
 const offerName = (offer) => toText(offer?.data?.attributes?.display_name__limio) || offer?.name || ""
 
+const isGift = (offer) => Boolean(offer?.data?.attributes?.is_gift__limio)
+
 export const describeOffer = (offer) => {
   const attributes = offer.data?.attributes || {}
   const charges = attributes.price__limio?.length ? attributes.price__limio : offer.data?.price || []
+  // Display prices can be templates such as "{{currencySymbol}}{{amount}} a month".
+  const priceText = (text) => toText(charges.length ? formatDisplayPrice(text, charges) : text)
   return {
     offer_id: offer.id,
     name: offerName(offer),
-    price: toText(attributes.display_price__limio),
-    price_details: toText(attributes.detailed_display_price__limio),
+    price: priceText(attributes.display_price__limio),
+    price_details: priceText(attributes.detailed_display_price__limio),
     charges: charges.map(describeCharge),
     description: toText(attributes.display_description__limio),
     features: toText(attributes.offer_features__limio),
-    group: attributes.group__limio || ""
+    ai_description: toText(attributes.ai_description__limio),
+    group: attributes.group__limio || "",
+    countries: attributes.allowed_countries__limio || [],
+    is_gift: isGift(offer),
+    ...(typeof attributes.autoRenew__limio === "boolean" && { auto_renews: attributes.autoRenew__limio })
   }
 }
 
@@ -47,10 +60,69 @@ export const describeBasket = ({ orderItems, formattedTotal }) => {
     name: offerName(item.offer) || item.name || "",
     quantity: item.quantity ?? 1,
     price: toText(item.price?.summary?.headline),
-    amount: item.price?.amount,
+    amount: toAmount(item.price?.amount),
     currency: item.price?.currency
   }))
   return { items, total: items.length ? formattedTotal || "" : "" }
+}
+
+const text = { type: "string" }
+const chargeSchema = {
+  type: "object",
+  properties: { amount: { type: "number" }, currency: text, type: text, every: text }
+}
+const offersSchema = {
+  type: "object",
+  properties: {
+    offers: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          offer_id: text,
+          name: text,
+          price: text,
+          price_details: text,
+          charges: { type: "array", items: chargeSchema },
+          description: text,
+          features: text,
+          ai_description: { type: "string", description: "The seller's guidance for AI agents. Prefer it over description." },
+          group: text,
+          countries: {
+            type: "array",
+            items: text,
+            description: "ISO codes of the countries this offer is sold in. Empty means no restriction."
+          },
+          is_gift: { type: "boolean", description: "Bought for someone else, in an order of its own." },
+          auto_renews: { type: "boolean" }
+        },
+        required: ["offer_id", "name"]
+      }
+    }
+  },
+  required: ["offers"]
+}
+const basketSchema = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          item_id: text,
+          offer_id: text,
+          name: text,
+          quantity: { type: "number" },
+          price: text,
+          amount: { type: "number" },
+          currency: text
+        }
+      }
+    },
+    total: text,
+    error: { type: "string", description: "Set instead of items and total when the basket could not be read." }
+  }
 }
 
 // getState returns the latest { offers, basket, getCurrentBasketId }. Tools stay
@@ -71,7 +143,7 @@ export const createTools = (getState) => {
     return true
   }
 
-  const addOffer = async (offerId) => {
+  const addOffer = async (offerId, signal) => {
     const offer = getState().offers.find(({ id }) => id === offerId)
     if (!offer) {
       return { error: `No offer with offer_id "${offerId}" on this page. Call list_offers for the valid ids.` }
@@ -81,8 +153,14 @@ export const createTools = (getState) => {
     }
 
     const { basket, getCurrentBasketId } = getState()
+    const items = basket.orderItems || []
+    if (items.length && (isGift(offer) || items.some((item) => isGift(item.offer)))) {
+      return { error: "Not added. A gift needs an order of its own, so it cannot share a basket with other offers. Ask the customer to check out or empty the basket first." }
+    }
+    // Last point where cancelling is safe: past here the request is on its way.
+    if (signal?.aborted) return { error: "Cancelled. Nothing was added." }
     try {
-      if (basket.orderItems?.length || getCurrentBasketId()) {
+      if (items.length || getCurrentBasketId()) {
         await basket.addOfferToBasket({ offer, quantity: 1 })
       } else {
         await basket.initiateCheckout({ order: { orderItems: [{ offer, quantity: 1 }] } })
@@ -105,8 +183,9 @@ export const createTools = (getState) => {
       name: "list_offers",
       title: "List offers",
       description:
-        "List the offers for sale on this page, with names, prices and the offer_id that add_offer_to_basket needs.",
+        "List the offers for sale on this page, with names, prices and the offer_id that add_offer_to_basket needs. Only suggest offers sold in the customer's country: ask for it if you do not know it.",
       inputSchema: { type: "object", properties: {} },
+      outputSchema: offersSchema,
       annotations: { readOnlyHint: true },
       execute: async () => ({ offers: getState().offers.map(describeOffer) })
     },
@@ -115,6 +194,7 @@ export const createTools = (getState) => {
       title: "Get basket",
       description: "Read the customer's current basket: items, quantities, prices and total.",
       inputSchema: { type: "object", properties: {} },
+      outputSchema: basketSchema,
       annotations: { readOnlyHint: true },
       execute: async () => {
         if (!(await waitUntilIdle())) return { error: "The basket is still loading. Try again." }
@@ -134,8 +214,8 @@ export const createTools = (getState) => {
         required: ["offer_id"]
       },
       annotations: { readOnlyHint: false },
-      execute: (input) => {
-        const result = queue.then(() => addOffer(input?.offer_id))
+      execute: (input, { signal } = {}) => {
+        const result = queue.then(() => addOffer(input?.offer_id, signal))
         queue = result.catch(() => {})
         return result
       }
@@ -143,17 +223,15 @@ export const createTools = (getState) => {
   ]
 }
 
-// Returns a function that removes the tools again.
+// All or nothing: an agent that can add to the basket but not read it is worse
+// than no tools. Returns a function that removes the tools again.
 export const registerTools = (modelContext, tools) => {
   const controller = new AbortController()
-  tools.forEach(async (tool) => {
-    try {
-      await modelContext.registerTool(tool, { signal: controller.signal })
-    } catch (error) {
-      if (!controller.signal.aborted) {
-        console.warn(`WebMCP tools: could not register ${tool.name}. Is the component on the page twice?`, error)
-      }
-    }
+  const { signal } = controller
+  Promise.all(tools.map(async (tool) => modelContext.registerTool(tool, { signal }))).catch((error) => {
+    if (signal.aborted) return
+    controller.abort()
+    console.warn("WebMCP tools: registration failed, so no tools were added. Is the component on the page twice?", error)
   })
   return () => controller.abort()
 }

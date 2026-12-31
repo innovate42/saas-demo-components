@@ -1,3 +1,11 @@
+jest.mock(
+  "@limio/sdk",
+  () => ({
+    formatDisplayPrice: (text, [{ value }]) => (text || "").replace("{{currencySymbol}}", "£").replace("{{amount}}", value)
+  }),
+  { virtual: true }
+)
+
 import { createTools, describeBasket, describeOffer, registerTools, toText } from "../tools"
 
 const offer = (id, name) => ({
@@ -27,8 +35,8 @@ const setup = (overrides = {}) => {
     getCurrentBasketId: jest.fn(() => null)
   }
   const tools = createTools(() => state)
-  const run = (name, input = {}) => tools.find((tool) => tool.name === name).execute(input)
-  return { state, run }
+  const run = (name, input = {}, options) => tools.find((tool) => tool.name === name).execute(input, options)
+  return { state, run, tools }
 }
 
 describe("descriptions", () => {
@@ -50,6 +58,35 @@ describe("descriptions", () => {
   it("falls back to data.price and the catalog name", () => {
     const bare = { id: "c", name: "Bare", data: { price: [{ value: 5, currencyCode: "USD", type: "one_off" }] } }
     expect(describeOffer(bare)).toMatchObject({ name: "Bare", charges: [{ amount: 5, currency: "USD", type: "one_off" }] })
+  })
+
+  it("fills in price templates", () => {
+    const templated = offer("a", "Digital")
+    templated.data.attributes.display_price__limio = "<p>{{currencySymbol}}{{amount}} a month</p>"
+    expect(describeOffer(templated).price).toBe("£20.00 a month")
+  })
+
+  it("passes on where and how the offer is sold", () => {
+    const restricted = offer("a", "Digital")
+    Object.assign(restricted.data.attributes, {
+      allowed_countries__limio: ["GB", "IE"],
+      autoRenew__limio: false,
+      is_gift__limio: true,
+      ai_description__limio: "<p>Best for new readers</p>"
+    })
+    expect(describeOffer(restricted)).toMatchObject({
+      countries: ["GB", "IE"],
+      auto_renews: false,
+      is_gift: true,
+      ai_description: "Best for new readers"
+    })
+    expect(describeOffer(offer("a", "Digital"))).toMatchObject({ countries: [], is_gift: false })
+    expect(describeOffer(offer("a", "Digital"))).not.toHaveProperty("auto_renews")
+  })
+
+  it("leaves out an amount that is not a number", () => {
+    const external = { id: "c", name: "External", data: { price: [{ currencyCode: "USD", type: "recurring" }] } }
+    expect(describeOffer(external).charges[0].amount).toBeUndefined()
   })
 
   it("describes a basket, and an empty one has no total", () => {
@@ -106,6 +143,30 @@ describe("add_offer_to_basket", () => {
     expect(state.basket.initiateCheckout).not.toHaveBeenCalled()
   })
 
+  it.each([
+    ["a gift to a basket with a subscription", "gift", "a"],
+    ["a subscription to a basket with a gift", "a", "gift"]
+  ])("does not add %s", async (_, adding, existing) => {
+    const { state, run } = setup()
+    const gift = offer("gift", "Gift")
+    gift.data.attributes.is_gift__limio = true
+    state.offers.push(gift)
+    state.basket.orderItems = [{ id: "i1", offer: state.offers.find(({ id }) => id === existing) }]
+    expect((await run("add_offer_to_basket", { offer_id: adding })).error).toMatch(/gift needs an order of its own/)
+    expect(state.basket.addOfferToBasket).not.toHaveBeenCalled()
+  })
+
+  it("adds nothing when cancelled while waiting, and the next add still works", async () => {
+    const { state, run } = setup({ basketLoading: true })
+    const controller = new AbortController()
+    const result = run("add_offer_to_basket", { offer_id: "a" }, { signal: controller.signal })
+    controller.abort()
+    state.basket.basketLoading = false
+    expect(await result).toEqual({ error: "Cancelled. Nothing was added." })
+    expect(state.basket.initiateCheckout).not.toHaveBeenCalled()
+    expect(await run("add_offer_to_basket", { offer_id: "a" })).toHaveProperty("added")
+  })
+
   it("returns the SDK's error, and the next add still works", async () => {
     const logged = jest.spyOn(console, "error").mockImplementation(() => {})
     const { state, run } = setup()
@@ -131,11 +192,29 @@ describe("registerTools", () => {
     expect(signal.aborted).toBe(true)
   })
 
-  it("warns instead of crashing on a duplicate", async () => {
+  it("removes every tool and warns once when one cannot be registered", async () => {
     const warned = jest.spyOn(console, "warn").mockImplementation(() => {})
-    registerTools({ registerTool: async () => { throw new Error("Duplicate tool name") } }, createTools(() => ({})))
+    const registerTool = jest.fn(async ({ name }) => {
+      if (name === "get_basket") throw new Error("Duplicate tool name")
+    })
+    registerTools({ registerTool }, createTools(() => ({})))
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(warned).toHaveBeenCalledTimes(3)
+    expect(registerTool.mock.calls[0][1].signal.aborted).toBe(true)
+    expect(warned).toHaveBeenCalledTimes(1)
     warned.mockRestore()
+  })
+})
+
+describe("output schemas", () => {
+  it("declare every field the read tools return", async () => {
+    const { state, run, tools } = setup()
+    const schema = (name) => tools.find((tool) => tool.name === name).outputSchema.properties
+    state.offers[0].data.attributes.autoRenew__limio = true
+    const [described] = (await run("list_offers")).offers
+    expect(Object.keys(schema("list_offers").offers.items.properties)).toEqual(expect.arrayContaining(Object.keys(described)))
+    state.basket.orderItems = [{ id: "i1", offer: state.offers[0], price: { amount: 20, currency: "GBP" } }]
+    const basket = await run("get_basket")
+    expect(Object.keys(schema("get_basket"))).toEqual(expect.arrayContaining(Object.keys(basket)))
+    expect(Object.keys(schema("get_basket").items.items.properties)).toEqual(expect.arrayContaining(Object.keys(basket.items[0])))
   })
 })
